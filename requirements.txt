@@ -8,12 +8,14 @@
 kaggle>=2.1.2
 six>=1.16  # kaggle 2.2.x imports six without declaring it
 psycopg[binary]>=3.2
-python-dotenv>=1.2.2
+python-dotenv[cli]>=1.2.2  # "dotenv run" loads .env for dbt
 
 # Analytics engineering (dbt project in dbt/, lint config)
-dbt-postgres>=1.9
+dbt-core>=1.12,<1.13  # pinned below the 1.13 betas
+dbt-postgres>=1.11
 sqlfluff>=3.3
 sqlfluff-templater-dbt>=3.3
+pre-commit>=4.0
 
 # Data + analysis
 pandas>=3.0.2

@@ -1,0 +1,14 @@
+# Credentials come only from environment variables (see ../.env.example).
+# Local: run dbt through `dotenv -f ../.env run -- dbt build`.
+healthcare_fraud:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST') }}"
+      port: "{{ env_var('DB_PORT') | as_number }}"
+      dbname: "{{ env_var('DB_NAME') }}"
+      user: "{{ env_var('DB_USER') }}"
+      password: "{{ env_var('DB_PASSWORD') }}"
+      schema: analytics
+      threads: 4
