@@ -3,7 +3,11 @@
         materialized='incremental',
         unique_key='claim_id',
         incremental_strategy='delete+insert',
-        on_schema_change='fail'
+        on_schema_change='fail',
+        indexes=[
+            {'columns': ['provider_id', 'claim_start_date']},
+            {'columns': ['beneficiary_id', 'claim_start_date']}
+        ]
     )
 }}
 
