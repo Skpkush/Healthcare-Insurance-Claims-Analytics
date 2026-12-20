@@ -69,8 +69,18 @@ models:
         data_type: "numeric(12,2)"
         description: Amount reimbursed for the claim (InscClaimAmtReimbursed).
         constraints: [{type: not_null}]
-        data_tests: [not_null]
-      - {name: deductible_paid_usd, data_type: "numeric(12,2)", description: Deductible paid by the beneficiary; null where the source has NA.}
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: deductible_paid_usd
+        data_type: "numeric(12,2)"
+        description: Deductible paid by the beneficiary; null where the source has NA.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
       - {name: attending_physician_id, data_type: text, description: Attending physician ID.}
       - {name: operating_physician_id, data_type: text, description: Operating physician ID.}
       - {name: other_physician_id, data_type: text, description: Other physician ID.}

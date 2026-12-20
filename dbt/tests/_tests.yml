@@ -1,0 +1,19 @@
+version: 2
+
+data_tests:
+  - name: assert_train_providers_5410
+    description: Train providers in dim_provider and mart_portfolio_kpis equal 5,410.
+  - name: assert_flagged_providers_506
+    description: Flagged providers equal 506 in both places.
+  - name: assert_total_claims_558211
+    description: Claims equal 558,211, split 40,474 inpatient and 517,737 outpatient.
+  - name: assert_total_reimbursed_556543140
+    description: Total reimbursed equals $556,543,140.
+  - name: assert_flagged_reimbursed_295681120
+    description: Reimbursed at flagged providers equals $295,681,120.
+  - name: assert_claim_end_not_before_start
+    description: No claim ends before it starts.
+  - name: assert_claims_have_known_provider
+    description: Every claim's provider exists in dim_provider.
+  - name: warn_claims_after_death
+    description: Warn-only report of claims starting after the patient's date of death.

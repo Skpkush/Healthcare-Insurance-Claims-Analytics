@@ -1,0 +1,29 @@
+version: 2
+
+unit_tests:
+  - name: test_mart_patient_risk_scoring
+    description: >
+      Five patients with evenly spaced inputs and one tie on chronic_count. Expected scores
+      are worked by hand: percent_rank gives 0, .25, .5, .75, 1 (ties share the lower rank),
+      then score = .35 age + .25 chronic + .20 frequency + .15 amount + .05 renal.
+    model: mart_patient_risk
+    given:
+      - input: ref('int_patient_risk_inputs')
+        rows:
+          - {beneficiary_id: B1, age_years: 60, chronic_count: 0, has_renal_disease: false, claim_count: 0, total_reimbursed_usd: 0}
+          - {beneficiary_id: B2, age_years: 70, chronic_count: 0, has_renal_disease: false, claim_count: 1, total_reimbursed_usd: 100}
+          - {beneficiary_id: B3, age_years: 80, chronic_count: 4, has_renal_disease: true, claim_count: 2, total_reimbursed_usd: 200}
+          - {beneficiary_id: B4, age_years: 90, chronic_count: 6, has_renal_disease: false, claim_count: 3, total_reimbursed_usd: 300}
+          - {beneficiary_id: B5, age_years: 100, chronic_count: 8, has_renal_disease: true, claim_count: 4, total_reimbursed_usd: 400}
+    expect:
+      rows:
+        # B1: all ranks 0                                  -> 0
+        # B2: .35*.25 + .25*0 + .20*.25 + .15*.25           -> 0.1750
+        # B3: .35*.5 + .25*.5 + .20*.5 + .15*.5 + .05       -> 0.5250
+        # B4: .95*.75                                       -> 0.7125
+        # B5: .95*1 + .05                                   -> 1.0000
+        - {beneficiary_id: B1, risk_score: 0.0000, risk_tier: Low}
+        - {beneficiary_id: B2, risk_score: 0.1750, risk_tier: Low}
+        - {beneficiary_id: B3, risk_score: 0.5250, risk_tier: Medium}
+        - {beneficiary_id: B4, risk_score: 0.7125, risk_tier: High}
+        - {beneficiary_id: B5, risk_score: 1.0000, risk_tier: High}
