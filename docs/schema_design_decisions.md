@@ -31,9 +31,6 @@ that force schema choices V1 never had to make.
 - Combined reporting requires a `v_all_claims` view using `UNION ALL` over the columns common to both.
 - Two tables to maintain instead of one — minor ongoing cost for clearly-bounded benefit.
 
-**Interview defense**:
-- "Different grain. An outpatient claim is one visit; an inpatient claim is one multi-day admission. They have different attributes (DRG, admit/discharge dates), different fraud patterns, and different reimbursement formulas. Forcing them into one fact table would mean ~93% of rows have NULL in the inpatient-only columns, which is the canonical sign that two facts are being collapsed into one."
-
 ---
 
 ## Decision 2: Bridge tables for diagnosis and procedure codes

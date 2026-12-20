@@ -74,6 +74,6 @@ Total added: ~60 MB across 8 indexes. Negligible relative to the 558K-claim fact
 - **Write cost:** zero practical impact — this is an analytical workload with batch ETL loads, not OLTP. Each ETL load happens once; a few ms of extra index maintenance per batch is invisible.
 - **Planner statistics:** `ANALYZE` ran on all 6 tables after creating indexes so the planner uses fresh stats.
 
-## Honest interview-grade summary
+## Summary
 
-> "I profiled four queries and added eight targeted indexes. Six of those indexes target Day 7's per-patient and per-provider time-window queries — those will be measurably faster. But on Day 5's full-aggregation queries, the indexes barely moved the needle, because the bottleneck wasn't access path — it was a 43MB external merge sort during `COUNT(DISTINCT)`. The real fix for those queries is a CTE rewrite to pre-aggregate before joining, not more indexes. **Adding indexes without first identifying the actual bottleneck is a common mistake; the EXPLAIN ANALYZE plan tells you whether to add an index, raise `work_mem`, or rewrite the query.**"
+Four queries were profiled and eight targeted indexes added. Six of them target the per-patient and per-provider time-window queries used for ML feature engineering, which benefit directly. On the full-aggregation queries the indexes made little difference: the bottleneck there was a 43 MB external merge sort during `COUNT(DISTINCT)`, not the access path. The fix for those queries is a CTE rewrite that pre-aggregates before joining. The `EXPLAIN ANALYZE` plan is what shows whether a query needs an index, more `work_mem`, or a rewrite.
