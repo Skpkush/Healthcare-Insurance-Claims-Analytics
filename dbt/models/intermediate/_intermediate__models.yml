@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_claims_unioned
+    description: >
+      Train-split inpatient and outpatient claims in one relation with a claim_type column.
+      Inpatient-only columns (admission_date, discharge_date, diagnosis_group_code) are null
+      for outpatient rows. This replaces every copy-pasted UNION ALL in the old SQL.
+    columns:
+      - name: claim_id
+        description: Claim ID.
+        data_tests: [unique, not_null]
+      - name: claim_type
+        description: inpatient or outpatient.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [inpatient, outpatient]
+
+  - name: int_claim_diagnoses_unpivoted
+    description: One row per claim and diagnosis position (1-10), position preserved. Null positions dropped.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [claim_id, diagnosis_position]
+
+  - name: int_claim_procedures_unpivoted
+    description: One row per claim and procedure position (1-6), position preserved. Null positions dropped.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [claim_id, procedure_position]
+
+  - name: int_patient_risk_inputs
+    description: >
+      Unscaled inputs to the patient risk score for every train-file beneficiary, including
+      those with no train claims (claim_count 0). Age is measured at var risk_age_anchor_date.
+    columns:
+      - name: beneficiary_id
+        description: Beneficiary ID.
+        data_tests: [unique, not_null]
+
+  - name: int_provider_daily_volume
+    description: Claim count per provider per claim start date, the input to velocity features.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [provider_id, claim_start_date]
