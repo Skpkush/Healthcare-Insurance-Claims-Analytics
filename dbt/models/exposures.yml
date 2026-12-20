@@ -1,0 +1,38 @@
+version: 2
+
+exposures:
+  - name: healthcare_claims_power_bi
+    label: Healthcare Claim Analytics (Power BI)
+    type: dashboard
+    maturity: medium
+    url: https://github.com/Skpkush/Healthcare-Insurance-Claims-Analytics/tree/v3-portfolio/dashboard
+    description: >
+      Power BI report in dashboard/Healthcare_Claim_Analytics.pbix. Reads only the marts schema.
+      The dependency list is the planned star schema; Phase 2 moves the report to PBIP/TMDL
+      and narrows this list to the tables the semantic model imports.
+    depends_on:
+      - ref('fct_claims')
+      - ref('dim_date')
+      - ref('dim_provider')
+      - ref('dim_beneficiary')
+      - ref('dim_diagnosis')
+      - ref('dim_procedure')
+      - ref('bridge_claim_diagnosis')
+      - ref('bridge_claim_procedure')
+      - ref('mart_patient_risk')
+      - ref('mart_portfolio_kpis')
+    owner:
+      name: Repository owner
+
+  - name: provider_fraud_models
+    label: Provider fraud models (ml/)
+    type: ml
+    maturity: medium
+    description: >
+      XGBoost and logistic-regression models in ml/models/*.joblib, trained on the provider
+      feature matrix. mart_provider_features keeps the original column names and rounding so
+      these models score it without changes.
+    depends_on:
+      - ref('mart_provider_features')
+    owner:
+      name: Repository owner
