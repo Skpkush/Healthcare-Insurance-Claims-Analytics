@@ -1,0 +1,15 @@
+# Load + dbt + lint dependencies only. CI installs just this file;
+# requirements.txt includes it for the full local environment.
+
+# Data acquisition + raw load (data/download_data.py, etl/load_raw.py)
+kaggle>=2.1.2
+six>=1.16  # kaggle 2.2.x imports six without declaring it
+psycopg[binary]>=3.2
+python-dotenv[cli]>=1.2.2  # "dotenv run" loads .env for dbt
+
+# Analytics engineering (dbt project in dbt/, lint config)
+dbt-core>=1.12,<1.13  # pinned below the 1.13 betas
+dbt-postgres>=1.11
+sqlfluff>=4.6,<5
+sqlfluff-templater-dbt>=4.6,<5
+pre-commit>=4.0
