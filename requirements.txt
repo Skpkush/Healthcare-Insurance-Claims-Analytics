@@ -6,6 +6,7 @@
 
 # Data acquisition + raw load (data/download_data.py, etl/load_raw.py)
 kaggle>=2.1.2
+six>=1.16  # kaggle 2.2.x imports six without declaring it
 psycopg[binary]>=3.2
 python-dotenv>=1.2.2
 
