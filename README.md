@@ -79,16 +79,16 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 > Screenshots predate the measure fix and show 440 providers and 8.13%. The `.pbix` now returns **506 and 9.35%**. See the [reconciliation](docs/exposure_reconciliation.md).
 
 #### Page 1 — Executive Overview
-![Executive Overview](dashboard/Executive%20command%20center.png)
+![Executive Overview](dashboard/executive_command_center.png)
 
 #### Page 2 — Operations Analysis
-![Operations](dashboard/Operations.png)
+![Operations](dashboard/operations.png)
 
 #### Page 3 — Fraud Detection (226× Hero Finding)
-![Fraud Detection](dashboard/Fraud%20Dectection.png)
+![Fraud Detection](dashboard/fraud_detection.png)
 
 #### Page 4 — Provider Detail (Drill-through)
-![Provider Detail](dashboard/Provider%20Id%20Details.png)
+![Provider Detail](dashboard/provider_id_details.png)
 
 ---
 
@@ -251,10 +251,10 @@ Healthcare-Insurance-Claims-Analytics/  (branch: v2-real-data)
 │
 ├── dashboard/                          # Power BI files + screenshots
 │   ├── Healthcare_Claim_Analytics.pbix # 4-page dashboard (Git LFS)
-│   ├── Executive command center.png
-│   ├── Fraud Dectection.png
-│   ├── Operations.png
-│   └── Provider Id Details.png
+│   ├── executive_command_center.png
+│   ├── fraud_detection.png
+│   ├── operations.png
+│   └── provider_id_details.png
 │
 └── README.md
 ```
