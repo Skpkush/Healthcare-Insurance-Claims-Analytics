@@ -121,21 +121,26 @@ Full cloud pipeline built on Azure — Blob Storage → Azure Data Factory → P
 
 ## 🗄️ Database Schema
 
-**PostgreSQL — 9 tables, 2.43M total rows**
+The warehouse is a dbt project in [`dbt/`](dbt/README.md). `etl/load_raw.py` copies the eight
+Kaggle CSVs into schema `raw` as text; dbt builds three layers on top:
 
 ```
-dim_beneficiary          (138,556 rows)  — Patient demographics + chronic conditions
-dim_provider             (  5,410 rows)  — Provider fraud labels
-dim_date                 (  1,096 rows)  — Date dimension
-dim_diagnosis_code       (  2,213 rows)  — ICD-9 codes
-fact_inpatient_claims    ( 40,474 rows)  — Inpatient claim records
-fact_outpatient_claims   (517,737 rows)  — Outpatient claim records
-bridge_claim_diagnosis   (1,710,000 rows)— Claim ↔ diagnosis mapping
-v_provider_features      (  5,410 rows)  — ML feature view (28 engineered features)
-v_patient_risk_score     (138,556 rows)  — Patient risk scoring view
+raw            8 source tables, all text, loaded by etl/load_raw.py
+staging        stg_kaggle__providers, stg_kaggle__beneficiaries,
+               stg_kaggle__inpatient_claims, stg_kaggle__outpatient_claims   (views)
+intermediate   int_claims_unioned, int_claim_diagnoses_unpivoted,
+               int_claim_procedures_unpivoted, int_patient_risk_inputs,
+               int_provider_daily_volume                                     (views)
+marts          dim_date, dim_provider, dim_beneficiary, dim_diagnosis, dim_procedure,
+               fct_claims, bridge_claim_diagnosis, bridge_claim_procedure,
+               mart_patient_risk, mart_provider_features, mart_portfolio_kpis (tables)
 ```
 
-**Key Engineered Features (`v_provider_features`):**
+The marts hold the labelled train split. Headline figures are defined once in
+`mart_portfolio_kpis` and pinned by the reconciliation tests in `dbt/tests/reconciliation/`.
+Row counts and column documentation are in the dbt docs site (`dbt docs generate`).
+
+**Key Engineered Features (`mart_provider_features`):**
 
 | Feature | Signal Type |
 |---|---|
@@ -206,7 +211,7 @@ The threshold was tuned on 5-fold cross-validation inside the training set, then
 
 For a list this short, a SQL sort is enough. The models earn their place further down, where billing stops separating cases: 7 of the top 100 by dollars are not flagged.
 
-**Files:** [`audit_top50_providers.csv`](ml/reports/audit_top50_providers.csv) · [`audit_coverage_curve.csv`](ml/reports/audit_coverage_curve.csv) · [`04_audit_top50_providers.sql`](sql/analysis/04_fraud_detection/04_audit_top50_providers.sql)
+**Files:** [`audit_top50_providers.csv`](ml/reports/audit_top50_providers.csv) · [`audit_coverage_curve.csv`](ml/reports/audit_coverage_curve.csv) · [`04_audit_top50_providers.sql`](dbt/analyses/04_fraud_detection/04_audit_top50_providers.sql)
 
 **Read this with care:** "flagged dollars" means everything paid to labelled providers, not confirmed fraud loss. The label's origin is unknown and billing volume is its strongest predictor, so 50 of 50 may partly reflect how the label was built.
 
@@ -229,70 +234,72 @@ For a list this short, a SQL sort is enough. The models earn their place further
 ## 📁 Repository Structure
 
 ```
-Healthcare-Insurance-Claims-Analytics/  (branch: v2-real-data)
+Healthcare-Insurance-Claims-Analytics/
 │
-├── azure/                              # Azure ADF pipeline screenshots
-│   ├── 01_resource_group_initial.png
-│   ├── 01_PostgresSQL_initial.png
-│   ├── 02_linked_services.png
-│   ├── 03_pipeline_canvas.png
-│   ├── 04_pipeline_run_success.png
-│   └── 05_adf_monitor_history.png
-│
-├── sql/                                # PostgreSQL schema + queries
-│   ├── schema/                         # CREATE TABLE statements
-│   ├── views/                          # v_provider_features, v_patient_risk_score
-│
-├── python/                             # ML pipeline notebooks
-│   ├── 01_eda.ipynb
-│   ├── 02_feature_engineering.ipynb
-│   ├── 03_ml_models.ipynb              # LR vs XGBoost vs RF comparison
-│   └── 04_shap_analysis.ipynb
-│
-├── dashboard/                          # Power BI files + screenshots
-│   ├── Healthcare_Claim_Analytics.pbix # 4-page dashboard (Git LFS)
-│   ├── executive_command_center.png
-│   ├── fraud_detection.png
-│   ├── operations.png
-│   └── provider_id_details.png
-│
-└── README.md
+├── data/download_data.py               # Kaggle download (CSVs land in data/raw/, gitignored)
+├── etl/
+│   ├── setup_db.sql                    # one-time database + user bootstrap
+│   └── load_raw.py                     # COPY the CSVs into schema raw
+├── dbt/                                # dbt project: staging → intermediate → marts
+│   ├── models/                         # SQL models + YAML docs, tests, contracts
+│   ├── tests/                          # reconciliation + data-quality tests
+│   ├── analyses/                       # SQL analyses and their generated outputs
+│   ├── seeds/                          # ICD-9-CM v32 diagnosis descriptions (CMS)
+│   └── scripts/                        # seed builder, analysis runner, lint hook
+├── ml/                                 # models, feature script, reports
+├── notebooks/                          # EDA and risk-score notebooks
+├── dashboard/                          # Power BI .pbix + screenshots
+├── azure/                              # ADF pipeline JSON + screenshots
+├── docs/                               # design notes and audits
+└── .github/workflows/dbt_ci.yml        # CI: load raw, dbt build, sqlfluff lint
 ```
 
 ---
 
 ## 🚀 How to Run
 
-### Prerequisites
-```bash
-pip install pandas numpy scikit-learn matplotlib seaborn psycopg2
-```
+Windows PowerShell, from the repo root. Requires Python 3.11 and a local PostgreSQL.
 
-### 1. Database Setup
-```sql
--- Run in order:
--- sql/schema/01_create_tables.sql
--- sql/schema/02_create_views.sql
-```
-
-### 2. Load Data
-```bash
-psql -h <host> -U <user> -d healthcare_v2 -f sql/schema/01_create_tables.sql
-```
-
-### 3. Rebuild the Audit List and Threshold Analysis (no database needed)
-```bash
+### 1. Environment
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-python data/download_data.py
+Copy-Item .env.example .env      # then set DB_PASSWORD in .env
+```
+
+### 2. Database bootstrap (once, as the postgres superuser)
+```powershell
+psql -U postgres -h localhost -v healthcare_password='<same as DB_PASSWORD>' -f etl/setup_db.sql
+```
+
+### 3. Download and load the raw data
+```powershell
+python data/download_data.py     # needs Kaggle API credentials
+python etl/load_raw.py
+```
+
+### 4. Build and test the warehouse
+```powershell
+cd dbt
+dotenv -f ..\.env run -- dbt deps --profiles-dir .
+dotenv -f ..\.env run -- dbt build --profiles-dir .
+cd ..
+```
+
+### 5. Rebuild the Audit List and Threshold Analysis (no database needed)
+```powershell
 python ml/scripts/audit_targeting.py
 ```
 
-### 4. Run ML Pipeline
-```bash
-jupyter notebook python/03_ml_models.ipynb
+### 6. Run the ML notebook
+```powershell
+jupyter notebook ml/notebooks/01_fraud_detection_models.ipynb
 ```
+The notebook still queries the pre-dbt view `mv_provider_features`; it has not yet been moved to
+`marts.mart_provider_features`, which has the same columns.
 
-### 5. Open Dashboard
+### 7. Open Dashboard
 ```
 Open dashboard/Healthcare_Claim_Analytics.pbix in Power BI Desktop
 ```
