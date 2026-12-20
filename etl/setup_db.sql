@@ -1,15 +1,15 @@
 -- ============================================================
--- File: sql/setup_db.sql
+-- File: etl/setup_db.sql
 -- Purpose: Bootstrap the healthcare_claims_v2 database and project user.
 -- Run once as the postgres superuser. The healthcare_user password is passed
 -- as a psql variable to keep it out of source control:
 --
 --   psql -U postgres -h localhost \
 --        -v healthcare_password='<choose a strong password>' \
---        -f sql/setup_db.sql
+--        -f etl/setup_db.sql
 --
 -- PowerShell (Windows) one-liner:
---   psql -U postgres -h localhost -v healthcare_password='YourStrongPw' -f sql/setup_db.sql
+--   psql -U postgres -h localhost -v healthcare_password='YourStrongPw' -f etl/setup_db.sql
 -- ============================================================
 
 CREATE DATABASE healthcare_claims_v2;

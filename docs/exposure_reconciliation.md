@@ -27,7 +27,7 @@ Inpatient and outpatient provider counts overlap, so they do not add up to 506. 
 | Fraud Dollar Amount | $295.68M | $295.68M |
 | Fraud Dollar % of Total | 53.1% | 53.1% |
 
-The dollar figure was always correct. The provider count was wrong. A check is in [`04_exposure_reconciliation.sql`](../sql/analysis/03_business_metrics/04_exposure_reconciliation.sql), and all figures were recomputed from the raw Kaggle CSVs.
+The dollar figure was always correct. The provider count was wrong. A check is in [`04_exposure_reconciliation.sql`](../dbt/analyses/03_business_metrics/04_exposure_reconciliation.sql), and all figures were recomputed from the raw Kaggle CSVs.
 
 ## What $295.68M means
 

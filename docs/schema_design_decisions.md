@@ -10,6 +10,10 @@ clean 1:1 relationships; the real data has multi-valued attributes
 (10 diagnosis codes, 6 procedure codes, 3 physician roles per claim)
 that force schema choices V1 never had to make.
 
+> **Superseded in v3.** The dbt project in `dbt/` replaces this hand-written schema: one `fct_claims`
+> with a `claim_type` column instead of two fact tables, built from staging and intermediate models.
+> See `dbt/README.md`. The original DDL is at [`sql/schema/` on v2-real-data](https://github.com/Skpkush/Healthcare-Insurance-Claims-Analytics/blob/b357648/sql/schema).
+
 ## Summary
 - 2 fact tables (`fact_inpatient_claims`, `fact_outpatient_claims`)
 - 5 dimension tables (`dim_beneficiary`, `dim_provider`, `dim_date`, `dim_diagnosis`, `dim_procedure`)
