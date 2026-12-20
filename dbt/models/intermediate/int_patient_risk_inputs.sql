@@ -26,7 +26,7 @@ select
     ) as age_years,
     (
         {%- for flag in chronic_flags %}
-        cast(beneficiaries.has_chronic_{{ flag }} as integer){{ " +" if not loop.last }}
+            cast(beneficiaries.has_chronic_{{ flag }} as integer){{ " +" if not loop.last }}
         {%- endfor %}
     ) as chronic_count,
     beneficiaries.has_renal_disease,

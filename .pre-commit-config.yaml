@@ -1,0 +1,26 @@
+# Install once: pip install -r requirements.txt && pre-commit install
+# Run all hooks: pre-commit run --all-files   (activate .venv first; sqlfluff runs from it)
+# Generated outputs and legacy folders outside the dbt work are not rewritten by hygiene hooks.
+exclude: ^(azure/|notebooks/|ml/notebooks/|dashboard/|docs/day\d+_validation\.txt$|sql/|dbt/analyses/.*_output\.txt$)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^dbt/seeds/.*\.csv$
+      - id: end-of-file-fixer
+        exclude: ^dbt/seeds/.*\.csv$
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  - repo: local
+    hooks:
+      - id: sqlfluff-lint
+        name: sqlfluff lint (dbt templater)
+        entry: python dbt/scripts/sqlfluff_hook.py
+        language: system
+        files: ^dbt/(models|tests|analyses)/.*\.sql$
+        require_serial: true

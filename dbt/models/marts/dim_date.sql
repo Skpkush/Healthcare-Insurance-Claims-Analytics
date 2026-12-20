@@ -4,8 +4,8 @@ with
 
 days as (
 
-    select cast(day as date) as calendar_date
-    from generate_series(date '2008-01-01', date '2010-12-31', interval '1 day') as day
+    select cast(series.day_value as date) as calendar_date
+    from generate_series(date '2008-01-01', date '2010-12-31', interval '1 day') as series (day_value)
 
 )
 

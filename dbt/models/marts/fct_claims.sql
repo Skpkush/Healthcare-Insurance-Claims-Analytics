@@ -17,17 +17,19 @@ claims as (
 
     select * from {{ ref('int_claims_unioned') }}
     {% if is_incremental() %}
-    where claim_start_date >= (
-        select max(claim_start_date) - {{ var('fct_claims_lookback_days', 30) }}
-        from {{ this }}
-    )
+        where claim_start_date >= (
+                select max(loaded.claim_start_date) - {{ var('fct_claims_lookback_days', 30) }}
+                from {{ this }} as loaded
+            )
     {% endif %}
 
 ),
 
 diagnosis_counts as (
 
-    select claim_id, count(*) as diagnosis_count
+    select
+        claim_id,
+        count(*) as diagnosis_count
     from {{ ref('int_claim_diagnoses_unpivoted') }}
     group by claim_id
 
@@ -35,7 +37,9 @@ diagnosis_counts as (
 
 procedure_counts as (
 
-    select claim_id, count(*) as procedure_count
+    select
+        claim_id,
+        count(*) as procedure_count
     from {{ ref('int_claim_procedures_unpivoted') }}
     group by claim_id
 

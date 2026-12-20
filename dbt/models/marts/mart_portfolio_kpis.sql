@@ -38,38 +38,55 @@ provider_totals as (
 
 metrics as (
 
-    select 1 as sort_order, 'total_claims' as metric_name, cast(total_claims as numeric) as metric_value,
-        'count' as metric_unit, 'Inpatient plus outpatient claims in the train split.' as definition
+    select
+        metric_rows.sort_order,
+        metric_rows.metric_name,
+        metric_rows.metric_value,
+        metric_rows.metric_unit,
+        metric_rows.definition
     from claim_totals
-    union all
-    select 2, 'inpatient_claims', inpatient_claims, 'count', 'Train-split inpatient claims.'
-    from claim_totals
-    union all
-    select 3, 'outpatient_claims', outpatient_claims, 'count', 'Train-split outpatient claims.'
-    from claim_totals
-    union all
-    select 4, 'total_reimbursed_usd', total_reimbursed_usd, 'usd',
-        'Sum of InscClaimAmtReimbursed over all train-split claims.'
-    from claim_totals
-    union all
-    select 5, 'train_providers', train_providers, 'count', 'Providers in the labelled train split.'
-    from provider_totals
-    union all
-    select 6, 'flagged_providers', flagged_providers, 'count',
-        'Train providers labelled PotentialFraud = Yes by the dataset.'
-    from provider_totals
-    union all
-    select 7, 'flagged_provider_rate', round(cast(flagged_providers as numeric) / train_providers, 4), 'ratio',
-        'flagged_providers / train_providers, rounded to 4 decimals.'
-    from provider_totals
-    union all
-    select 8, 'flagged_reimbursed_usd', flagged_reimbursed_usd, 'usd',
-        'Reimbursed amount on all claims (inpatient and outpatient) billed by flagged providers.'
-    from claim_totals
-    union all
-    select 9, 'flagged_reimbursed_share', round(flagged_reimbursed_usd / total_reimbursed_usd, 4), 'ratio',
-        'flagged_reimbursed_usd / total_reimbursed_usd, rounded to 4 decimals.'
-    from claim_totals
+    cross join provider_totals
+    cross join lateral (
+        values
+            (
+                1, 'total_claims', cast(claim_totals.total_claims as numeric), 'count',
+                'Inpatient plus outpatient claims in the train split.'
+            ),
+            (
+                2, 'inpatient_claims', claim_totals.inpatient_claims, 'count',
+                'Train-split inpatient claims.'
+            ),
+            (
+                3, 'outpatient_claims', claim_totals.outpatient_claims, 'count',
+                'Train-split outpatient claims.'
+            ),
+            (
+                4, 'total_reimbursed_usd', claim_totals.total_reimbursed_usd, 'usd',
+                'Sum of InscClaimAmtReimbursed over all train-split claims.'
+            ),
+            (
+                5, 'train_providers', provider_totals.train_providers, 'count',
+                'Providers in the labelled train split.'
+            ),
+            (
+                6, 'flagged_providers', provider_totals.flagged_providers, 'count',
+                'Train providers labelled PotentialFraud = Yes by the dataset.'
+            ),
+            (
+                7, 'flagged_provider_rate',
+                round(cast(provider_totals.flagged_providers as numeric) / provider_totals.train_providers, 4),
+                'ratio', 'flagged_providers / train_providers, rounded to 4 decimals.'
+            ),
+            (
+                8, 'flagged_reimbursed_usd', claim_totals.flagged_reimbursed_usd, 'usd',
+                'Reimbursed amount on all claims (inpatient and outpatient) billed by flagged providers.'
+            ),
+            (
+                9, 'flagged_reimbursed_share',
+                round(claim_totals.flagged_reimbursed_usd / claim_totals.total_reimbursed_usd, 4),
+                'ratio', 'flagged_reimbursed_usd / total_reimbursed_usd, rounded to 4 decimals.'
+            )
+    ) as metric_rows (sort_order, metric_name, metric_value, metric_unit, definition)
 
 )
 

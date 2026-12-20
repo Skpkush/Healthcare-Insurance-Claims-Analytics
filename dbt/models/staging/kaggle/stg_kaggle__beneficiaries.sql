@@ -18,9 +18,15 @@ with
 
 unioned as (
 
-    select *, 'train' as source_split from {{ source('kaggle', 'train_beneficiary') }}
+    select
+        *,
+        'train' as source_split
+    from {{ source('kaggle', 'train_beneficiary') }}
     union all
-    select *, 'test' as source_split from {{ source('kaggle', 'test_beneficiary') }}
+    select
+        *,
+        'test' as source_split
+    from {{ source('kaggle', 'test_beneficiary') }}
 
 ),
 
@@ -36,7 +42,7 @@ renamed as (
         cast({{ clean_text('county') }} as integer) as county_code,
         coalesce({{ clean_text('renaldiseaseindicator') }} = 'Y', false) as has_renal_disease,
         {%- for name, col in chronic.items() %}
-        coalesce({{ clean_text(col) }} = '1', false) as has_chronic_{{ name }},
+            coalesce({{ clean_text(col) }} = '1', false) as has_chronic_{{ name }},
         {%- endfor %}
         cast({{ clean_text('noofmonths_partacov') }} as smallint) as part_a_coverage_months,
         cast({{ clean_text('noofmonths_partbcov') }} as smallint) as part_b_coverage_months,
@@ -51,4 +57,4 @@ renamed as (
 
 select distinct on (beneficiary_id) *
 from renamed
-order by beneficiary_id, source_split desc
+order by beneficiary_id asc, source_split desc

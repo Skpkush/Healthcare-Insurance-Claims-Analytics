@@ -35,7 +35,8 @@ scored as (
             + norm_frequency * {{ w.frequency }}
             + norm_amount * {{ w.amount }}
             + norm_renal * {{ w.renal }}
-            as numeric), 4) as risk_score
+            as numeric
+        ), 4) as risk_score
     from normalized
 
 )

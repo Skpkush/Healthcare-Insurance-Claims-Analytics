@@ -2,7 +2,6 @@ select
     beneficiary_id,
     birth_date,
     death_date,
-    death_date is not null as is_deceased,
     gender_code,
     race_code,
     state_code,
@@ -24,6 +23,7 @@ select
     ip_annual_reimbursement_usd,
     ip_annual_deductible_usd,
     op_annual_reimbursement_usd,
-    op_annual_deductible_usd
+    op_annual_deductible_usd,
+    death_date is not null as is_deceased
 from {{ ref('stg_kaggle__beneficiaries') }}
 where source_split = 'train'

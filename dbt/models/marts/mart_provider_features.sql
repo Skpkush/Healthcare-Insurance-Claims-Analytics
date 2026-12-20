@@ -67,13 +67,13 @@ provider_patient_risk as (
     -- Claim-weighted: a patient with many claims counts once per claim.
     select
         claims.provider_id,
-        avg(risk.risk_score) as avg_patient_risk_score,
-        cast(count(*) filter (where risk.risk_tier = 'High') as float)
+        avg(patient_risk_scores.risk_score) as avg_patient_risk_score,
+        cast(count(*) filter (where patient_risk_scores.risk_tier = 'High') as float)
         / nullif(count(*), 0) as pct_high_risk_patients,
-        avg(risk.chronic_count) as avg_patient_chronic_count
+        avg(patient_risk_scores.chronic_count) as avg_patient_chronic_count
     from claims
-    inner join {{ ref('mart_patient_risk') }} as risk
-        on claims.beneficiary_id = risk.beneficiary_id
+    inner join {{ ref('mart_patient_risk') }} as patient_risk_scores
+        on claims.beneficiary_id = patient_risk_scores.beneficiary_id
     group by claims.provider_id
 
 ),
