@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_kaggle__providers
+    description: One row per provider from both splits. Label mapped to a boolean; null for the unlabelled test split.
+    columns:
+      - name: provider_id
+        description: Provider ID.
+        data_tests: [unique, not_null]
+      - name: is_flagged
+        description: True when PotentialFraud = 'Yes'. Null for test-split providers.
+      - name: dataset_split
+        description: Kaggle split the provider comes from.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [train, test]
+
+  - name: stg_kaggle__beneficiaries
+    description: >
+      One row per beneficiary from both splits. Some beneficiaries appear in both the train and test
+      files with identical rows; the train copy is kept.
+      Chronic flags (1 = yes, 2 = no) and the renal indicator ('Y'/'0') become booleans.
+    columns:
+      - name: beneficiary_id
+        description: Beneficiary ID.
+        data_tests: [unique, not_null]
+      - name: birth_date
+        description: Date of birth.
+        data_tests: [not_null]
+      - name: death_date
+        description: Date of death; null if alive.
+      - name: source_split
+        description: Which file the kept row came from (train preferred).
+
+  - name: stg_kaggle__inpatient_claims
+    description: One row per inpatient claim from both splits, typed. Codes have 'NA' nulled and any trailing '.0' removed.
+    columns:
+      - name: claim_id
+        description: Claim ID.
+        data_tests: [unique, not_null]
+      - name: dataset_split
+        description: Kaggle split.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [train, test]
+
+  - name: stg_kaggle__outpatient_claims
+    description: One row per outpatient claim from both splits, typed the same way as inpatient claims.
+    columns:
+      - name: claim_id
+        description: Claim ID.
+        data_tests: [unique, not_null]
+      - name: dataset_split
+        description: Kaggle split.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [train, test]

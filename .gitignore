@@ -47,3 +47,4 @@ dbt/dbt_packages/
 dbt/package-lock.yml
 logs/
 !dbt/seeds/*.csv
+dbt/.user.yml
