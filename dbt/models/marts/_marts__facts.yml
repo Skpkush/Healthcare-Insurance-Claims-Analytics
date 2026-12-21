@@ -1,0 +1,174 @@
+version: 2
+
+models:
+  - name: fct_claims
+    description: >
+      One row per train-split claim, inpatient and outpatient together. Incremental on
+      claim_id (delete+insert with a lookback window on claim_start_date). The source is
+      static, so incremental runs add nothing; the configuration shows the pattern for a
+      growing feed. Run with --full-refresh to rebuild from scratch.
+    columns:
+      - name: claim_id
+        data_type: text
+        description: Claim ID. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: claim_type
+        data_type: text
+        description: inpatient or outpatient.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [inpatient, outpatient]
+      - name: provider_id
+        data_type: text
+        description: Billing provider. FK to dim_provider.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_provider')
+                field: provider_id
+      - name: beneficiary_id
+        data_type: text
+        description: Patient. FK to dim_beneficiary.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_beneficiary')
+                field: beneficiary_id
+      - name: claim_start_date
+        data_type: date
+        description: Claim start date. FK to dim_date.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - name: claim_end_date
+        data_type: date
+        description: Claim end date. FK to dim_date.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: calendar_date
+      - {name: admission_date, data_type: date, description: Hospital admission date; inpatient only, null for outpatient.}
+      - {name: discharge_date, data_type: date, description: Hospital discharge date; inpatient only, null for outpatient.}
+      - {name: claim_duration_days, data_type: integer, description: claim_end_date minus claim_start_date in days.}
+      - name: reimbursed_usd
+        data_type: "numeric(12,2)"
+        description: Amount reimbursed for the claim (InscClaimAmtReimbursed).
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - name: deductible_paid_usd
+        data_type: "numeric(12,2)"
+        description: Deductible paid by the beneficiary; null where the source has NA.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+      - {name: attending_physician_id, data_type: text, description: Attending physician ID.}
+      - {name: operating_physician_id, data_type: text, description: Operating physician ID.}
+      - {name: other_physician_id, data_type: text, description: Other physician ID.}
+      - name: admit_diagnosis_code
+        data_type: text
+        description: Admitting diagnosis code. FK to dim_diagnosis when present.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_diagnosis')
+                field: diagnosis_code
+      - {name: diagnosis_group_code, data_type: text, description: DRG code; inpatient only.}
+      - {name: diagnosis_count, data_type: integer, description: Number of filled diagnosis positions (0-10).}
+      - {name: procedure_count, data_type: integer, description: Number of filled procedure positions (0-6).}
+
+  - name: bridge_claim_diagnosis
+    description: Many-to-many link between claims and diagnosis codes, one row per filled position 1-10.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [claim_id, diagnosis_position]
+    columns:
+      - name: claim_id
+        data_type: text
+        description: FK to fct_claims.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_claims')
+                field: claim_id
+      - name: diagnosis_position
+        data_type: smallint
+        description: Position on the claim, 1 = principal diagnosis.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 10
+      - name: diagnosis_code
+        data_type: text
+        description: FK to dim_diagnosis.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_diagnosis')
+                field: diagnosis_code
+      - {name: is_primary, data_type: boolean, description: True for position 1.}
+
+  - name: bridge_claim_procedure
+    description: Many-to-many link between claims and procedure codes, one row per filled position 1-6.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [claim_id, procedure_position]
+    columns:
+      - name: claim_id
+        data_type: text
+        description: FK to fct_claims.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_claims')
+                field: claim_id
+      - name: procedure_position
+        data_type: smallint
+        description: Position on the claim, 1-6.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 6
+      - name: procedure_code
+        data_type: text
+        description: FK to dim_procedure.
+        constraints: [{type: not_null}]
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_procedure')
+                field: procedure_code

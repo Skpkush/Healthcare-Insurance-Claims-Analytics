@@ -4,16 +4,8 @@
 #   .venv\Scripts\Activate.ps1
 #   pip install -r requirements.txt
 
-# Data acquisition + raw load (data/download_data.py, etl/load_raw.py)
-kaggle>=2.1.2
-six>=1.16  # kaggle 2.2.x imports six without declaring it
-psycopg[binary]>=3.2
-python-dotenv>=1.2.2
-
-# Analytics engineering (dbt project in dbt/, lint config)
-dbt-postgres>=1.9
-sqlfluff>=3.3
-sqlfluff-templater-dbt>=3.3
+# Load, dbt and lint tooling (also used alone by CI)
+-r requirements-dbt.txt
 
 # Data + analysis
 pandas>=3.0.2

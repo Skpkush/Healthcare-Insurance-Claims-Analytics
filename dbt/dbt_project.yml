@@ -1,0 +1,47 @@
+name: healthcare_fraud
+version: "1.0.0"
+config-version: 2
+profile: healthcare_fraud
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+target-path: target
+clean-targets: [target, dbt_packages]
+
+vars:
+  # Age anchor kept from the original risk-score view so the saved v1 models still score.
+  risk_age_anchor_date: "2010-12-31"
+  risk_weights:
+    age: 0.35
+    chronic: 0.25
+    frequency: 0.20
+    amount: 0.15
+    renal: 0.05
+  risk_tier_cutoffs:
+    low_max: 0.33
+    medium_max: 0.66
+
+models:
+  healthcare_fraud:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+      +contract:
+        enforced: true
+
+seeds:
+  healthcare_fraud:
+    +schema: seeds
+
+data_tests:
+  healthcare_fraud:
+    +store_failures: false

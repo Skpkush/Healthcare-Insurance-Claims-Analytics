@@ -1,0 +1,23 @@
+version: 2
+
+seeds:
+  - name: icd9_diagnosis_descriptions
+    description: >
+      ICD-9-CM diagnosis codes with long descriptions, version 32 (the final ICD-9-CM
+      release, effective 2014-10-01). Built by scripts/build_icd9_seed.py from the CMS file
+      CMS32_DESC_LONG_DX.txt in
+      https://www.cms.gov/medicare/coding/icd9providerdiagnosticcodes/downloads/icd-9-cm-v32-master-descriptions.zip
+      (source page: https://www.cms.gov/medicare/coding-billing/icd-10-codes/icd-9-cm-diagnosis-procedure-codes-abbreviated-and-full-code-titles).
+      Codes are stored without the dot, matching the claim files. Codes retired before
+      v32 are not in this file, so some claim codes have no description.
+    config:
+      column_types:
+        diagnosis_code: text
+        description: text
+    columns:
+      - name: diagnosis_code
+        description: ICD-9-CM diagnosis code without dot, leading zeros kept.
+        data_tests: [unique, not_null]
+      - name: description
+        description: CMS long description.
+        data_tests: [not_null]

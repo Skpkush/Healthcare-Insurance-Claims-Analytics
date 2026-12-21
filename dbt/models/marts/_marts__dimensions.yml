@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar from 2008-01-01 to 2010-12-31, one row per day, generated in SQL. Covers every claim, admission and discharge date.
+    columns:
+      - name: calendar_date
+        data_type: date
+        description: The day. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - {name: calendar_year, data_type: integer, description: Calendar year.}
+      - {name: calendar_quarter, data_type: integer, description: Calendar quarter 1-4.}
+      - {name: month_number, data_type: integer, description: Month 1-12.}
+      - {name: month_name, data_type: text, description: Full month name, e.g. January.}
+      - {name: year_month, data_type: text, description: "Year and month as YYYY-MM, sorts correctly as text."}
+      - {name: month_start_date, data_type: date, description: First day of the month.}
+      - {name: iso_day_of_week, data_type: integer, description: ISO weekday, 1 = Monday to 7 = Sunday.}
+      - {name: day_name, data_type: text, description: Full weekday name.}
+      - {name: is_weekend, data_type: boolean, description: True on Saturday and Sunday.}
+
+  - name: dim_provider
+    description: One row per train-split provider with the dataset's fraud label. The label is the target; it is not a model prediction.
+    columns:
+      - name: provider_id
+        data_type: text
+        description: Provider ID. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: is_flagged
+        data_type: boolean
+        description: True when the dataset labels the provider PotentialFraud = 'Yes'.
+        constraints: [{type: not_null}]
+        data_tests: [not_null]
+
+  - name: dim_beneficiary
+    description: One row per beneficiary in the train beneficiary file, with demographics, chronic conditions and annual amounts.
+    columns:
+      - name: beneficiary_id
+        data_type: text
+        description: Beneficiary ID. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - {name: birth_date, data_type: date, description: Date of birth.}
+      - {name: death_date, data_type: date, description: Date of death; null if alive.}
+      - {name: is_deceased, data_type: boolean, description: True when death_date is present.}
+      - {name: gender_code, data_type: smallint, description: Gender code as published (1 or 2); the dataset does not document the mapping.}
+      - {name: race_code, data_type: smallint, description: Race code as published; mapping not documented by the dataset.}
+      - {name: state_code, data_type: smallint, description: State code.}
+      - {name: county_code, data_type: integer, description: County code.}
+      - {name: has_renal_disease, data_type: boolean, description: End-stage renal disease indicator.}
+      - {name: has_chronic_alzheimer, data_type: boolean, description: Chronic condition - Alzheimer's.}
+      - {name: has_chronic_heart_failure, data_type: boolean, description: Chronic condition - heart failure.}
+      - {name: has_chronic_kidney_disease, data_type: boolean, description: Chronic condition - kidney disease.}
+      - {name: has_chronic_cancer, data_type: boolean, description: Chronic condition - cancer.}
+      - {name: has_chronic_obstr_pulmonary, data_type: boolean, description: Chronic condition - obstructive pulmonary disease.}
+      - {name: has_chronic_depression, data_type: boolean, description: Chronic condition - depression.}
+      - {name: has_chronic_diabetes, data_type: boolean, description: Chronic condition - diabetes.}
+      - {name: has_chronic_ischemic_heart, data_type: boolean, description: Chronic condition - ischemic heart disease.}
+      - {name: has_chronic_osteoporosis, data_type: boolean, description: Chronic condition - osteoporosis.}
+      - {name: has_chronic_rheumatoid_arthritis, data_type: boolean, description: Chronic condition - rheumatoid arthritis.}
+      - {name: has_chronic_stroke, data_type: boolean, description: Chronic condition - stroke.}
+      - {name: part_a_coverage_months, data_type: smallint, description: Months of Medicare Part A coverage.}
+      - {name: part_b_coverage_months, data_type: smallint, description: Months of Medicare Part B coverage.}
+      - {name: ip_annual_reimbursement_usd, data_type: "numeric(12,2)", description: Annual inpatient reimbursement from the beneficiary file.}
+      - {name: ip_annual_deductible_usd, data_type: "numeric(12,2)", description: Annual inpatient deductible from the beneficiary file.}
+      - {name: op_annual_reimbursement_usd, data_type: "numeric(12,2)", description: Annual outpatient reimbursement from the beneficiary file.}
+      - {name: op_annual_deductible_usd, data_type: "numeric(12,2)", description: Annual outpatient deductible from the beneficiary file.}
+
+  - name: dim_diagnosis
+    description: Every diagnosis code that appears on a train claim (positions 1-10 or admitting), with the CMS ICD-9-CM v32 description where one exists.
+    columns:
+      - name: diagnosis_code
+        data_type: text
+        description: ICD-9 diagnosis code without dot. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - {name: description, data_type: text, description: CMS long description; null when the code is not in the v32 file.}
+      - {name: has_description, data_type: boolean, description: True when a CMS description was found.}
+
+  - name: dim_procedure
+    description: Every procedure code that appears on a train claim. No description seed is loaded for procedures.
+    columns:
+      - name: procedure_code
+        data_type: text
+        description: ICD-9 procedure code without dot. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]

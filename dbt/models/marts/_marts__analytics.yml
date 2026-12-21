@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: mart_patient_risk
+    description: >
+      Five-factor patient risk score for every train-file beneficiary. Age, chronic-condition
+      count, claim frequency and total reimbursed are each scaled with percent_rank; renal
+      disease is 0/1. Weights (var risk_weights) and tier cut-offs (var risk_tier_cutoffs)
+      are set in dbt_project.yml. Age is measured at var risk_age_anchor_date (2010-12-31),
+      a year after the last claim, kept from the original view so the saved models still score.
+      The score is a descriptive ranking, not a validated clinical risk model.
+    columns:
+      - name: beneficiary_id
+        data_type: text
+        description: Beneficiary ID. Primary key, FK to dim_beneficiary.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_beneficiary')
+                field: beneficiary_id
+      - {name: age_years, data_type: integer, description: Whole years of age at risk_age_anchor_date.}
+      - {name: chronic_count, data_type: integer, description: Number of the 11 chronic-condition flags set (0-11).}
+      - {name: has_renal_disease, data_type: boolean, description: End-stage renal disease indicator.}
+      - {name: claim_count, data_type: bigint, description: Train-split claims for this beneficiary (0 if none).}
+      - {name: total_reimbursed_usd, data_type: "numeric(14,2)", description: Reimbursed amount across those claims.}
+      - name: risk_score
+        data_type: "numeric(6,4)"
+        description: Weighted composite in [0, 1], rounded to 4 decimals.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+      - name: risk_tier
+        data_type: text
+        description: Low (score <= low_max), Medium (<= medium_max) or High.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Low, Medium, High]
+
+  - name: mart_provider_features
+    description: >
+      One row per train provider: the 24-feature matrix plus the label used by the fraud
+      models. A dbt port of the old mv_provider_features; column names, order, types and
+      rounding are identical so ml/models/*.joblib can score it. Volume features count
+      claims; patient-risk features are claim-weighted. Providers always have at least one
+      claim in this dataset, so feature nulls only arise from division by zero or no diagnoses.
+    columns:
+      - name: provider_id
+        data_type: text
+        description: Provider ID. Primary key, FK to dim_provider.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_provider')
+                field: provider_id
+      - name: label
+        data_type: integer
+        description: 1 if the dataset flags the provider, else 0. The model target, not a feature.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - {name: total_claims, data_type: bigint, description: Claims billed.}
+      - {name: unique_patients, data_type: bigint, description: Distinct beneficiaries billed.}
+      - {name: active_days, data_type: bigint, description: Distinct claim start dates.}
+      - {name: claims_per_patient, data_type: "numeric(8,2)", description: total_claims / unique_patients.}
+      - {name: claims_per_active_day, data_type: "numeric(8,2)", description: total_claims / active_days.}
+      - {name: inpatient_claims, data_type: bigint, description: Inpatient claims billed.}
+      - {name: outpatient_claims, data_type: bigint, description: Outpatient claims billed.}
+      - {name: inpatient_ratio, data_type: "numeric(5,4)", description: inpatient_claims / total_claims.}
+      - {name: total_reimbursed, data_type: "numeric(14,2)", description: "Sum reimbursed, USD (name kept from the original view for model compatibility)."}
+      - {name: avg_claim_amount, data_type: "numeric(12,2)", description: "Mean reimbursed per claim, USD."}
+      - {name: stddev_claim_amount, data_type: "numeric(12,2)", description: "Sample standard deviation of reimbursed per claim, USD; null for one-claim providers."}
+      - {name: median_claim, data_type: "numeric(12,2)", description: "Median reimbursed per claim, USD."}
+      - {name: max_claim_amount, data_type: "numeric(12,2)", description: "Largest single claim reimbursed, USD."}
+      - {name: coefficient_of_variation, data_type: "numeric(6,4)", description: stddev_claim_amount / avg_claim_amount.}
+      - {name: peak_daily_claims, data_type: bigint, description: Most claims started on one day.}
+      - {name: avg_daily_claims, data_type: "numeric(6,2)", description: Mean claims per active day.}
+      - {name: avg_diagnoses_per_claim, data_type: "numeric(5,2)", description: Mean filled diagnosis positions over claims that have at least one.}
+      - {name: max_diagnoses_per_claim, data_type: bigint, description: Most diagnosis positions filled on one claim.}
+      - {name: claims_with_9plus_diagnoses, data_type: bigint, description: Claims with 9 or 10 diagnosis positions filled.}
+      - {name: avg_patient_risk_score, data_type: "numeric(5,4)", description: Claim-weighted mean of mart_patient_risk.risk_score.}
+      - {name: pct_high_risk_patients, data_type: "numeric(5,4)", description: Share of claims whose patient is in the High risk tier.}
+      - {name: avg_patient_chronic_count, data_type: "numeric(5,2)", description: Claim-weighted mean patient chronic_count.}
+      - {name: distinct_attending_physicians, data_type: bigint, description: Distinct attending physician IDs.}
+      - {name: distinct_operating_physicians, data_type: bigint, description: Distinct operating physician IDs.}
+
+  - name: mart_portfolio_kpis
+    description: >
+      One row per headline metric. This is the single definition of total claims, total
+      reimbursed, flagged providers, flagged rate, flagged reimbursed and flagged share.
+      Power BI and the README take these figures from here, and the reconciliation tests in
+      tests/reconciliation pin them.
+    columns:
+      - name: metric_name
+        data_type: text
+        description: Metric identifier. Primary key.
+        constraints: [{type: not_null}, {type: primary_key}]
+        data_tests: [unique, not_null]
+      - name: metric_value
+        data_type: "numeric(18,4)"
+        description: Metric value; ratios are rounded to 4 decimals.
+        constraints: [{type: not_null}]
+        data_tests: [not_null]
+      - name: metric_unit
+        data_type: text
+        description: count, usd or ratio.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [count, usd, ratio]
+      - {name: definition, data_type: text, description: Plain-language definition of the metric.}
+      - {name: sort_order, data_type: integer, description: Display order.}

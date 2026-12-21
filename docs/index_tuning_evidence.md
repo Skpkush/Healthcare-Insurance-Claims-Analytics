@@ -2,7 +2,7 @@
 
 ## Methodology
 
-Profiled four representative Day 5 queries with `EXPLAIN (ANALYZE, BUFFERS)` before and after adding 8 new indexes (DDL: [`sql/schema/10_create_performance_indexes.sql`](../sql/schema/10_create_performance_indexes.sql)). Re-ran a third pass with `work_mem = 256MB` to isolate index effects from sort-spill effects.
+Profiled four representative Day 5 queries with `EXPLAIN (ANALYZE, BUFFERS)` before and after adding 8 new indexes (DDL: [`sql/schema/10_create_performance_indexes.sql`](https://github.com/Skpkush/Healthcare-Insurance-Claims-Analytics/blob/b357648/sql/schema/10_create_performance_indexes.sql), removed in v3 when dbt took over the schema; `fct_claims` and the bridges now carry their indexes in dbt config). Re-ran a third pass with `work_mem = 256MB` to isolate index effects from sort-spill effects.
 
 All times are `Execution Time` from EXPLAIN ANALYZE on a quiet local Postgres 18 instance, single warm-cache run.
 

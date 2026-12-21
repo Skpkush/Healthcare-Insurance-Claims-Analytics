@@ -1,0 +1,170 @@
+version: 2
+
+sources:
+  - name: kaggle
+    schema: raw
+    description: >
+      Kaggle "Healthcare Provider Fraud Detection Analysis" (rohitrox), loaded as-is by
+      etl/load_raw.py. Every column is text; missing values arrive as 'NA' or ''.
+      The data is static: claim dates run from 2008-11-27 to 2009-12-31 and the files
+      are never updated, so no freshness checks are configured. Only the train split
+      carries the PotentialFraud label.
+    tables:
+      - name: train_providers
+        description: One row per train-split provider with its fraud label.
+        columns:
+          - name: provider
+            description: Provider ID, e.g. PRV51001.
+          - name: potentialfraud
+            description: Label from the dataset, 'Yes' or 'No'.
+
+      - name: test_providers
+        description: One row per test-split provider. No label.
+        columns:
+          - name: provider
+            description: Provider ID.
+
+      - name: train_beneficiary
+        description: &bene_desc Beneficiary demographics, chronic conditions and annual amounts.
+        columns: &bene_cols
+          - name: beneid
+            description: Beneficiary ID, e.g. BENE11001.
+          - name: dob
+            description: Date of birth (YYYY-MM-DD).
+          - name: dod
+            description: Date of death, 'NA' if alive.
+          - name: gender
+            description: Gender code (1 or 2); the dataset does not publish the mapping.
+          - name: race
+            description: Race code; the dataset does not publish the mapping.
+          - name: renaldiseaseindicator
+            description: End-stage renal disease, 'Y' or '0'.
+          - name: state
+            description: State code.
+          - name: county
+            description: County code.
+          - name: noofmonths_partacov
+            description: Months of Medicare Part A coverage (0-12).
+          - name: noofmonths_partbcov
+            description: Months of Medicare Part B coverage (0-12).
+          - name: chroniccond_alzheimer
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_heartfailure
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_kidneydisease
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_cancer
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_obstrpulmonary
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_depression
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_diabetes
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_ischemicheart
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_osteoporasis
+            description: Chronic condition flag, 1 = yes, 2 = no (column name misspelt in the source).
+          - name: chroniccond_rheumatoidarthritis
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: chroniccond_stroke
+            description: Chronic condition flag, 1 = yes, 2 = no.
+          - name: ipannualreimbursementamt
+            description: Annual inpatient reimbursement, USD.
+          - name: ipannualdeductibleamt
+            description: Annual inpatient deductible, USD.
+          - name: opannualreimbursementamt
+            description: Annual outpatient reimbursement, USD.
+          - name: opannualdeductibleamt
+            description: Annual outpatient deductible, USD.
+
+      - name: test_beneficiary
+        description: *bene_desc
+        columns: *bene_cols
+
+      - name: train_inpatient
+        description: &ip_desc One row per inpatient claim (hospital admission).
+        columns: &ip_cols
+          - name: beneid
+            description: Beneficiary ID.
+          - name: claimid
+            description: Claim ID, unique across inpatient and outpatient files.
+          - name: claimstartdt
+            description: Claim start date.
+          - name: claimenddt
+            description: Claim end date.
+          - name: provider
+            description: Provider ID.
+          - name: inscclaimamtreimbursed
+            description: Amount reimbursed for the claim, USD.
+          - name: attendingphysician
+            description: Attending physician ID.
+          - name: operatingphysician
+            description: Operating physician ID.
+          - name: otherphysician
+            description: Other physician ID.
+          - name: admissiondt
+            description: Admission date.
+          - name: clmadmitdiagnosiscode
+            description: ICD-9 admitting diagnosis code, no dot.
+          - name: deductibleamtpaid
+            description: Deductible paid, USD.
+          - name: dischargedt
+            description: Discharge date.
+          - name: diagnosisgroupcode
+            description: Diagnosis Related Group (DRG) code.
+          - &diag {name: clmdiagnosiscode_1, description: "ICD-9 diagnosis code in position 1-10, no dot."}
+          - {<<: *diag, name: clmdiagnosiscode_2}
+          - {<<: *diag, name: clmdiagnosiscode_3}
+          - {<<: *diag, name: clmdiagnosiscode_4}
+          - {<<: *diag, name: clmdiagnosiscode_5}
+          - {<<: *diag, name: clmdiagnosiscode_6}
+          - {<<: *diag, name: clmdiagnosiscode_7}
+          - {<<: *diag, name: clmdiagnosiscode_8}
+          - {<<: *diag, name: clmdiagnosiscode_9}
+          - {<<: *diag, name: clmdiagnosiscode_10}
+          - &proc {name: clmprocedurecode_1, description: "ICD-9 procedure code in position 1-6, no dot."}
+          - {<<: *proc, name: clmprocedurecode_2}
+          - {<<: *proc, name: clmprocedurecode_3}
+          - {<<: *proc, name: clmprocedurecode_4}
+          - {<<: *proc, name: clmprocedurecode_5}
+          - {<<: *proc, name: clmprocedurecode_6}
+
+      - name: test_inpatient
+        description: *ip_desc
+        columns: *ip_cols
+
+      - name: train_outpatient
+        description: &op_desc One row per outpatient claim. Same columns as inpatient minus admission, discharge and DRG.
+        columns: &op_cols
+          - {name: beneid, description: Beneficiary ID.}
+          - {name: claimid, description: Claim ID.}
+          - {name: claimstartdt, description: Claim start date.}
+          - {name: claimenddt, description: Claim end date.}
+          - {name: provider, description: Provider ID.}
+          - {name: inscclaimamtreimbursed, description: "Amount reimbursed for the claim, USD."}
+          - {name: attendingphysician, description: Attending physician ID.}
+          - {name: operatingphysician, description: Operating physician ID.}
+          - {name: otherphysician, description: Other physician ID.}
+          - {<<: *diag, name: clmdiagnosiscode_1}
+          - {<<: *diag, name: clmdiagnosiscode_2}
+          - {<<: *diag, name: clmdiagnosiscode_3}
+          - {<<: *diag, name: clmdiagnosiscode_4}
+          - {<<: *diag, name: clmdiagnosiscode_5}
+          - {<<: *diag, name: clmdiagnosiscode_6}
+          - {<<: *diag, name: clmdiagnosiscode_7}
+          - {<<: *diag, name: clmdiagnosiscode_8}
+          - {<<: *diag, name: clmdiagnosiscode_9}
+          - {<<: *diag, name: clmdiagnosiscode_10}
+          - {<<: *proc, name: clmprocedurecode_1}
+          - {<<: *proc, name: clmprocedurecode_2}
+          - {<<: *proc, name: clmprocedurecode_3}
+          - {<<: *proc, name: clmprocedurecode_4}
+          - {<<: *proc, name: clmprocedurecode_5}
+          - {<<: *proc, name: clmprocedurecode_6}
+          - {name: deductibleamtpaid, description: "Deductible paid, USD."}
+          - {name: clmadmitdiagnosiscode, description: "ICD-9 admitting diagnosis code, no dot."}
+
+      - name: test_outpatient
+        description: *op_desc
+        columns: *op_cols

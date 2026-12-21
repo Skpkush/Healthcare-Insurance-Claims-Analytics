@@ -1,8 +1,10 @@
 """Rebuild the provider feature matrix from the raw Kaggle CSVs, no database needed.
 
-Pandas port of sql/analysis/05_risk_scoring/01_patient_risk_score_view.sql and
-ml/features/01_provider_features.sql. Column names, order and rounding match
-mv_provider_features so the saved v1 models can score this output directly.
+Pandas port of the dbt marts mart_patient_risk and mart_provider_features (formerly the
+materialized views mv_patient_risk_score and mv_provider_features). Column names and order
+match, so the saved v1 models can score this output directly. Two differences from the mart:
+pandas rounds half to even (Postgres rounds half away from zero), and this function applies
+the training notebook's median imputation, while the mart leaves those values null.
 """
 from pathlib import Path
 
