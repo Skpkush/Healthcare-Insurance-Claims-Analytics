@@ -612,6 +612,263 @@ table _Measures
 		displayFolder: Checks
 		lineageTag: a30f3b7c-b0ea-5195-90ad-2a75b4bb928a
 
+	/// Reimbursed amount per provider with claims in context.
+	measure 'Reimbursed per Provider' = DIVIDE([Total Reimbursed], [Providers])
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: 85465a35-cdc5-5de7-91e6-8e76cdfb2786
+
+	/// Reimbursed per flagged provider divided by reimbursed per provider that is not flagged.
+	measure 'Flagged Provider Multiple' =
+			DIVIDE(
+			    CALCULATE([Reimbursed per Provider], KEEPFILTERS(Provider[Is Flagged] = TRUE())),
+			    CALCULATE([Reimbursed per Provider], KEEPFILTERS(Provider[Is Flagged] = FALSE()))
+			)
+		formatString: 0.0
+		displayFolder: Fraud
+		lineageTag: 0dc2fdc8-3664-52bb-9476-640bfe1a5b2a
+
+	/// Share of claims that are inpatient.
+	measure 'Inpatient Claim Share' = DIVIDE(CALCULATE([Total Claims], KEEPFILTERS(Claims[Claim Type] = "inpatient")), [Total Claims])
+		formatString: 0.0%
+		displayFolder: Volume
+		lineageTag: bdd50b7a-7eb0-5e3a-a869-936172995bbd
+
+	/// Share of the reimbursed amount that is on inpatient claims.
+	measure 'Inpatient Reimbursed Share' = DIVIDE(CALCULATE([Total Reimbursed], KEEPFILTERS(Claims[Claim Type] = "inpatient")), [Total Reimbursed])
+		formatString: 0.0%
+		displayFolder: Money
+		lineageTag: 5638a75b-0993-517d-9f83-5f656bbbb3c4
+
+	/// Share of the reimbursed amount shown in the visual that belongs to this row.
+	measure 'Reimbursed Share' = DIVIDE([Total Reimbursed], CALCULATE([Total Reimbursed], ALLSELECTED(Provider)))
+		formatString: 0.0%
+		displayFolder: Money
+		lineageTag: 0fe4d9dd-dc1a-580b-bc85-b1e0849da47b
+
+	/// Flagged providers whose Risk Flag is Critical or High.
+	measure 'Priority Flagged Providers' = CALCULATE([Flagged Providers], KEEPFILTERS(Provider[Risk Flag] IN {"Critical", "High"}))
+		formatString: #,##0
+		displayFolder: Audit Priority
+		lineageTag: f188e28d-0574-55d2-868c-2e18013a40bc
+
+	/// Share of flagged providers whose Risk Flag is Critical or High.
+	measure 'Priority Provider Coverage' = DIVIDE([Priority Flagged Providers], [Flagged Providers])
+		formatString: 0.0%
+		displayFolder: Audit Priority
+		lineageTag: 015fbed0-a6cc-5ef7-9c7a-1751b3b246d3
+
+	/// Share of flagged reimbursement that sits at Critical and High providers.
+	measure 'Priority Reimbursed Coverage' = DIVIDE(CALCULATE([Flagged Reimbursed], KEEPFILTERS(Provider[Risk Flag] IN {"Critical", "High"})), [Flagged Reimbursed])
+		formatString: 0.0%
+		displayFolder: Audit Priority
+		lineageTag: 2c2baabd-4ac8-5ebe-981e-e1d75e4fe444
+
+	/// First and last claim month in context.
+	measure 'Period Label' = FORMAT(MIN(Claims[claim_start_date]), "mmm yyyy") & " to " & FORMAT(MAX(Claims[claim_start_date]), "mmm yyyy")
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 4e1fbb88-4b77-5159-8da0-17f6acceae02
+
+	/// Claims per Patient as text.
+	measure 'Claims per Patient Label' = FORMAT([Claims per Patient], "0.0") & " claims per patient"
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 86d2eb66-8178-54b4-aa54-43771e45868b
+
+	/// High Value Claim Rate and threshold as text.
+	measure 'High Value Label' = FORMAT([High Value Claim Rate], "0.0%") & " of claims, above " & FORMAT([High Value Threshold], "\$#,##0")
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 2d81b7ca-23b9-56f4-bce1-7adb0a877c8b
+
+	/// Priority Flagged Providers as text.
+	measure 'Priority Coverage Label' = FORMAT([Priority Flagged Providers], "#,##0") & " of " & FORMAT([Flagged Providers], "#,##0") & " flagged"
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 13b7aa6b-7b7a-5398-908d-9b423fd53396
+
+	/// Billing rank of the selected provider as text.
+	measure 'Provider Rank Label' = IF(HASONEVALUE(Provider[Provider ID]), "Rank " & FORMAT([Provider Billing Rank], "#,##0") & " by reimbursed")
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 623e18a2-007e-5b5d-b144-61b61bc2c081
+
+	/// Portfolio average claims per provider as text.
+	measure 'Provider Claims Label' = "Provider average " & FORMAT([Portfolio Claims per Provider], "#,##0")
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 4f9d4312-f4f5-5927-aa03-389125d79e00
+
+	/// Flagged Velocity Outliers as text.
+	measure 'Flagged Velocity Label' = FORMAT([Flagged Velocity Outliers] + 0, "#,##0") & " are flagged"
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: e4e14d7c-1139-5733-ae53-88c51b88b341
+
+	/// Cost Multiple vs Healthy as text.
+	measure 'Patient Cost Label' = IF(NOT ISBLANK([Cost Multiple vs Healthy]), FORMAT([Cost Multiple vs Healthy], "0.0") & "x a patient with no conditions")
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 382618d4-b835-547f-88df-dc494adff75c
+
+	/// Top State by Claims as text.
+	measure 'Top State Label' = "Most claims: " & [Top State by Claims]
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: c88e6702-9efb-590e-84f0-fc3d3b3925f6
+
+	/// High Risk Providers as a share of all providers.
+	measure 'Priority Share Label' = FORMAT(DIVIDE([High Risk Providers], [Providers]), "0.0%") & " of providers"
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 24828327-1d19-510e-ab37-8d1058330369
+
+	/// Flagged reimbursement at Critical and High providers, against all flagged reimbursement.
+	measure 'Priority Dollars Label' = FORMAT([Priority Reimbursed Coverage] * [Flagged Reimbursed] / 1000000, "\$0.0") & "M of " & FORMAT([Flagged Reimbursed] / 1000000, "\$0.0") & "M"
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: f0aba16e-b996-58b0-987d-4d566f0a170d
+
+	/// Name of the model behind the test metrics.
+	measure 'Model Test Label' = "Logistic regression"
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 31b81939-3ab8-5ced-9e6b-9da13bba5172
+
+	/// Model Recall as text.
+	measure 'Model Recall Label' = "Recall " & FORMAT([Model Recall], "0.0%")
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: e797c98a-9b8d-5091-bf3a-8bc61c688dae
+
+	/// Share of providers that are flagged and their share of reimbursement.
+	measure 'Insight Concentration' =
+			IF(
+			    [Flagged Providers] > 0,
+			    FORMAT([Flagged Provider Rate], "0.0%") & " of providers are flagged, "
+			        & IF([Flagged Reimbursed Share] > [Flagged Provider Rate] * 1.5, "but", "and") & " they received "
+			        & FORMAT([Flagged Reimbursed Share], "0.0%") & " of all reimbursement.",
+			    "No flagged providers in this selection."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: b8bcdea8-a88a-5b17-b84f-144101c18a2c
+
+	/// How much more a flagged provider receives than one that is not flagged.
+	measure 'Insight Provider Multiple' =
+			IF(
+			    NOT ISBLANK([Flagged Provider Multiple]),
+			    "A flagged provider received " & FORMAT([Flagged Provider Multiple], "0.0") & "x as much as a provider that is not flagged, on average.",
+			    "This selection has only one provider group, so there is nothing to compare."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: d5981380-9115-50a0-9d4e-9dfc25f96b09
+
+	/// What auditing the Critical and High providers would cover.
+	measure 'Insight Audit Priority' =
+			IF(
+			    [Priority Flagged Providers] > 0,
+			    "Auditing the " & FORMAT([High Risk Providers], "#,##0") & " Critical and High providers covers "
+			        & FORMAT([Priority Reimbursed Coverage], "0%") & " of flagged reimbursement.",
+			    "No flagged providers are rated Critical or High in this selection."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: b4753e7b-b566-593f-9e21-25d59d31b7c6
+
+	/// Inpatient share of claims against its share of reimbursement.
+	measure 'Insight Inpatient' =
+			IF(
+			    [Inpatient Claim Share] > 0 && [Inpatient Claim Share] < 1,
+			    "Inpatient stays are " & FORMAT([Inpatient Claim Share], "0.0%") & " of claims but " & FORMAT([Inpatient Reimbursed Share], "0.0%") & " of reimbursement.",
+			    "This selection has only one claim type, so there is nothing to compare."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 61423650-a02b-52f1-9553-5a07604426fd
+
+	/// Cost of the sickest cohort against patients with no chronic condition.
+	measure 'Insight Cohort' =
+			VAR TopCohort = CALCULATE([Cost Multiple vs Healthy], KEEPFILTERS(Beneficiary[Chronic Cohort] = "Very High (9-11)"))
+			RETURN
+			    IF(
+			        NOT ISBLANK(TopCohort),
+			        "Patients with 9 to 11 chronic conditions cost " & FORMAT(TopCohort, "0.0") & "x as much as patients with none.",
+			        "Clear the cohort filter to compare patient groups."
+			    )
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 2311c02b-70eb-5b21-8373-53895ca581e2
+
+	/// State with the most reimbursement at flagged providers.
+	measure 'Insight Top State' =
+			VAR States = ADDCOLUMNS(VALUES(Beneficiary[State]), "@Flagged", [Flagged Reimbursed])
+			VAR TopState = MAXX(TOPN(1, States, [@Flagged], DESC, Beneficiary[State], ASC), Beneficiary[State])
+			VAR TopValue = MAXX(States, [@Flagged])
+			RETURN
+			    IF(
+			        TopValue > 0,
+			        TopState & " patients account for the most reimbursement at flagged providers: " & FORMAT(TopValue / 1000000, "\$0.0") & "M.",
+			        "No reimbursement at flagged providers in this selection."
+			    )
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 6f9eb84f-ee41-595b-a41e-8b50a13cc2d7
+
+	/// Flagged share of providers that peak above 10 claims a day.
+	measure 'Insight Velocity' =
+			IF(
+			    [Velocity Outliers] > 0,
+			    FORMAT([Flagged Velocity Outliers] + 0, "#,##0") & " of the " & FORMAT([Velocity Outliers], "#,##0") & " providers that peaked above 10 claims in a day are flagged.",
+			    "No provider in this selection peaked above 10 claims in a day."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 1f3c96db-6f7c-53fe-8456-08bcf95c41a1
+
+	/// Share of reimbursement held by the top billing quartile.
+	measure 'Insight Quartile' =
+			VAR TopShare = DIVIDE(CALCULATE([Total Reimbursed], KEEPFILTERS(Provider[Billing Quartile] = "Q4 (Highest)")), [Total Reimbursed])
+			RETURN
+			    "The top billing quartile holds " & FORMAT(TopShare + 0, "0.0%") & " of reimbursement and "
+			        & FORMAT(DIVIDE(CALCULATE([Flagged Providers], KEEPFILTERS(Provider[Billing Quartile] = "Q4 (Highest)")), [Flagged Providers]) + 0, "0%") & " of flagged providers."
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 91fafca8-489a-5323-8467-d30dc0e8b098
+
+	/// Held-out test results of the model in plain words.
+	measure 'Insight Model' = "On held-out providers, the model found " & FORMAT([Model Recall], "0%") & " of flagged ones. " & FORMAT([Model Precision], "0%") & " of its alerts were right."
+		formatString: General
+		displayFolder: Insights
+		lineageTag: b8646560-3e28-55a1-a16a-19d276ca2876
+
+	/// Reasons behind the selected provider's Risk Flag, and the next step.
+	measure 'Insight Provider Rating' =
+			IF(
+			    HASONEVALUE(Provider[Provider ID]),
+			    "Rated " & [Provider Risk Flag] & ": model score " & FORMAT([Model Score], "0.00") & ", billing quartile "
+			        & [Provider Billing Quartile] & ", busiest day " & [Peak Daily Claims] & " claims. Next step: " & LOWER([Recommended Action]) & ".",
+			    "Choose a provider to see why it has its rating."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: a51a3719-cde1-5cd9-b70f-179ae215d42b
+
+	/// Plain-language summary of the selected provider.
+	measure 'Insight Provider' =
+			IF(
+			    HASONEVALUE(Provider[Provider ID]),
+			    "Average claim of " & FORMAT([Avg Claim Amount], "\$#,##0") & " is " & FORMAT(DIVIDE([Avg Claim Amount], [Portfolio Avg Claim Amount]), "0.0")
+			        & "x the portfolio average. " & FORMAT([9+ Diagnoses Rate], "0%") & " of claims list 9 or more diagnoses, against "
+			        & FORMAT([Portfolio 9+ Diagnoses Rate], "0%") & " overall.",
+			    "Right-click a provider on another page and choose Drill through to see its detail."
+			)
+		formatString: General
+		displayFolder: Insights
+		lineageTag: 1e4adb9a-9554-5d2f-be21-765eb3a7d61d
+
 	column Placeholder
 		dataType: int64
 		isHidden
