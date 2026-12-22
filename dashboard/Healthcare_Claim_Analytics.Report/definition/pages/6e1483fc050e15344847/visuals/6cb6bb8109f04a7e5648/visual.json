@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "date_key"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "public dim_date.date_key",
-              "nativeQueryRef": "date_key",
+              "queryRef": "Date.Date",
+              "nativeQueryRef": "Date",
               "active": true
             }
           ]
@@ -40,10 +40,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public dim_date"
+                    "Entity": "Date"
                   }
                 },
-                "Property": "date_key"
+                "Property": "Date"
               }
             },
             "direction": "Ascending"
@@ -341,10 +341,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_date"
+                "Entity": "Date"
               }
             },
-            "Property": "date_key"
+            "Property": "Date"
           }
         },
         "type": "Categorical"

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "Cohort"
+                  "Property": "Chronic Cohort"
                 }
               },
-              "queryRef": "public dim_beneficiary.Cohort",
+              "queryRef": "Beneficiary.Chronic Cohort",
               "nativeQueryRef": "First Cohort",
               "active": true
             }
@@ -97,7 +97,7 @@
                 "From": [
                   {
                     "Name": "p",
-                    "Entity": "public dim_beneficiary",
+                    "Entity": "Beneficiary",
                     "Type": 0
                   }
                 ],
@@ -115,7 +115,7 @@
                                       "Source": "p"
                                     }
                                   },
-                                  "Property": "Cohort"
+                                  "Property": "Chronic Cohort"
                                 }
                               }
                             ],

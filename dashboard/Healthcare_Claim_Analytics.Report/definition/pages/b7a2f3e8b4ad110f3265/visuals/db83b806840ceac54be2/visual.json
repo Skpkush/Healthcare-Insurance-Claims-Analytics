@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Billing Quartile"
                 }
               },
-              "queryRef": "public v_provider_features.Billing Quartile",
+              "queryRef": "Provider.Billing Quartile",
               "nativeQueryRef": "Billing Quartile",
               "active": true
             }
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_measures_Fraud_detection"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Quartile Fraud Rate"
+                  "Property": "Flagged Provider Rate"
                 }
               },
-              "queryRef": "_measures_Fraud_detection.Quartile Fraud Rate",
-              "nativeQueryRef": "Quartile Fraud Rate"
+              "queryRef": "_Measures.Flagged Provider Rate",
+              "nativeQueryRef": "Flagged Provider Rate"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_measures_Fraud_detection"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Quartile Fraud Rate"
+                "Property": "Flagged Provider Rate"
               }
             },
             "direction": "Ascending"
@@ -108,10 +108,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public dim_provider"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "is_potentially_fraudulent"
+                        "Property": "Is Flagged"
                       }
                     },
                     "Right": {
@@ -149,7 +149,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
                         "Property": "Billing Quartile"
@@ -190,7 +190,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
                         "Property": "Billing Quartile"
@@ -231,7 +231,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
                         "Property": "Billing Quartile"
@@ -272,7 +272,7 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
                         "Property": "Billing Quartile"

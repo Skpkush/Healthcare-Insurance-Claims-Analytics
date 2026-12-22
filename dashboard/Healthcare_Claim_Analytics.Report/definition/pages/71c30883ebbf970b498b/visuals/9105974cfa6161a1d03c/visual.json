@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Cost per Patient"
+                  "Property": "Reimbursed per Patient"
                 }
               },
-              "queryRef": "_Measures_Operations.Avg Cost per Patient",
-              "nativeQueryRef": "Avg Cost per Patient",
+              "queryRef": "_Measures.Reimbursed per Patient",
+              "nativeQueryRef": "Reimbursed per Patient",
               "format": "\\$#,0.00;-\\$#,0.00;\\$#,0.00"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Measures_Operations"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Avg Cost per Patient"
+                "Property": "Reimbursed per Patient"
               }
             },
             "direction": "Descending"
@@ -101,7 +101,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Cost Multiple vs Healthy"
@@ -117,7 +117,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Avg Cost per Patient",
+            "metadata": "_Measures.Reimbursed per Patient",
             "id": "field-9c0e1cfa-190f-e49f-8883-7c45dc61dacd",
             "order": 0
           }
@@ -377,7 +377,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Avg Cost per Patient"
+            "metadata": "_Measures.Reimbursed per Patient"
           }
         }
       ],
@@ -393,7 +393,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Avg Cost per Patient"
+            "metadata": "_Measures.Reimbursed per Patient"
           }
         }
       ]

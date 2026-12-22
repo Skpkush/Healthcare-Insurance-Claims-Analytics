@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Provider Count"
+                  "Property": "Flagged Providers"
                 }
               },
-              "queryRef": "Executives_measures.Fraud Provider Count",
-              "nativeQueryRef": "Fraud Provider Count"
+              "queryRef": "_Measures.Flagged Providers",
+              "nativeQueryRef": "Flagged Providers"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Fraud Provider Count"
+                "Property": "Flagged Providers"
               }
             },
             "direction": "Descending"
@@ -240,10 +240,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Patient Utilization Rate"
+                  "Property": "Claims per Patient"
                 }
               }
             }
@@ -256,7 +256,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Unique Patients",
+            "metadata": "_Measures.Patients",
             "id": "field-10dcd56c-3eaf-9a28-ca76-36fce698e3b0",
             "order": 0
           }
@@ -308,10 +308,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Rate %"
+                  "Property": "Flagged Provider Rate"
                 }
               }
             }
@@ -324,7 +324,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-6bd5ecbf-36d0-bb36-77eb-a4a12dd7a260",
             "order": 0
           }
@@ -372,7 +372,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         },
         {
@@ -412,7 +412,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-6bd5ecbf-36d0-bb36-77eb-a4a12dd7a260"
           }
         }
@@ -429,7 +429,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         },
         {
@@ -455,7 +455,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-6bd5ecbf-36d0-bb36-77eb-a4a12dd7a260"
           }
         }

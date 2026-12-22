@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Dollar Amount"
+                  "Property": "Flagged Reimbursed"
                 }
               },
-              "queryRef": "Executives_measures.Fraud Dollar Amount",
-              "nativeQueryRef": "Fraud Dollar Amount"
+              "queryRef": "_Measures.Flagged Reimbursed",
+              "nativeQueryRef": "Flagged Reimbursed"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Fraud Dollar Amount"
+                "Property": "Flagged Reimbursed"
               }
             },
             "direction": "Descending"
@@ -103,7 +103,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Dollar Amount",
+            "metadata": "_Measures.Flagged Reimbursed",
             "id": "field-e9c1ff1c-7211-08c9-bf23-09c3c9c17234",
             "order": 0
           }
@@ -115,10 +115,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Dollar % of Total"
+                  "Property": "Flagged Reimbursed Share"
                 }
               }
             }
@@ -131,7 +131,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Dollar Amount",
+            "metadata": "_Measures.Flagged Reimbursed",
             "id": "field-505274d4-ccb9-032b-8238-54239390ee80",
             "order": 0
           }
@@ -391,7 +391,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Fraud Dollar Amount"
+            "metadata": "_Measures.Flagged Reimbursed"
           }
         }
       ]

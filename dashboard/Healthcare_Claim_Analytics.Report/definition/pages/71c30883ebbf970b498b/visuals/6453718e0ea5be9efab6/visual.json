@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "State Table"
+                      "Entity": "Beneficiary"
                     }
                   },
                   "Property": "State"
                 }
               },
-              "queryRef": "State Table.State",
+              "queryRef": "Beneficiary.State",
               "nativeQueryRef": "First State",
               "active": true
             }

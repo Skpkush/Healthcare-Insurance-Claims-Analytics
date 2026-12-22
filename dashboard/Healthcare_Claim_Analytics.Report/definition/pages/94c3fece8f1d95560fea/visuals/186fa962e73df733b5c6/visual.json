@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Total Claims"
+                  "Property": "Total Claims"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Total Claims",
-              "nativeQueryRef": "Provider Total Claims"
+              "queryRef": "_Measures.Total Claims",
+              "nativeQueryRef": "Total Claims"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures_ProviderDetail"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Provider Total Claims"
+                "Property": "Total Claims"
               }
             },
             "direction": "Descending"
@@ -165,7 +165,7 @@
             }
           },
           "selector": {
-            "metadata": "_measures_Fraud_detection.ML AUC ROC"
+            "metadata": "_Measures.Model AUC"
           }
         },
         {
@@ -200,7 +200,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures_ProviderDetail.Provider Total Claims"
+            "metadata": "_Measures.Total Claims"
           }
         }
       ],
@@ -323,10 +323,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Patient Utilization Rate"
+                  "Property": "Claims per Patient"
                 }
               }
             }
@@ -339,7 +339,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Unique Patients",
+            "metadata": "_Measures.Patients",
             "id": "field-10dcd56c-3eaf-9a28-ca76-36fce698e3b0",
             "order": 0
           }
@@ -427,7 +427,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         }
       ],
@@ -443,7 +443,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         }
       ],
@@ -584,7 +584,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures_ProviderDetail.Provider Total Claims"
+            "metadata": "_Measures.Total Claims"
           }
         }
       ]
@@ -817,10 +817,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Total Claims"
+            "Property": "Total Claims"
           }
         },
         "type": "Advanced"

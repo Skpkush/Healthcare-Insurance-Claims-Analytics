@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Risk_Flags_Table"
+                      "Entity": "Provider Signal"
                     }
                   },
                   "Property": "Signal"
                 }
               },
-              "queryRef": "Risk_Flags_Table.Signal",
+              "queryRef": "Provider Signal.Signal",
               "nativeQueryRef": "Signal"
             },
             {
@@ -87,7 +87,7 @@
             }
           },
           "selector": {
-            "metadata": "Risk_Flags_Table.Signal"
+            "metadata": "Provider Signal.Signal"
           }
         },
         {
@@ -393,7 +393,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Risk_Flags_Table"
+                "Entity": "Provider Signal"
               }
             },
             "Property": "Signal"

@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "Year_Month"
+                  "Property": "Year Month"
                 }
               },
-              "queryRef": "public dim_date.Year_Month",
-              "nativeQueryRef": "Year_Month",
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month",
               "active": true
             }
           ]
@@ -39,13 +39,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Claims"
                 }
               },
-              "queryRef": "Executives_measures.Total Claims",
+              "queryRef": "_Measures.Total Claims",
               "nativeQueryRef": "Total Claims"
             }
           ]
@@ -57,14 +57,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Provider Count"
+                  "Property": "Flagged Providers"
                 }
               },
-              "queryRef": "Executives_measures.Fraud Provider Count",
-              "nativeQueryRef": "Fraud Provider Count"
+              "queryRef": "_Measures.Flagged Providers",
+              "nativeQueryRef": "Flagged Providers"
             }
           ]
         }
@@ -76,10 +76,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public dim_date"
+                    "Entity": "Date"
                   }
                 },
-                "Property": "Year_Month"
+                "Property": "Year Month"
               }
             },
             "direction": "Ascending"
@@ -112,7 +112,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Total Claims"
+            "metadata": "_Measures.Total Claims"
           }
         }
       ],
@@ -172,7 +172,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Fraud Provider Count"
+            "metadata": "_Measures.Flagged Providers"
           }
         }
       ]
@@ -186,10 +186,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Dynamic Chart Title"
+                  "Property": "Claims Trend Title"
                 }
               }
             },
@@ -410,10 +410,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_date"
+                "Entity": "Date"
               }
             },
-            "Property": "Year_Month"
+            "Property": "Year Month"
           }
         },
         "type": "Categorical",
@@ -422,7 +422,7 @@
           "From": [
             {
               "Name": "p",
-              "Entity": "public dim_date",
+              "Entity": "Date",
               "Type": 0
             }
           ],
@@ -440,7 +440,7 @@
                                 "Source": "p"
                               }
                             },
-                            "Property": "Year_Month"
+                            "Property": "Year Month"
                           }
                         }
                       ],

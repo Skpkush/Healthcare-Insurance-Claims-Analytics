@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Provider Count"
+                  "Property": "Flagged Providers"
                 }
               },
-              "queryRef": "Executives_measures.Fraud Provider Count",
-              "nativeQueryRef": "Fraud Provider Count"
+              "queryRef": "_Measures.Flagged Providers",
+              "nativeQueryRef": "Flagged Providers"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Fraud Provider Count"
+                "Property": "Flagged Providers"
               }
             },
             "direction": "Descending"
@@ -103,7 +103,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-033d4b9e-25ee-9266-c016-de0399bc83f4",
             "order": 0
           }
@@ -118,7 +118,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-47ded8b9-673e-c401-2f06-bfdc6ae3148d",
             "order": 0
           }
@@ -133,7 +133,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-8df15950-2bea-375b-3580-df4eede84e28",
             "order": 0
           }
@@ -145,10 +145,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Provider Label"
+                  "Property": "Provider Count Label"
                 }
               }
             }
@@ -161,7 +161,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Provider Count",
+            "metadata": "_Measures.Flagged Providers",
             "id": "field-c1b6465a-9b1e-f047-d74e-2b40fe7ff916",
             "order": 0
           }
@@ -421,7 +421,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Fraud Provider Count"
+            "metadata": "_Measures.Flagged Providers"
           }
         }
       ]

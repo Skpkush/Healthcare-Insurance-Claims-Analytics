@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Waterfall Table"
+                      "Entity": "Reimbursement Split"
                     }
                   },
-                  "Property": "Label"
+                  "Property": "Component"
                 }
               },
-              "queryRef": "Waterfall Table.Label",
-              "nativeQueryRef": "Label",
+              "queryRef": "Reimbursement Split.Component",
+              "nativeQueryRef": "Component",
               "active": true
             }
           ]
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Waterfall Table"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Waterfall Value"
+                  "Property": "Reimbursement Split Value"
                 }
               },
-              "queryRef": "Waterfall Table.Waterfall Value",
-              "nativeQueryRef": "Waterfall Value"
+              "queryRef": "_Measures.Reimbursement Split Value",
+              "nativeQueryRef": "Reimbursement Split Value"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Waterfall Table"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Waterfall Value"
+                "Property": "Reimbursement Split Value"
               }
             },
             "direction": "Descending"

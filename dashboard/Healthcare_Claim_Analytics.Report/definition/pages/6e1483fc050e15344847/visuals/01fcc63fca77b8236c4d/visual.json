@@ -44,10 +44,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Dynamic Page Title"
+                  "Property": "Executive Title"
                 }
               }
             },

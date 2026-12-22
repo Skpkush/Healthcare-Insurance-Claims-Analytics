@@ -56,14 +56,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Rate %"
+                  "Property": "Flagged Provider Rate"
                 }
               },
-              "queryRef": "Executives_measures.Fraud Rate %",
-              "nativeQueryRef": "Fraud Rate %",
+              "queryRef": "_Measures.Flagged Provider Rate",
+              "nativeQueryRef": "Flagged Provider Rate",
               "format": "0.00%;-0.00%;0.00%"
             }
           ]
@@ -76,10 +76,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Fraud Rate %"
+                "Property": "Flagged Provider Rate"
               }
             },
             "direction": "Descending"
@@ -454,10 +454,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Executives_measures"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Fraud Rate %"
+            "Property": "Flagged Provider Rate"
           }
         },
         "type": "Advanced"

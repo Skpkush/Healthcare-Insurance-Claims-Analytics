@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Reimbursed"
+                  "Property": "Reimbursed by Diagnosis"
                 }
               },
-              "queryRef": "Executives_measures.Total Reimbursed",
-              "nativeQueryRef": "Total Reimbursed"
+              "queryRef": "_Measures.Reimbursed by Diagnosis",
+              "nativeQueryRef": "Reimbursed by Diagnosis"
             }
           ]
         },
@@ -38,14 +38,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "is_potentially_fraudulent"
+                  "Property": "Is Flagged"
                 }
               },
-              "queryRef": "public dim_provider.is_potentially_fraudulent",
-              "nativeQueryRef": "is_potentially_fraudulent",
+              "queryRef": "Provider.Is Flagged",
+              "nativeQueryRef": "Is Flagged",
               "active": true
             },
             {
@@ -53,14 +53,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "Cohort"
+                  "Property": "Chronic Cohort"
                 }
               },
-              "queryRef": "public dim_beneficiary.Cohort",
-              "nativeQueryRef": "Cohort",
+              "queryRef": "Beneficiary.Chronic Cohort",
+              "nativeQueryRef": "Chronic Cohort",
               "active": true
             },
             {
@@ -68,14 +68,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "chronic_ischemic_heart"
+                  "Property": "Has Ischemic Heart Disease"
                 }
               },
-              "queryRef": "public dim_beneficiary.chronic_ischemic_heart",
-              "nativeQueryRef": "chronic_ischemic_heart",
+              "queryRef": "Beneficiary.Has Ischemic Heart Disease",
+              "nativeQueryRef": "Has Ischemic Heart Disease",
               "active": true
             },
             {
@@ -83,14 +83,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "provider_id"
+                  "Property": "Provider ID"
                 }
               },
-              "queryRef": "public dim_provider.provider_id",
-              "nativeQueryRef": "provider_id",
+              "queryRef": "Provider.Provider ID",
+              "nativeQueryRef": "Provider ID",
               "active": false
             },
             {
@@ -98,14 +98,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public bridge_claim_diagnosis"
+                      "Entity": "Diagnosis"
                     }
                   },
-                  "Property": "diagnosis_code"
+                  "Property": "Diagnosis Code"
                 }
               },
-              "queryRef": "public bridge_claim_diagnosis.diagnosis_code",
-              "nativeQueryRef": "diagnosis_code",
+              "queryRef": "Diagnosis.Diagnosis Code",
+              "nativeQueryRef": "Diagnosis Code",
               "active": false
             }
           ]
@@ -118,10 +118,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Total Reimbursed"
+                "Property": "Reimbursed by Diagnosis"
               }
             },
             "direction": "Descending"
@@ -138,7 +138,7 @@
         "levels": [
           {
             "queryRefs": [
-              "public dim_provider.is_potentially_fraudulent"
+              "Provider.Is Flagged"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -146,10 +146,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "is_potentially_fraudulent"
+                  "Property": "Is Flagged"
                 }
               }
             ],
@@ -158,7 +158,7 @@
           },
           {
             "queryRefs": [
-              "public dim_beneficiary.Cohort"
+              "Beneficiary.Chronic Cohort"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -166,10 +166,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "Cohort"
+                  "Property": "Chronic Cohort"
                 }
               }
             ],
@@ -177,20 +177,20 @@
           },
           {
             "queryRefs": [
-              "public dim_beneficiary.chronic_ischemic_heart"
+              "Beneficiary.Has Ischemic Heart Disease"
             ],
             "isCollapsed": true,
             "isPinned": true
           },
           {
             "queryRefs": [
-              "public dim_provider.provider_id"
+              "Provider.Provider ID"
             ],
             "isCollapsed": true
           },
           {
             "queryRefs": [
-              "public bridge_claim_diagnosis.diagnosis_code"
+              "Diagnosis.Diagnosis Code"
             ],
             "isCollapsed": true,
             "identityKeys": [
@@ -198,10 +198,10 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public bridge_claim_diagnosis"
+                      "Entity": "Diagnosis"
                     }
                   },
-                  "Property": "diagnosis_code"
+                  "Property": "Diagnosis Code"
                 }
               }
             ]

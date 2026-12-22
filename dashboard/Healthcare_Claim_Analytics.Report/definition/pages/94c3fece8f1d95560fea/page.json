@@ -13,10 +13,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "provider_id"
+            "Property": "Provider ID"
           }
         },
         "type": "Categorical",
@@ -25,7 +25,7 @@
           "From": [
             {
               "Name": "p",
-              "Entity": "public v_provider_features",
+              "Entity": "Provider",
               "Type": 0
             }
           ],
@@ -41,7 +41,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "provider_id"
+                        "Property": "Provider ID"
                       }
                     }
                   ],
@@ -74,10 +74,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "provider_id"
+            "Property": "Provider ID"
           }
         }
       }

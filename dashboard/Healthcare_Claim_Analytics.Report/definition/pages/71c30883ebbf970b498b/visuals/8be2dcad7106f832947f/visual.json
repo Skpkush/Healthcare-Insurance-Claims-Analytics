@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Provider Tier"
                 }
               },
-              "queryRef": "public dim_provider.Provider Tier",
+              "queryRef": "Provider.Provider Tier",
               "nativeQueryRef": "Provider Tier",
               "active": true
             }

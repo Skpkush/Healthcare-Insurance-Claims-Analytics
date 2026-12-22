@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_date"
+                      "Entity": "Date"
                     }
                   },
-                  "Property": "Year_Month"
+                  "Property": "Year Month"
                 }
               },
-              "queryRef": "public dim_date.Year_Month",
-              "nativeQueryRef": "Year_Month",
+              "queryRef": "Date.Year Month",
+              "nativeQueryRef": "Year Month",
               "active": true
             }
           ]
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Total Claims"
+                  "Property": "Total Claims"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Total Claims",
-              "nativeQueryRef": "Provider Total Claims"
+              "queryRef": "_Measures.Total Claims",
+              "nativeQueryRef": "Total Claims"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public dim_date"
+                    "Entity": "Date"
                   }
                 },
-                "Property": "Year_Month"
+                "Property": "Year Month"
               }
             },
             "direction": "Ascending"
@@ -93,10 +93,10 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "Measures_ProviderDetail"
+                                          "Entity": "_Measures"
                                         }
                                       },
-                                      "Property": "Provider Total Claims"
+                                      "Property": "Total Claims"
                                     }
                                   },
                                   "Right": {
@@ -113,10 +113,10 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "Measures_ProviderDetail"
+                                          "Entity": "_Measures"
                                         }
                                       },
-                                      "Property": "Provider Total Claims"
+                                      "Property": "Total Claims"
                                     }
                                   },
                                   "Right": {
@@ -144,10 +144,10 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "Measures_ProviderDetail"
+                                          "Entity": "_Measures"
                                         }
                                       },
-                                      "Property": "Provider Total Claims"
+                                      "Property": "Total Claims"
                                     }
                                   },
                                   "Right": {
@@ -164,10 +164,10 @@
                                     "Measure": {
                                       "Expression": {
                                         "SourceRef": {
-                                          "Entity": "Measures_ProviderDetail"
+                                          "Entity": "_Measures"
                                         }
                                       },
-                                      "Property": "Provider Total Claims"
+                                      "Property": "Total Claims"
                                     }
                                   },
                                   "Right": {
@@ -488,10 +488,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_date"
+                "Entity": "Date"
               }
             },
-            "Property": "Year_Month"
+            "Property": "Year Month"
           }
         },
         "type": "Categorical"
@@ -502,10 +502,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Total Claims"
+            "Property": "Total Claims"
           }
         },
         "type": "Advanced"

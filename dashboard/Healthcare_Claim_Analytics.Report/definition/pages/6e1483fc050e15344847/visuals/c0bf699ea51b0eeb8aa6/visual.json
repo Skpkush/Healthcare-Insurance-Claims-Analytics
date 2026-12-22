@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Rate %"
+                  "Property": "Flagged Provider Rate"
                 }
               },
-              "queryRef": "Executives_measures.Fraud Rate %",
-              "nativeQueryRef": "Fraud Rate %"
+              "queryRef": "_Measures.Flagged Provider Rate",
+              "nativeQueryRef": "Flagged Provider Rate"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Fraud Rate %"
+                "Property": "Flagged Provider Rate"
               }
             },
             "direction": "Descending"
@@ -103,7 +103,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Rate %",
+            "metadata": "_Measures.Flagged Provider Rate",
             "id": "field-fb5aa0fc-d3dd-5064-e31a-60cbb19829ad",
             "order": 0
           }
@@ -118,7 +118,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Rate %",
+            "metadata": "_Measures.Flagged Provider Rate",
             "id": "field-c79f0a25-c056-9201-08cb-d27852083dfc",
             "order": 0
           }
@@ -133,7 +133,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Rate %",
+            "metadata": "_Measures.Flagged Provider Rate",
             "id": "field-233581b7-f44a-8c92-7d85-b9f9a5daf598",
             "order": 0
           }
@@ -148,7 +148,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Rate %",
+            "metadata": "_Measures.Flagged Provider Rate",
             "id": "field-e24538ec-ab66-3910-2b93-1e649200e272",
             "order": 0
           }
@@ -160,10 +160,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Fraud Rate RAG Status"
+                  "Property": "Flagged Provider Label"
                 }
               }
             }
@@ -176,7 +176,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Fraud Rate %",
+            "metadata": "_Measures.Flagged Provider Rate",
             "id": "field-3fb19773-d5c5-37cc-8f64-70b3e6eb90a3",
             "order": 0
           }
@@ -436,7 +436,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Fraud Rate %"
+            "metadata": "_Measures.Flagged Provider Rate"
           }
         }
       ]

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_measures_Fraud_detection"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "ML Precision Fraud"
+                  "Property": "Model Precision"
                 }
               },
-              "queryRef": "_measures_Fraud_detection.ML Precision Fraud",
-              "nativeQueryRef": "ML Precision Fraud",
+              "queryRef": "_Measures.Model Precision",
+              "nativeQueryRef": "Model Precision",
               "format": "0.00%;-0.00%;0.00%"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_measures_Fraud_detection"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "ML Precision Fraud"
+                "Property": "Model Precision"
               }
             },
             "direction": "Descending"
@@ -142,7 +142,7 @@
             }
           },
           "selector": {
-            "metadata": "_measures_Fraud_detection.ML Precision Fraud"
+            "metadata": "_Measures.Model Precision"
           }
         }
       ],
@@ -313,10 +313,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Patient Utilization Rate"
+                  "Property": "Claims per Patient"
                 }
               }
             }
@@ -329,7 +329,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Unique Patients",
+            "metadata": "_Measures.Patients",
             "id": "field-10dcd56c-3eaf-9a28-ca76-36fce698e3b0",
             "order": 0
           }
@@ -417,7 +417,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         }
       ],
@@ -433,7 +433,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         }
       ],

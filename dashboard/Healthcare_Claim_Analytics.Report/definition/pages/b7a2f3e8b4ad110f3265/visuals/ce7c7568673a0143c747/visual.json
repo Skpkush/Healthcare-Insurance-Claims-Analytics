@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Fraud Status"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "Status"
+                  "Property": "Known Outcome"
                 }
               },
-              "queryRef": "Fraud Status.Status",
-              "nativeQueryRef": "Status",
+              "queryRef": "Provider.Known Outcome",
+              "nativeQueryRef": "Known Outcome",
               "active": true
             }
           ]
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Fraud Status"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Stuffing Rate by Status"
+                  "Property": "9+ Diagnoses Rate"
                 }
               },
-              "queryRef": "Fraud Status.Stuffing Rate by Status",
-              "nativeQueryRef": "Stuffing Rate by Status",
+              "queryRef": "_Measures.9+ Diagnoses Rate",
+              "nativeQueryRef": "9+ Diagnoses Rate",
               "format": "0.00%;-0.00%;0.00%"
             }
           ]
@@ -59,10 +59,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Fraud Status"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Stuffing Rate by Status"
+                "Property": "9+ Diagnoses Rate"
               }
             },
             "direction": "Descending"
@@ -97,10 +97,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Risk Bin Color Category"
+                        "Property": "Risk Band"
                       }
                     },
                     "Right": {
@@ -139,10 +139,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Risk Bin Color Category"
+                        "Property": "Risk Band"
                       }
                     },
                     "Right": {
@@ -180,10 +180,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "Fraud Status"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Status"
+                        "Property": "Known Outcome"
                       }
                     },
                     "Right": {
@@ -287,10 +287,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_measures_Fraud_detection"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Diagnosis Stuffing Rate"
+                  "Property": "9+ Diagnoses Rate"
                 }
               }
             },
@@ -582,10 +582,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Fraud Status"
+                "Entity": "Provider"
               }
             },
-            "Property": "Status"
+            "Property": "Known Outcome"
           }
         },
         "type": "Categorical"
@@ -596,10 +596,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Fraud Status"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Stuffing Rate by Status"
+            "Property": "9+ Diagnoses Rate"
           }
         },
         "type": "Advanced"

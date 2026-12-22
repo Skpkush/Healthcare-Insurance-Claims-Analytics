@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "label"
+                  "Property": "Known Outcome"
                 }
               },
-              "queryRef": "public v_provider_features.label",
-              "nativeQueryRef": "label"
+              "queryRef": "Provider.Known Outcome",
+              "nativeQueryRef": "Known Outcome"
             }
           ]
         },
@@ -40,16 +40,16 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "public v_provider_features"
+                          "Entity": "Provider"
                         }
                       },
-                      "Property": "avg_claim_amount"
+                      "Property": "Avg Claim Amount (feature)"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(public v_provider_features.avg_claim_amount)",
+              "queryRef": "Sum(Provider.Avg Claim Amount (feature))",
               "nativeQueryRef": "Sum of avg_claim_amount"
             }
           ]
@@ -63,16 +63,16 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "public v_provider_features"
+                          "Entity": "Provider"
                         }
                       },
-                      "Property": "provider_id"
+                      "Property": "Provider ID"
                     }
                   },
                   "Function": 3
                 }
               },
-              "queryRef": "Min(public v_provider_features.provider_id)",
+              "queryRef": "Min(Provider.Provider ID)",
               "nativeQueryRef": "First provider_id"
             }
           ]
@@ -84,14 +84,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "peak_daily_claims"
+                  "Property": "Peak Daily Claims (feature)"
                 }
               },
-              "queryRef": "public v_provider_features.peak_daily_claims",
-              "nativeQueryRef": "peak_daily_claims",
+              "queryRef": "Provider.Peak Daily Claims (feature)",
+              "nativeQueryRef": "Peak Daily Claims (feature)",
               "active": true
             }
           ]
@@ -103,13 +103,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Reimbursed"
                 }
               },
-              "queryRef": "Executives_measures.Total Reimbursed",
+              "queryRef": "_Measures.Total Reimbursed",
               "nativeQueryRef": "Total Reimbursed"
             }
           ]
@@ -168,10 +168,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Risk Bin Color Category"
+                        "Property": "Risk Band"
                       }
                     },
                     "Right": {
@@ -210,10 +210,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Risk Bin Color Category"
+                        "Property": "Risk Band"
                       }
                     },
                     "Right": {
@@ -251,10 +251,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "label"
+                        "Property": "Known Outcome"
                       }
                     },
                     "Right": {
@@ -602,10 +602,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "label"
+            "Property": "Known Outcome"
           }
         },
         "type": "Advanced"
@@ -618,10 +618,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public v_provider_features"
+                    "Entity": "Provider"
                   }
                 },
-                "Property": "avg_claim_amount"
+                "Property": "Avg Claim Amount (feature)"
               }
             },
             "Function": 0
@@ -637,10 +637,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public v_provider_features"
+                    "Entity": "Provider"
                   }
                 },
-                "Property": "provider_id"
+                "Property": "Provider ID"
               }
             },
             "Function": 3
@@ -654,10 +654,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "peak_daily_claims"
+            "Property": "Peak Daily Claims (feature)"
           }
         },
         "type": "Advanced"
@@ -668,7 +668,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Executives_measures"
+                "Entity": "_Measures"
               }
             },
             "Property": "Total Reimbursed"

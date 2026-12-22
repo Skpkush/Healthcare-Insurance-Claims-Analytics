@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "High Value Claims Count"
+                  "Property": "High Value Claims"
                 }
               },
-              "queryRef": "Executives_measures.High Value Claims Count",
-              "nativeQueryRef": "High Value Claims Count"
+              "queryRef": "_Measures.High Value Claims",
+              "nativeQueryRef": "High Value Claims"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "High Value Claims Count"
+                "Property": "High Value Claims"
               }
             },
             "direction": "Descending"
@@ -100,10 +100,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "High Value Claim Rate %"
+                  "Property": "High Value Claim Rate"
                 }
               }
             }
@@ -116,7 +116,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.High Value Claims Count",
+            "metadata": "_Measures.High Value Claims",
             "id": "field-034d9852-d3be-538c-f7bb-814461f01e98",
             "order": 0
           }
@@ -376,7 +376,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.High Value Claims Count"
+            "metadata": "_Measures.High Value Claims"
           }
         }
       ],
@@ -392,7 +392,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.High Value Claims Count"
+            "metadata": "_Measures.High Value Claims"
           }
         }
       ]
@@ -625,10 +625,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Executives_measures"
+                "Entity": "_Measures"
               }
             },
-            "Property": "High Value Claims Count"
+            "Property": "High Value Claims"
           }
         },
         "type": "Advanced"

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Selected Provider ID"
+                  "Property": "Selected Provider"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Selected Provider ID",
-              "nativeQueryRef": "Selected Provider ID"
+              "queryRef": "_Measures.Selected Provider",
+              "nativeQueryRef": "Selected Provider"
             }
           ]
         }
@@ -147,7 +147,7 @@
             }
           },
           "selector": {
-            "metadata": "_measures_Fraud_detection.ML AUC ROC"
+            "metadata": "_Measures.Model AUC"
           }
         }
       ],
@@ -281,10 +281,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Patient Utilization Rate"
+                  "Property": "Claims per Patient"
                 }
               }
             }
@@ -297,7 +297,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Unique Patients",
+            "metadata": "_Measures.Patients",
             "id": "field-10dcd56c-3eaf-9a28-ca76-36fce698e3b0",
             "order": 0
           }
@@ -349,10 +349,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "PD Provider Billing Quartile"
+                  "Property": "Provider Billing Quartile"
                 }
               }
             }
@@ -365,7 +365,7 @@
                 }
               }
             ],
-            "metadata": "Measures_ProviderDetail.Selected Provider ID",
+            "metadata": "_Measures.Selected Provider",
             "id": "field-7739f09c-af02-a1d7-43c4-22fcaa667c67",
             "order": 0
           }
@@ -413,7 +413,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         },
         {
@@ -427,7 +427,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures_ProviderDetail.Selected Provider ID"
+            "metadata": "_Measures.Selected Provider"
           }
         }
       ],
@@ -443,7 +443,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         },
         {
@@ -469,7 +469,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures_ProviderDetail.Selected Provider ID"
+            "metadata": "_Measures.Selected Provider"
           }
         }
       ],
@@ -866,10 +866,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Selected Provider ID"
+            "Property": "Selected Provider"
           }
         },
         "type": "Advanced"

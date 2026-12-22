@@ -20,28 +20,28 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Inpatient Claims"
+                  "Property": "Inpatient Claims"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Inpatient Claims",
-              "nativeQueryRef": "Provider Inpatient Claims"
+              "queryRef": "_Measures.Inpatient Claims",
+              "nativeQueryRef": "Inpatient Claims"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Outpatient Claims"
+                  "Property": "Outpatient Claims"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Outpatient Claims",
-              "nativeQueryRef": "Provider Outpatient Claims"
+              "queryRef": "_Measures.Outpatient Claims",
+              "nativeQueryRef": "Outpatient Claims"
             }
           ]
         }
@@ -53,10 +53,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures_ProviderDetail"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Provider Inpatient Claims"
+                "Property": "Inpatient Claims"
               }
             },
             "direction": "Descending"
@@ -97,7 +97,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures_ProviderDetail.Provider Inpatient Claims"
+            "metadata": "_Measures.Inpatient Claims"
           }
         },
         {
@@ -115,7 +115,7 @@
             }
           },
           "selector": {
-            "metadata": "Measures_ProviderDetail.Provider Outpatient Claims"
+            "metadata": "_Measures.Outpatient Claims"
           }
         }
       ],
@@ -432,10 +432,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Inpatient Claims"
+            "Property": "Inpatient Claims"
           }
         },
         "type": "Advanced"
@@ -446,10 +446,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Outpatient Claims"
+            "Property": "Outpatient Claims"
           }
         },
         "type": "Advanced"

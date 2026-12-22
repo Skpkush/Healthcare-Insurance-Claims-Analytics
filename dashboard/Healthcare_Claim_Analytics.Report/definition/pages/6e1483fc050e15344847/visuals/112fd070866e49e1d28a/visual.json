@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Avg Claim Amount"
                 }
               },
-              "queryRef": "Executives_measures.Avg Claim Amount",
+              "queryRef": "_Measures.Avg Claim Amount",
               "nativeQueryRef": "Avg Claim Amount"
             }
           ]
@@ -39,7 +39,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Avg Claim Amount"
@@ -100,10 +100,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Claim Status"
+                  "Property": "Avg Claim by Type Label"
                 }
               }
             }
@@ -116,7 +116,7 @@
                 }
               }
             ],
-            "metadata": "Executives_measures.Avg Claim Amount",
+            "metadata": "_Measures.Avg Claim Amount",
             "id": "field-03895d41-2f31-3e89-c1cc-c624455e0dff",
             "order": 0
           }
@@ -376,7 +376,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Avg Claim Amount"
+            "metadata": "_Measures.Avg Claim Amount"
           }
         }
       ],
@@ -397,7 +397,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Avg Claim Amount"
+            "metadata": "_Measures.Avg Claim Amount"
           }
         }
       ]

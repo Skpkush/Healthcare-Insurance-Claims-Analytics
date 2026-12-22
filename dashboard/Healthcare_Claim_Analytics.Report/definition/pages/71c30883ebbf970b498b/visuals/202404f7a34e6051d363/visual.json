@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public bridge_claim_diagnosis"
+                      "Entity": "Diagnosis"
                     }
                   },
-                  "Property": "diagnosis_code"
+                  "Property": "Diagnosis Code"
                 }
               },
-              "queryRef": "public bridge_claim_diagnosis.diagnosis_code",
-              "nativeQueryRef": "diagnosis_code",
+              "queryRef": "Diagnosis.Diagnosis Code",
+              "nativeQueryRef": "Diagnosis Code",
               "active": true
             }
           ]
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public bridge_claim_diagnosis"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Diagnosis Count"
+                  "Property": "Diagnosis Rows"
                 }
               },
-              "queryRef": "public bridge_claim_diagnosis.Diagnosis Count",
-              "nativeQueryRef": "Diagnosis Count"
+              "queryRef": "_Measures.Diagnosis Rows",
+              "nativeQueryRef": "Diagnosis Rows"
             }
           ]
         }
@@ -58,10 +58,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public bridge_claim_diagnosis"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Diagnosis Count"
+                "Property": "Diagnosis Rows"
               }
             },
             "direction": "Descending"
@@ -392,10 +392,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public bridge_claim_diagnosis"
+                "Entity": "Diagnosis"
               }
             },
-            "Property": "diagnosis_code"
+            "Property": "Diagnosis Code"
           }
         },
         "type": "TopN",
@@ -411,7 +411,12 @@
                     "From": [
                       {
                         "Name": "p",
-                        "Entity": "public bridge_claim_diagnosis",
+                        "Entity": "Diagnosis",
+                        "Type": 0
+                      },
+                      {
+                        "Name": "p_1",
+                        "Entity": "_Measures",
                         "Type": 0
                       }
                     ],
@@ -423,7 +428,7 @@
                               "Source": "p"
                             }
                           },
-                          "Property": "diagnosis_code"
+                          "Property": "Diagnosis Code"
                         },
                         "Name": "field"
                       }
@@ -435,10 +440,10 @@
                           "Measure": {
                             "Expression": {
                               "SourceRef": {
-                                "Source": "p"
+                                "Source": "p_1"
                               }
                             },
-                            "Property": "Diagnosis Count"
+                            "Property": "Diagnosis Rows"
                           }
                         }
                       }
@@ -451,7 +456,7 @@
             },
             {
               "Name": "p",
-              "Entity": "public bridge_claim_diagnosis",
+              "Entity": "Diagnosis",
               "Type": 0
             }
           ],
@@ -467,7 +472,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "diagnosis_code"
+                        "Property": "Diagnosis Code"
                       }
                     }
                   ],

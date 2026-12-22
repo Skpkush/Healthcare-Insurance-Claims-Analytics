@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Risk Flag"
                 }
               },
-              "queryRef": "public v_provider_features.Risk Flag",
+              "queryRef": "Provider.Risk Flag",
               "nativeQueryRef": "Risk Flag"
             },
             {
@@ -34,13 +34,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "provider_id"
+                  "Property": "Provider ID"
                 }
               },
-              "queryRef": "public v_provider_features.provider_id",
+              "queryRef": "Provider.Provider ID",
               "nativeQueryRef": "Provider Id",
               "displayName": "Provider Id"
             },
@@ -49,13 +49,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Billing Quartile"
                 }
               },
-              "queryRef": "public v_provider_features.Billing Quartile",
+              "queryRef": "Provider.Billing Quartile",
               "nativeQueryRef": "Billing Quartile"
             },
             {
@@ -63,13 +63,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Reimbursed"
                 }
               },
-              "queryRef": "Executives_measures.Total Reimbursed",
+              "queryRef": "_Measures.Total Reimbursed",
               "nativeQueryRef": "Total Reimbursed"
             },
             {
@@ -77,13 +77,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "peak_daily_claims"
+                  "Property": "Peak Daily Claims (feature)"
                 }
               },
-              "queryRef": "Sum(public v_provider_features.peak_daily_claims)",
+              "queryRef": "Sum(Provider.Peak Daily Claims (feature))",
               "nativeQueryRef": "Daily claims ",
               "displayName": "Daily claims "
             },
@@ -92,13 +92,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "avg_patient_risk_score"
+                  "Property": "Avg Patient Risk Score (feature)"
                 }
               },
-              "queryRef": "Sum(public v_provider_features.avg_patient_risk_score)",
+              "queryRef": "Sum(Provider.Avg Patient Risk Score (feature))",
               "nativeQueryRef": "Avg risk score",
               "displayName": "Avg risk score"
             },
@@ -107,14 +107,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_measures_Fraud_detection"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Diagnosis Stuffing Rate"
+                  "Property": "9+ Diagnoses Rate"
                 }
               },
-              "queryRef": "_measures_Fraud_detection.Diagnosis Stuffing Rate",
-              "nativeQueryRef": "Diagnosis Stuffing Rate"
+              "queryRef": "_Measures.9+ Diagnoses Rate",
+              "nativeQueryRef": "9+ Diagnoses Rate"
             }
           ]
         }
@@ -126,7 +126,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public v_provider_features"
+                    "Entity": "Provider"
                   }
                 },
                 "Property": "Billing Quartile"
@@ -213,7 +213,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Total Reimbursed"
+            "metadata": "_Measures.Total Reimbursed"
           }
         }
       ],
@@ -231,10 +231,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "public v_provider_features"
+                                  "Entity": "Provider"
                                 }
                               },
-                              "Property": "peak_daily_claims"
+                              "Property": "Peak Daily Claims (feature)"
                             }
                           },
                           "Function": 0
@@ -279,7 +279,7 @@
                 }
               }
             ],
-            "metadata": "Sum(public v_provider_features.peak_daily_claims)"
+            "metadata": "Sum(Provider.Peak Daily Claims (feature))"
           }
         },
         {
@@ -295,10 +295,10 @@
                             "Column": {
                               "Expression": {
                                 "SourceRef": {
-                                  "Entity": "public v_provider_features"
+                                  "Entity": "Provider"
                                 }
                               },
-                              "Property": "avg_patient_risk_score"
+                              "Property": "Avg Patient Risk Score (feature)"
                             }
                           },
                           "Function": 0
@@ -343,7 +343,7 @@
                 }
               }
             ],
-            "metadata": "Sum(public v_provider_features.avg_patient_risk_score)"
+            "metadata": "Sum(Provider.Avg Patient Risk Score (feature))"
           }
         }
       ],
@@ -392,7 +392,7 @@
             }
           },
           "selector": {
-            "metadata": "Sum(public v_provider_features.avg_patient_risk_score)"
+            "metadata": "Sum(Provider.Avg Patient Risk Score (feature))"
           }
         },
         {
@@ -406,7 +406,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Total Reimbursed"
+            "metadata": "_Measures.Total Reimbursed"
           }
         }
       ]
@@ -714,7 +714,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
             "Property": "Risk Flag"
@@ -743,10 +743,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "provider_id"
+            "Property": "Provider ID"
           }
         },
         "type": "TopN",
@@ -762,12 +762,12 @@
                     "From": [
                       {
                         "Name": "p",
-                        "Entity": "public v_provider_features",
+                        "Entity": "Provider",
                         "Type": 0
                       },
                       {
                         "Name": "e",
-                        "Entity": "Executives_measures",
+                        "Entity": "_Measures",
                         "Type": 0
                       }
                     ],
@@ -779,7 +779,7 @@
                               "Source": "p"
                             }
                           },
-                          "Property": "provider_id"
+                          "Property": "Provider ID"
                         },
                         "Name": "field"
                       }
@@ -807,7 +807,7 @@
             },
             {
               "Name": "p",
-              "Entity": "public v_provider_features",
+              "Entity": "Provider",
               "Type": 0
             }
           ],
@@ -823,7 +823,7 @@
                             "Source": "p"
                           }
                         },
-                        "Property": "provider_id"
+                        "Property": "Provider ID"
                       }
                     }
                   ],
@@ -844,7 +844,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
             "Property": "Billing Quartile"
@@ -858,7 +858,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Executives_measures"
+                "Entity": "_Measures"
               }
             },
             "Property": "Total Reimbursed"
@@ -872,10 +872,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "peak_daily_claims"
+            "Property": "Peak Daily Claims (feature)"
           }
         },
         "type": "Advanced"
@@ -886,10 +886,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "avg_patient_risk_score"
+            "Property": "Avg Patient Risk Score (feature)"
           }
         },
         "type": "Advanced"
@@ -900,10 +900,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_measures_Fraud_detection"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Diagnosis Stuffing Rate"
+            "Property": "9+ Diagnoses Rate"
           }
         },
         "type": "Advanced"

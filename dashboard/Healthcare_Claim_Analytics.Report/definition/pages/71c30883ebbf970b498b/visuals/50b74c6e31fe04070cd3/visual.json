@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "State Table"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Active states"
+                  "Property": "Active States"
                 }
               },
-              "queryRef": "State Table.Active states",
-              "nativeQueryRef": "Active states"
+              "queryRef": "_Measures.Active States",
+              "nativeQueryRef": "Active States"
             }
           ]
         }
@@ -39,10 +39,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "State Table"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Active states"
+                "Property": "Active States"
               }
             },
             "direction": "Descending"
@@ -100,7 +100,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "State Table"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Top State by Claims"
@@ -116,7 +116,7 @@
                 }
               }
             ],
-            "metadata": "State Table.Active states",
+            "metadata": "_Measures.Active States",
             "id": "field-a2984fad-2504-b0ff-3bb3-71938d622c3b",
             "order": 0
           }
@@ -383,7 +383,7 @@
             }
           },
           "selector": {
-            "metadata": "State Table.Active states"
+            "metadata": "_Measures.Active States"
           }
         }
       ],
@@ -399,7 +399,7 @@
             }
           },
           "selector": {
-            "metadata": "State Table.Active states"
+            "metadata": "_Measures.Active States"
           }
         }
       ]

@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Portfolio_Comparison_Table"
+                      "Entity": "Metric"
                     }
                   },
                   "Property": "Metric"
                 }
               },
-              "queryRef": "Portfolio_Comparison_Table.Metric",
+              "queryRef": "Metric.Metric",
               "nativeQueryRef": "Metric"
             },
             {
@@ -34,27 +34,27 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Avg Claim"
+                  "Property": "Avg Claim Amount"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Avg Claim",
-              "nativeQueryRef": "Provider Avg Claim"
+              "queryRef": "_Measures.Avg Claim Amount",
+              "nativeQueryRef": "Avg Claim Amount"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Portfolio Avg Claim Amount"
                 }
               },
-              "queryRef": "_Measures_Operations.Portfolio Avg Claim Amount",
+              "queryRef": "_Measures.Portfolio Avg Claim Amount",
               "nativeQueryRef": "Portfolio Avg Claim Amount"
             },
             {
@@ -62,70 +62,70 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Total Claims"
+                  "Property": "Total Claims"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Total Claims",
-              "nativeQueryRef": "Provider Total Claims"
+              "queryRef": "_Measures.Total Claims",
+              "nativeQueryRef": "Total Claims"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Portfolio Avg Claims"
+                  "Property": "Portfolio Claims per Provider"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Portfolio Avg Claims",
-              "nativeQueryRef": "Portfolio Avg Claims"
+              "queryRef": "_Measures.Portfolio Claims per Provider",
+              "nativeQueryRef": "Portfolio Claims per Provider"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Risk Score"
+                  "Property": "Avg Patient Risk Score"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Provider Risk Score",
-              "nativeQueryRef": "Provider Risk Score"
+              "queryRef": "_Measures.Avg Patient Risk Score",
+              "nativeQueryRef": "Avg Patient Risk Score"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Portfolio Avg Risk"
+                  "Property": "Portfolio Avg Patient Risk Score"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Portfolio Avg Risk",
-              "nativeQueryRef": "Portfolio Avg Risk"
+              "queryRef": "_Measures.Portfolio Avg Patient Risk Score",
+              "nativeQueryRef": "Portfolio Avg Patient Risk Score"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Measures_ProviderDetail"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Portfolio Avg Stuffing"
+                  "Property": "Portfolio 9+ Diagnoses Rate"
                 }
               },
-              "queryRef": "Measures_ProviderDetail.Portfolio Avg Stuffing",
-              "nativeQueryRef": "Portfolio Avg Stuffing"
+              "queryRef": "_Measures.Portfolio 9+ Diagnoses Rate",
+              "nativeQueryRef": "Portfolio 9+ Diagnoses Rate"
             }
           ]
         }
@@ -137,10 +137,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures_ProviderDetail"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "Provider Avg Claim"
+                "Property": "Avg Claim Amount"
               }
             },
             "direction": "Ascending"
@@ -441,7 +441,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Portfolio_Comparison_Table"
+                "Entity": "Metric"
               }
             },
             "Property": "Metric"
@@ -455,10 +455,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Avg Claim"
+            "Property": "Avg Claim Amount"
           }
         },
         "type": "Advanced"
@@ -469,7 +469,7 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_Measures_Operations"
+                "Entity": "_Measures"
               }
             },
             "Property": "Portfolio Avg Claim Amount"
@@ -483,10 +483,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Total Claims"
+            "Property": "Total Claims"
           }
         },
         "type": "Advanced"
@@ -497,10 +497,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Portfolio Avg Claims"
+            "Property": "Portfolio Claims per Provider"
           }
         },
         "type": "Advanced"
@@ -511,10 +511,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Provider Risk Score"
+            "Property": "Avg Patient Risk Score"
           }
         },
         "type": "Advanced"
@@ -525,10 +525,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Portfolio Avg Risk"
+            "Property": "Portfolio Avg Patient Risk Score"
           }
         },
         "type": "Advanced"
@@ -539,10 +539,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Measures_ProviderDetail"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Portfolio Avg Stuffing"
+            "Property": "Portfolio 9+ Diagnoses Rate"
           }
         },
         "type": "Advanced"

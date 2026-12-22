@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Billing Quartile"
                 }
               },
-              "queryRef": "public v_provider_features.Billing Quartile",
+              "queryRef": "Provider.Billing Quartile",
               "nativeQueryRef": "Billing Quartile",
               "active": true
             }
@@ -350,7 +350,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
             "Property": "Billing Quartile"
@@ -362,7 +362,7 @@
           "From": [
             {
               "Name": "p",
-              "Entity": "public v_provider_features",
+              "Entity": "Provider",
               "Type": 0
             }
           ],

@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Reimbursed"
                 }
               },
-              "queryRef": "Executives_measures.Total Reimbursed",
+              "queryRef": "_Measures.Total Reimbursed",
               "nativeQueryRef": "Total Reimbursed"
             }
           ]
@@ -39,7 +39,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Total Reimbursed"
@@ -100,10 +100,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "MoM Status Label"
+                  "Property": "Reimbursed Latest Month Label"
                 }
               }
             }

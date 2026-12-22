@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Risk Score Bin"
                 }
               },
-              "queryRef": "public v_provider_features.Risk Score Bin",
+              "queryRef": "Provider.Risk Score Bin",
               "nativeQueryRef": "Risk Score Bin",
               "active": true
             }
@@ -39,14 +39,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public v_provider_features"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "Risk Bin Color Category"
+                  "Property": "Risk Band"
                 }
               },
-              "queryRef": "public v_provider_features.Risk Bin Color Category",
-              "nativeQueryRef": "Risk Bin Color Category"
+              "queryRef": "Provider.Risk Band",
+              "nativeQueryRef": "Risk Band"
             }
           ]
         },
@@ -57,14 +57,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_measures_Fraud_detection"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Providers in Bin"
+                  "Property": "Providers"
                 }
               },
-              "queryRef": "_measures_Fraud_detection.Providers in Bin",
-              "nativeQueryRef": "Providers in Bin",
+              "queryRef": "_Measures.Providers",
+              "nativeQueryRef": "Providers",
               "format": "0"
             }
           ]
@@ -77,7 +77,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "public v_provider_features"
+                    "Entity": "Provider"
                   }
                 },
                 "Property": "Risk Score Bin"
@@ -162,10 +162,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Risk Bin Color Category"
+                        "Property": "Risk Band"
                       }
                     },
                     "Right": {
@@ -204,10 +204,10 @@
                       "Column": {
                         "Expression": {
                           "SourceRef": {
-                            "Entity": "public v_provider_features"
+                            "Entity": "Provider"
                           }
                         },
-                        "Property": "Risk Bin Color Category"
+                        "Property": "Risk Band"
                       }
                     },
                     "Right": {
@@ -622,7 +622,7 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
             "Property": "Risk Score Bin"
@@ -634,7 +634,7 @@
           "From": [
             {
               "Name": "p",
-              "Entity": "public v_provider_features",
+              "Entity": "Provider",
               "Type": 0
             }
           ],
@@ -729,10 +729,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public v_provider_features"
+                "Entity": "Provider"
               }
             },
-            "Property": "Risk Bin Color Category"
+            "Property": "Risk Band"
           }
         },
         "type": "Categorical"
@@ -743,10 +743,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_measures_Fraud_detection"
+                "Entity": "_Measures"
               }
             },
-            "Property": "Providers in Bin"
+            "Property": "Providers"
           }
         },
         "type": "Advanced"

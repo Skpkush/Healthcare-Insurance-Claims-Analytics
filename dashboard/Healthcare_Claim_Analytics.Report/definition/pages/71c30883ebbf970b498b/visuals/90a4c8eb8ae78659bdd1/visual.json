@@ -20,13 +20,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Provider Billing Rank"
                 }
               },
-              "queryRef": "_Measures_Operations.Provider Billing Rank",
+              "queryRef": "_Measures.Provider Billing Rank",
               "nativeQueryRef": "Provider Billing Rank"
             },
             {
@@ -34,27 +34,27 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "provider_id"
+                  "Property": "Provider ID"
                 }
               },
-              "queryRef": "public dim_provider.provider_id",
-              "nativeQueryRef": "provider_id"
+              "queryRef": "Provider.Provider ID",
+              "nativeQueryRef": "Provider ID"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
                   "Property": "Provider Tier"
                 }
               },
-              "queryRef": "public dim_provider.Provider Tier",
+              "queryRef": "Provider.Provider Tier",
               "nativeQueryRef": "Provider Tier"
             },
             {
@@ -62,13 +62,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Claims"
                 }
               },
-              "queryRef": "Executives_measures.Total Claims",
+              "queryRef": "_Measures.Total Claims",
               "nativeQueryRef": "Total Claims"
             },
             {
@@ -76,13 +76,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Reimbursed"
                 }
               },
-              "queryRef": "Executives_measures.Total Reimbursed",
+              "queryRef": "_Measures.Total Reimbursed",
               "nativeQueryRef": "Total Reimbursed"
             },
             {
@@ -90,13 +90,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Avg Claim Amount"
                 }
               },
-              "queryRef": "Executives_measures.Avg Claim Amount",
+              "queryRef": "_Measures.Avg Claim Amount",
               "nativeQueryRef": "Avg Claim Amount"
             },
             {
@@ -104,41 +104,41 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "is_potentially_fraudulent"
+                  "Property": "Is Flagged"
                 }
               },
-              "queryRef": "public dim_provider.is_potentially_fraudulent",
-              "nativeQueryRef": "is_potentially_fraudulent"
+              "queryRef": "Provider.Is Flagged",
+              "nativeQueryRef": "Is Flagged"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Billing Premium"
+                  "Property": "Avg Claim vs Portfolio"
                 }
               },
-              "queryRef": "_Measures_Operations.Provider Billing Premium",
-              "nativeQueryRef": "Provider Billing Premium"
+              "queryRef": "_Measures.Avg Claim vs Portfolio",
+              "nativeQueryRef": "Avg Claim vs Portfolio"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Provider Billing Premium Label"
+                  "Property": "Avg Claim vs Portfolio Label"
                 }
               },
-              "queryRef": "_Measures_Operations.Provider Billing Premium Label",
+              "queryRef": "_Measures.Avg Claim vs Portfolio Label",
               "nativeQueryRef": "Billing vs Avg",
               "displayName": "Billing vs Avg"
             }
@@ -152,7 +152,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Total Reimbursed"
@@ -232,7 +232,7 @@
             }
           },
           "selector": {
-            "metadata": "Executives_measures.Total Reimbursed"
+            "metadata": "_Measures.Total Reimbursed"
           }
         }
       ],
@@ -261,10 +261,10 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "_Measures_Operations"
+                              "Entity": "_Measures"
                             }
                           },
-                          "Property": "Cohort Avg Cost"
+                          "Property": "Reimbursed per Patient"
                         }
                       },
                       "FillRule": {
@@ -306,7 +306,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Cohort Avg Cost"
+            "metadata": "_Measures.Reimbursed per Patient"
           }
         }
       ],

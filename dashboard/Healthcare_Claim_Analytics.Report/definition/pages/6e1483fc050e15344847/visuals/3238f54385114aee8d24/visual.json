@@ -20,84 +20,84 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_provider"
+                      "Entity": "Provider"
                     }
                   },
-                  "Property": "is_potentially_fraudulent"
+                  "Property": "Is Flagged"
                 }
               },
-              "queryRef": "public dim_provider.is_potentially_fraudulent",
-              "nativeQueryRef": "is_potentially_fraudulent"
+              "queryRef": "Provider.Is Flagged",
+              "nativeQueryRef": "Is Flagged"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "chronic_diabetes"
+                  "Property": "Has Diabetes"
                 }
               },
-              "queryRef": "public dim_beneficiary.chronic_diabetes",
-              "nativeQueryRef": "chronic_diabetes"
+              "queryRef": "Beneficiary.Has Diabetes",
+              "nativeQueryRef": "Has Diabetes"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "chronic_ischemic_heart"
+                  "Property": "Has Ischemic Heart Disease"
                 }
               },
-              "queryRef": "public dim_beneficiary.chronic_ischemic_heart",
-              "nativeQueryRef": "chronic_ischemic_heart"
+              "queryRef": "Beneficiary.Has Ischemic Heart Disease",
+              "nativeQueryRef": "Has Ischemic Heart Disease"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "has_renal_disease"
+                  "Property": "Has Renal Disease"
                 }
               },
-              "queryRef": "public dim_beneficiary.has_renal_disease",
-              "nativeQueryRef": "has_renal_disease"
+              "queryRef": "Beneficiary.Has Renal Disease",
+              "nativeQueryRef": "Has Renal Disease"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "state_code"
+                  "Property": "State"
                 }
               },
-              "queryRef": "public dim_beneficiary.state_code",
-              "nativeQueryRef": "state_code"
+              "queryRef": "Beneficiary.State",
+              "nativeQueryRef": "State"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "public dim_beneficiary"
+                      "Entity": "Beneficiary"
                     }
                   },
-                  "Property": "Cohort"
+                  "Property": "Chronic Cohort"
                 }
               },
-              "queryRef": "public dim_beneficiary.Cohort",
-              "nativeQueryRef": "Cohort"
+              "queryRef": "Beneficiary.Chronic Cohort",
+              "nativeQueryRef": "Chronic Cohort"
             }
           ]
         },
@@ -108,7 +108,7 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Avg Claim Amount"
@@ -127,7 +127,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Executives_measures"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Avg Claim Amount"
@@ -438,10 +438,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_provider"
+                "Entity": "Provider"
               }
             },
-            "Property": "is_potentially_fraudulent"
+            "Property": "Is Flagged"
           }
         },
         "type": "Categorical"
@@ -452,10 +452,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_beneficiary"
+                "Entity": "Beneficiary"
               }
             },
-            "Property": "chronic_diabetes"
+            "Property": "Has Diabetes"
           }
         },
         "type": "Categorical"
@@ -466,10 +466,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_beneficiary"
+                "Entity": "Beneficiary"
               }
             },
-            "Property": "chronic_ischemic_heart"
+            "Property": "Has Ischemic Heart Disease"
           }
         },
         "type": "Categorical"
@@ -480,10 +480,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_beneficiary"
+                "Entity": "Beneficiary"
               }
             },
-            "Property": "has_renal_disease"
+            "Property": "Has Renal Disease"
           }
         },
         "type": "Categorical"
@@ -494,10 +494,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_beneficiary"
+                "Entity": "Beneficiary"
               }
             },
-            "Property": "state_code"
+            "Property": "State"
           }
         },
         "type": "Advanced"
@@ -508,10 +508,10 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "public dim_beneficiary"
+                "Entity": "Beneficiary"
               }
             },
-            "Property": "Cohort"
+            "Property": "Chronic Cohort"
           }
         },
         "type": "Categorical"

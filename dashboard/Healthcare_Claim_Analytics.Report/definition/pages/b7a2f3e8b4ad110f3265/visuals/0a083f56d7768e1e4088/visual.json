@@ -102,10 +102,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Page 3 Title"
+                  "Property": "Fraud Title"
                 }
               }
             }

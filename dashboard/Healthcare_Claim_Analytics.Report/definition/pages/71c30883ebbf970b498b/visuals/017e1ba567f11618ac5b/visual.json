@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "State Table"
+                      "Entity": "Beneficiary"
                     }
                   },
                   "Property": "State"
                 }
               },
-              "queryRef": "State Table.State",
+              "queryRef": "Beneficiary.State",
               "nativeQueryRef": "State"
             }
           ]
@@ -38,13 +38,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Claims"
                 }
               },
-              "queryRef": "Executives_measures.Total Claims",
+              "queryRef": "_Measures.Total Claims",
               "nativeQueryRef": "Total Claims"
             },
             {
@@ -52,13 +52,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Executives_measures"
+                      "Entity": "_Measures"
                     }
                   },
                   "Property": "Total Reimbursed"
                 }
               },
-              "queryRef": "Executives_measures.Total Reimbursed",
+              "queryRef": "_Measures.Total Reimbursed",
               "nativeQueryRef": "Total Reimbursed"
             },
             {
@@ -66,42 +66,42 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Unique Patients"
+                  "Property": "Patients"
                 }
               },
-              "queryRef": "_Measures_Operations.Unique Patients",
-              "nativeQueryRef": "Unique Patients"
+              "queryRef": "_Measures.Patients",
+              "nativeQueryRef": "Patients"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "State Fraud Rate"
+                  "Property": "Flagged Reimbursed Share"
                 }
               },
-              "queryRef": "_Measures_Operations.State Fraud Rate",
-              "nativeQueryRef": "State Fraud Rate"
+              "queryRef": "_Measures.Flagged Reimbursed Share",
+              "nativeQueryRef": "Flagged Reimbursed Share"
             },
             {
               "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "State Fraud Rate Label"
+                  "Property": "Flagged Share Label"
                 }
               },
-              "queryRef": "_Measures_Operations.State Fraud Rate Label",
-              "nativeQueryRef": "State Fraud Rate Label"
+              "queryRef": "_Measures.Flagged Share Label",
+              "nativeQueryRef": "Flagged Share Label"
             }
           ]
         },
@@ -112,14 +112,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "State Fraud Rate"
+                  "Property": "Flagged Reimbursed Share"
                 }
               },
-              "queryRef": "_Measures_Operations.State Fraud Rate",
-              "nativeQueryRef": "State Fraud Rate"
+              "queryRef": "_Measures.Flagged Reimbursed Share",
+              "nativeQueryRef": "Flagged Reimbursed Share"
             }
           ]
         }

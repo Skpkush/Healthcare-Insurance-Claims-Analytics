@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_measures_Fraud_detection"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "ML AUC ROC"
+                  "Property": "Model AUC"
                 }
               },
-              "queryRef": "_measures_Fraud_detection.ML AUC ROC",
-              "nativeQueryRef": "ML AUC ROC",
+              "queryRef": "_Measures.Model AUC",
+              "nativeQueryRef": "Model AUC",
               "format": "0.0000"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_measures_Fraud_detection"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "ML AUC ROC"
+                "Property": "Model AUC"
               }
             },
             "direction": "Descending"
@@ -148,7 +148,7 @@
             }
           },
           "selector": {
-            "metadata": "_measures_Fraud_detection.ML AUC ROC"
+            "metadata": "_Measures.Model AUC"
           }
         }
       ],
@@ -294,10 +294,10 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures_Operations"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "Patient Utilization Rate"
+                  "Property": "Claims per Patient"
                 }
               }
             }
@@ -310,7 +310,7 @@
                 }
               }
             ],
-            "metadata": "_Measures_Operations.Unique Patients",
+            "metadata": "_Measures.Patients",
             "id": "field-10dcd56c-3eaf-9a28-ca76-36fce698e3b0",
             "order": 0
           }
@@ -398,7 +398,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         }
       ],
@@ -414,7 +414,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures_Operations.Unique Patients"
+            "metadata": "_Measures.Patients"
           }
         }
       ],
@@ -686,10 +686,10 @@
           "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_measures_Fraud_detection"
+                "Entity": "_Measures"
               }
             },
-            "Property": "ML AUC ROC"
+            "Property": "Model AUC"
           }
         },
         "type": "Advanced"
