@@ -46,7 +46,7 @@ models:
       - {name: is_deceased, data_type: boolean, description: True when death_date is present.}
       - {name: gender_code, data_type: smallint, description: Gender code as published (1 or 2); the dataset does not document the mapping.}
       - {name: race_code, data_type: smallint, description: Race code as published; mapping not documented by the dataset.}
-      - {name: state_code, data_type: smallint, description: State code.}
+      - {name: state_code, data_type: smallint, description: SSA state code as published (not FIPS).}
       - {name: county_code, data_type: integer, description: County code.}
       - {name: has_renal_disease, data_type: boolean, description: End-stage renal disease indicator.}
       - {name: has_chronic_alzheimer, data_type: boolean, description: Chronic condition - Alzheimer's.}
@@ -66,6 +66,27 @@ models:
       - {name: ip_annual_deductible_usd, data_type: "numeric(12,2)", description: Annual inpatient deductible from the beneficiary file.}
       - {name: op_annual_reimbursement_usd, data_type: "numeric(12,2)", description: Annual outpatient reimbursement from the beneficiary file.}
       - {name: op_annual_deductible_usd, data_type: "numeric(12,2)", description: Annual outpatient deductible from the beneficiary file.}
+      - name: state_name
+        data_type: text
+        description: State name from the SSA state code.
+        data_tests: [not_null]
+      - {name: state_abbreviation, data_type: text, description: "Two-letter postal abbreviation; ZZ when the state is unknown."}
+      - name: region
+        data_type: text
+        description: US Census region of the beneficiary's state. Used by the Power BI row-level security roles.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Northeast, Midwest, South, West, Other]
+      - {name: chronic_count, data_type: integer, description: Number of the 11 chronic conditions present.}
+      - name: chronic_cohort
+        data_type: text
+        description: Band of chronic_count.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Healthy (0)", "Low (1-2)", "Moderate (3-5)", "High (6-8)", "Very High (9-11)"]
+      - {name: chronic_cohort_order, data_type: integer, description: Sort order for chronic_cohort.}
 
   - name: dim_diagnosis
     description: Every diagnosis code that appears on a train claim (positions 1-10 or admitting), with the CMS ICD-9-CM v32 description where one exists.

@@ -23,6 +23,9 @@ vars:
   risk_tier_cutoffs:
     low_max: 0.33
     medium_max: 0.66
+  # Provider risk flag: logistic-regression operating point and claims started on one day.
+  risk_flag_score_threshold: 0.5
+  risk_flag_peak_daily_claims: 10
 
 models:
   healthcare_fraud:

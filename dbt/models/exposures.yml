@@ -7,18 +7,17 @@ exposures:
     maturity: medium
     url: https://github.com/Skpkush/Healthcare-Insurance-Claims-Analytics/tree/v3-portfolio/dashboard
     description: >
-      Power BI report in dashboard/Healthcare_Claim_Analytics.pbix. Reads only the marts schema.
-      The dependency list is the planned star schema; Phase 2 moves the report to PBIP/TMDL
-      and narrows this list to the tables the semantic model imports.
+      Power BI project in dashboard/Healthcare_Claim_Analytics.pbip. The semantic model imports
+      exactly the marts listed here and nothing else.
     depends_on:
       - ref('fct_claims')
       - ref('dim_date')
       - ref('dim_provider')
       - ref('dim_beneficiary')
       - ref('dim_diagnosis')
-      - ref('dim_procedure')
       - ref('bridge_claim_diagnosis')
-      - ref('bridge_claim_procedure')
+      - ref('mart_provider_features')
+      - ref('mart_model_metrics')
       - ref('mart_patient_risk')
       - ref('mart_portfolio_kpis')
     owner:
