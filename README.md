@@ -69,18 +69,18 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 
 - `dashboard/Healthcare_Claim_Analytics.pbip`: the current report and semantic model, saved as text. It reads the `marts` schema. The measures are in [`_Measures.tmdl`](dashboard/Healthcare_Claim_Analytics.SemanticModel/definition/tables/_Measures.tmdl).
 - `dashboard/Healthcare_Claim_Analytics.pbix`: the version before the model rebuild, kept as a backup.
-- [Model audit](docs/upgrade/PBI_MODEL_AUDIT.md): what changed for every table, column and measure, and the report visuals still to be fixed by hand.
+- [Model audit](docs/upgrade/PBI_MODEL_AUDIT.md): what changed for every table, column and measure, and how the report was redesigned.
 
 | Page | Purpose | Key Visuals |
 |---|---|---|
-| **Page 1 — Executive** | C-suite portfolio overview | 6 KPI cards, combo trend chart, decomposition tree, key influencers, gauge |
-| **Page 2 — Operations** | State/cohort operational view | US fraud map, provider scatter, cohort heatmap, waterfall, top 10 diagnosis |
-| **Page 3 — Fraud Detection** | 226× hero analysis + ML results | Quartile bar chart, ML cards, velocity scatter, diagnosis stuffing, investigation queue |
-| **Page 4 — Provider Detail** | Single-provider drill-through | Billing trend, risk flags, vs portfolio comparison, investigation verdict |
+| **Page 1 — Executive** | How much money is at flagged providers | KPI cards, written insights, monthly trend, top states, billing quartile, audit priority table |
+| **Page 2 — Operations** | Patients, places and conditions behind the cost | Cost by chronic cohort, state summary, top diagnoses, breakdown tree, largest providers |
+| **Page 3 — Fraud Detection** | Who to audit first, and model quality | Flagged rate by risk flag and quartile, busiest-day scatter, model test metrics, audit queue |
+| **Page 4 — Provider Detail** | Why one provider has its rating (drill-through) | Risk signals, provider against portfolio, monthly trend, diagnoses |
 
 ### 📸 Dashboard Screenshots
 
-> Screenshots predate the measure fix and show 440 providers and 8.13%. The `.pbix` now returns **506 and 9.35%**. See the [reconciliation](docs/exposure_reconciliation.md).
+> These screenshots show the old report, before the model rebuild and the redesign, and some of their figures are wrong. Open the `.pbip` for the current pages. See the [reconciliation](docs/exposure_reconciliation.md).
 
 #### Page 1 — Executive Overview
 ![Executive Overview](dashboard/executive_command_center.png)
