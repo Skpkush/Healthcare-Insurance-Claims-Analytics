@@ -1,0 +1,37 @@
+table Portfolio_Comparison_Table
+	lineageTag: 515b5d5f-20ff-4994-a66c-32fe3b6d6433
+
+	column Metric
+		lineageTag: d5109834-7516-42e9-ac6d-b162479830ae
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Metric]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sort_Order
+		formatString: 0
+		lineageTag: 424f3f58-a785-4ab1-9d2d-476509f7b918
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort_Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Portfolio_Comparison_Table = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Metric", STRING,
+				    "Sort_Order", INTEGER,
+				    {
+				        {"Avg Claim Amount", 1},
+				        {"Total Claims", 2},
+				        {"Risk Score", 3},
+				        {"Stuffing Rate", 4}
+				    }
+				)
+
+	annotation PBI_Id = 57a356ae4d584d5a898e1572f376e0ab
+

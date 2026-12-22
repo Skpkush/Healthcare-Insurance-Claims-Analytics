@@ -1,0 +1,45 @@
+table 'public bridge_claim_procedure'
+	lineageTag: fc691642-491b-402d-8b39-4e58ec72f38c
+
+	column claim_id
+		dataType: string
+		lineageTag: 8eee8f17-5bfe-483b-9cae-61b38cce18e3
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedure_code
+		dataType: string
+		lineageTag: 905dfcd0-52be-4acf-9b81-b78b3c0c0ebf
+		summarizeBy: none
+		sourceColumn: procedure_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column procedure_position
+		dataType: int64
+		formatString: 0
+		lineageTag: b5a442db-a5f4-4b1c-a71e-8736909c9ccf
+		summarizeBy: sum
+		sourceColumn: procedure_position
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public bridge_claim_procedure' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "healthcare_claims_v2"),
+				    public_bridge_claim_procedure = Source{[Schema="public",Item="bridge_claim_procedure"]}[Data]
+				in
+				    public_bridge_claim_procedure
+
+	annotation PBI_ResultType = Table
+

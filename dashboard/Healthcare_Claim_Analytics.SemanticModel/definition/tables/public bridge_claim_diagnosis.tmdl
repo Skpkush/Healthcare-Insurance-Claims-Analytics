@@ -1,0 +1,51 @@
+table 'public bridge_claim_diagnosis'
+	lineageTag: c766d21c-9ed9-433b-87ed-c6768fbb4e1a
+
+	measure 'Diagnosis Count' =
+			
+			COUNTROWS('public bridge_claim_diagnosis')
+		formatString: 0
+		lineageTag: 1966e684-5bbb-4766-a40c-f8b7d5a8f22a
+
+	column claim_id
+		dataType: string
+		lineageTag: 8c74d9b2-1567-45a0-8c59-957ca3809d51
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_code
+		dataType: string
+		lineageTag: d93ff272-ba6c-4888-8b11-f1e01a8a2590
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnosis_position
+		dataType: int64
+		formatString: 0
+		lineageTag: fd7396bc-302a-4058-ad9f-cfd24b55c830
+		summarizeBy: sum
+		sourceColumn: diagnosis_position
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public bridge_claim_diagnosis' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "healthcare_claims_v2"),
+				    public_bridge_claim_diagnosis = Source{[Schema="public",Item="bridge_claim_diagnosis"]}[Data]
+				in
+				    public_bridge_claim_diagnosis
+
+	annotation PBI_ResultType = Table
+

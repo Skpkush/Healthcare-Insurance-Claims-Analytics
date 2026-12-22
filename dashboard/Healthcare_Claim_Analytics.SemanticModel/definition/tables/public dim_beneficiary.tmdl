@@ -1,0 +1,334 @@
+table 'public dim_beneficiary'
+	lineageTag: 59f9c15e-6456-44cf-bd6f-9c9adf3081a2
+
+	column beneficiary_id
+		dataType: string
+		lineageTag: da65d294-3c9f-40d5-9b15-ed59bb9ea129
+		summarizeBy: none
+		sourceColumn: beneficiary_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_of_birth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 264add66-8ad9-4e0d-8ad0-b4b30b3fd110
+		summarizeBy: none
+		sourceColumn: date_of_birth
+
+		variation Variation
+			isDefault
+			relationship: c6315641-17a0-4839-aa4a-5e9851b8264a
+			defaultHierarchy: LocalDateTable_917f8994-3cf9-440d-a9ef-7988e7cc4280.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column date_of_death
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6555471b-87b4-40a5-aa4b-8f35abef829d
+		summarizeBy: none
+		sourceColumn: date_of_death
+
+		variation Variation
+			isDefault
+			relationship: b8b55e73-5382-4bd6-9d61-a9f5a70fb09e
+			defaultHierarchy: LocalDateTable_d2cbeb76-6c4e-4761-809b-58f75d103e50.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column gender
+		dataType: int64
+		formatString: 0
+		lineageTag: f720d8b0-19e0-4bab-8137-fab34303f337
+		summarizeBy: sum
+		sourceColumn: gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column race
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f31ec28-3784-42ca-bcd6-b8544a8e6f7c
+		summarizeBy: sum
+		sourceColumn: race
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f4dd23c-d355-4876-a9f7-1c57d956b046
+		summarizeBy: none
+		sourceColumn: state_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column county_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 22217aa0-6326-4878-b2b5-fb7ee7e9501f
+		summarizeBy: sum
+		sourceColumn: county_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_renal_disease
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5af4be2e-1c22-4d97-a9c6-5fc5a44461b7
+		summarizeBy: none
+		sourceColumn: has_renal_disease
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_alzheimer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f552938e-a241-496b-a160-ab80ab89f68b
+		summarizeBy: none
+		sourceColumn: chronic_alzheimer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_heart_failure
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 366ce673-1d2c-4e38-abe1-b8a1071f4d0c
+		summarizeBy: none
+		sourceColumn: chronic_heart_failure
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_kidney_disease
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8ef523d7-4a74-48ef-a6ec-fd5b8a013b8b
+		summarizeBy: none
+		sourceColumn: chronic_kidney_disease
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_cancer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 983d01c9-70b4-44e9-a46e-ccd59649961a
+		summarizeBy: none
+		sourceColumn: chronic_cancer
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_obstr_pulmonary
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 86f14a87-0a92-4ba7-bcbf-d84a9a736eb0
+		summarizeBy: none
+		sourceColumn: chronic_obstr_pulmonary
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_depression
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 94edefd7-3e41-431e-a75e-c8c13c144750
+		summarizeBy: none
+		sourceColumn: chronic_depression
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_diabetes
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 380b1906-6d39-4979-89d1-25cfd85d5541
+		summarizeBy: none
+		sourceColumn: chronic_diabetes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_ischemic_heart
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 835f7a7f-c0b6-477d-be27-ef71c51d42f9
+		summarizeBy: none
+		sourceColumn: chronic_ischemic_heart
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_osteoporosis
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8eb2e8b3-d1ee-4e2f-80ba-9c41e38c29bc
+		summarizeBy: none
+		sourceColumn: chronic_osteoporosis
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_rheumatoid_arthritis
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ecf5dc40-8454-4a63-9ddb-c9dedd913a63
+		summarizeBy: none
+		sourceColumn: chronic_rheumatoid_arthritis
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column chronic_stroke
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e2bad271-b712-434c-b1e5-11cef9b97ff1
+		summarizeBy: none
+		sourceColumn: chronic_stroke
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column months_part_a_coverage
+		dataType: int64
+		formatString: 0
+		lineageTag: 64607c51-53d2-4d98-b170-22972d122642
+		summarizeBy: sum
+		sourceColumn: months_part_a_coverage
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column months_part_b_coverage
+		dataType: int64
+		formatString: 0
+		lineageTag: 88cc1ea6-9fdf-4c4b-9129-0d7aaaa1a605
+		summarizeBy: sum
+		sourceColumn: months_part_b_coverage
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ip_annual_reimbursement_amt
+		dataType: double
+		lineageTag: 1d0d14bd-3f16-49e3-bdc3-a37a4af3ed32
+		summarizeBy: sum
+		sourceColumn: ip_annual_reimbursement_amt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ip_annual_deductible_amt
+		dataType: double
+		lineageTag: ae2aa57d-6b3b-4a11-881b-bfa1691f3419
+		summarizeBy: sum
+		sourceColumn: ip_annual_deductible_amt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column op_annual_reimbursement_amt
+		dataType: double
+		lineageTag: 4676d915-e689-4095-8356-6655d279fdef
+		summarizeBy: sum
+		sourceColumn: op_annual_reimbursement_amt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column op_annual_deductible_amt
+		dataType: double
+		lineageTag: a9e9b43b-f11c-414a-aa87-759a0ce922d0
+		summarizeBy: sum
+		sourceColumn: op_annual_deductible_amt
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Cohort = ```
+			
+			VAR ChronicCount = 
+			    INT('public dim_beneficiary'[chronic_alzheimer]) +
+			    INT('public dim_beneficiary'[chronic_cancer]) +
+			    INT('public dim_beneficiary'[chronic_depression]) +
+			    INT('public dim_beneficiary'[chronic_diabetes]) +
+			    INT('public dim_beneficiary'[chronic_heart_failure]) +
+			    INT('public dim_beneficiary'[chronic_ischemic_heart]) +
+			    INT('public dim_beneficiary'[chronic_kidney_disease]) +
+			    INT('public dim_beneficiary'[chronic_obstr_pulmonary]) +
+			    INT('public dim_beneficiary'[chronic_osteoporosis]) +
+			    INT('public dim_beneficiary'[chronic_rheumatoid_arthritis])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ChronicCount = 0,  "Healthy (0)",
+			    ChronicCount <= 2, "Low (1-2)",
+			    ChronicCount <= 5, "Moderate (3-5)",
+			    ChronicCount <= 8, "High (6-8)",
+			                       "Very High (9-11)"
+			)
+			```
+		lineageTag: d1c70c27-0761-46ae-8aca-f0be149d988a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_beneficiary' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "healthcare_claims_v2"),
+				    public_dim_beneficiary = Source{[Schema="public",Item="dim_beneficiary"]}[Data]
+				in
+				    public_dim_beneficiary
+
+	annotation PBI_ResultType = Table
+

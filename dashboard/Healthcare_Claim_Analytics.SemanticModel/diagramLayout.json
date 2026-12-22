@@ -1,0 +1,266 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 639.7759006055596,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 475.4542237241932,
+            "y": 748.1639893095104
+          },
+          "nodeIndex": "public bridge_claim_diagnosis",
+          "nodeLineageTag": "c766d21c-9ed9-433b-87ed-c6768fbb4e1a",
+          "size": {
+            "height": 152,
+            "width": 297.55903743700117
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 853.1477219428592,
+            "y": 716.9680851098226
+          },
+          "nodeIndex": "public bridge_claim_procedure",
+          "nodeLineageTag": "fc691642-491b-402d-8b39-4e58ec72f38c",
+          "size": {
+            "height": 152,
+            "width": 299.54525735690754
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 189.1489729611236,
+            "y": 624.0099840575109
+          },
+          "nodeIndex": "public dim_beneficiary",
+          "nodeLineageTag": "59f9c15e-6456-44cf-bd6f-9c9adf3081a2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 231.85549795780923,
+            "y": 0
+          },
+          "nodeIndex": "public dim_date",
+          "nodeLineageTag": "9f14ebaa-8de4-4f31-8b67-f579d6dbc731",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 500.9851394458,
+            "y": 198.7096678783652
+          },
+          "nodeIndex": "public fact_inpatient_claims",
+          "nodeLineageTag": "46394e14-92b0-44ff-82d6-748ff4e880be",
+          "size": {
+            "height": 300,
+            "width": 269.75195855831316
+          },
+          "zIndex": 13
+        },
+        {
+          "location": {
+            "x": 928.3989239142801,
+            "y": 198.55229727372716
+          },
+          "nodeIndex": "public fact_outpatient_claims",
+          "nodeLineageTag": "3b87ede2-d0f3-4dee-bf47-6438ddc1f3db",
+          "size": {
+            "height": 300,
+            "width": 287.62793783746974
+          },
+          "zIndex": 14
+        },
+        {
+          "location": {
+            "x": 1245.314480509825,
+            "y": 18.05233686235467
+          },
+          "nodeIndex": "public v_patient_risk_score",
+          "nodeLineageTag": "c0721af8-75d2-4968-bd8a-55c0cb95b316",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1261.8752307422556,
+            "y": 602.3041396660124
+          },
+          "nodeIndex": "public v_provider_features",
+          "nodeLineageTag": "12d948ed-4d1c-48e7-9897-338f3c112d23",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 31.844624355773476,
+            "y": 398.0470647808437
+          },
+          "nodeIndex": "public dim_provider",
+          "nodeLineageTag": "f8a75c61-669e-4172-b121-130c9e096c24",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1820.5485521563924,
+            "y": 15.256965654757323
+          },
+          "nodeIndex": "Executives_measures",
+          "nodeLineageTag": "4e0f393a-1efc-4495-aaa0-1d20ced4be03",
+          "size": {
+            "height": 678.3214699999969,
+            "width": 234
+          },
+          "zIndex": 12
+        },
+        {
+          "location": {
+            "x": 1563.5435802367192,
+            "y": 16.32704083300827
+          },
+          "nodeIndex": "_Measures_Operations",
+          "nodeLineageTag": "0a2301c8-da22-428a-91bc-0af5a65aa999",
+          "size": {
+            "height": 683.6361529999967,
+            "width": 234
+          },
+          "zIndex": 15
+        },
+        {
+          "location": {
+            "x": 1575.8399079265967,
+            "y": 732.0376848330037
+          },
+          "nodeIndex": "State Table",
+          "nodeLineageTag": "59f366a4-300f-41da-956b-b080c9af9269",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 2814.0996980255672,
+            "y": 591.8221014537583
+          },
+          "nodeIndex": "Metric Selector",
+          "nodeLineageTag": "248ae4a2-9626-4765-8e8a-7c4d842b05e0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 2815.3625636283973,
+            "y": 758.0383893561831
+          },
+          "nodeIndex": "Waterfall Table",
+          "nodeLineageTag": "e3f82c31-5d5f-424d-988a-b94f9aca62bf",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 2077.47752660675,
+            "y": 14.09909561165233
+          },
+          "nodeIndex": "_measures_Fraud_detection",
+          "nodeLineageTag": "43e5c7ac-902f-4378-b9f2-618cbf0a2109",
+          "size": {
+            "height": 667.2872999520999,
+            "width": 234
+          },
+          "zIndex": 16
+        },
+        {
+          "location": {
+            "x": 2829.1700547332975,
+            "y": 366.01884241650185
+          },
+          "nodeIndex": "Fraud Status",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 2319.239431126784,
+            "y": 21.04164110958243
+          },
+          "nodeIndex": "Measures_ProviderDetail",
+          "nodeLineageTag": "12da4c34-2fbb-4cd6-85b8-05d7b3199027",
+          "size": {
+            "height": 667.2872999520999,
+            "width": 234
+          },
+          "zIndex": 17
+        },
+        {
+          "location": {
+            "x": 3081.325430377524,
+            "y": 379.01919467809154
+          },
+          "nodeIndex": "Risk_Flags_Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3333.48080602175,
+            "y": 379.01919467809154
+          },
+          "nodeIndex": "Portfolio_Comparison_Table",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 31.886165109831467,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

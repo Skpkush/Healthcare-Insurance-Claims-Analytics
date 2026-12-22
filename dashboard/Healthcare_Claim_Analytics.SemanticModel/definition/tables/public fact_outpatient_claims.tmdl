@@ -1,0 +1,139 @@
+table 'public fact_outpatient_claims'
+	lineageTag: 3b87ede2-d0f3-4dee-bf47-6438ddc1f3db
+
+	column claim_id
+		dataType: string
+		lineageTag: 02c81708-adbe-4ce7-9a7a-9c08162d33a8
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column beneficiary_id
+		dataType: string
+		lineageTag: 68b2b640-160a-419b-aff1-0c7f7dd71140
+		summarizeBy: none
+		sourceColumn: beneficiary_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column provider_id
+		dataType: string
+		lineageTag: fa1acb71-f929-46fa-bfe2-0e539c0efeba
+		summarizeBy: none
+		sourceColumn: provider_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column claim_start_date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b407366-5bd9-4244-a330-687a51af80f1
+		summarizeBy: none
+		sourceColumn: claim_start_date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column claim_end_date_key
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ef354490-380e-4722-b43e-d2a1bfeea18a
+		summarizeBy: none
+		sourceColumn: claim_end_date_key
+
+		variation Variation
+			isDefault
+			relationship: 3110e623-dff3-4db3-bb9c-6b64ab7e39ae
+			defaultHierarchy: LocalDateTable_00aa442d-0091-4878-bfe9-8141b7a2adfc.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column claim_amount_reimbursed
+		dataType: double
+		lineageTag: 10e1161c-d132-4752-a045-52c33719879d
+		summarizeBy: sum
+		sourceColumn: claim_amount_reimbursed
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deductible_amt_paid
+		dataType: double
+		lineageTag: 27aca27d-619d-49e4-bcb6-c970683ef8c3
+		summarizeBy: sum
+		sourceColumn: deductible_amt_paid
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column attending_physician_id
+		dataType: string
+		lineageTag: 2e4b79ef-3869-4317-acf4-4050fa292ebd
+		summarizeBy: none
+		sourceColumn: attending_physician_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column operating_physician_id
+		dataType: string
+		lineageTag: 6b5b0c6b-f2d1-4c5f-a6a6-34e756ca6b9a
+		summarizeBy: none
+		sourceColumn: operating_physician_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column other_physician_id
+		dataType: string
+		lineageTag: 902daa67-c455-4002-b38e-47d9bc530202
+		summarizeBy: none
+		sourceColumn: other_physician_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column admit_diagnosis_code
+		dataType: string
+		lineageTag: 2c54fa45-b578-4924-8934-59201672ab20
+		summarizeBy: none
+		sourceColumn: admit_diagnosis_code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public fact_outpatient_claims' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "healthcare_claims_v2"),
+				    public_fact_outpatient_claims = Source{[Schema="public",Item="fact_outpatient_claims"]}[Data]
+				in
+				    public_fact_outpatient_claims
+
+	annotation PBI_ResultType = Table
+

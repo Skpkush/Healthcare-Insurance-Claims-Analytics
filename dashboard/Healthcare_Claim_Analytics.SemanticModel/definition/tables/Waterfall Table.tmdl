@@ -1,0 +1,56 @@
+table 'Waterfall Table'
+	lineageTag: e3f82c31-5d5f-424d-988a-b94f9aca62bf
+
+	measure 'Waterfall Value' = ```
+			
+			SWITCH(
+			    SELECTEDVALUE('Waterfall Table'[Label]),
+			    "Non-Fraud Inpatient", 
+			        CALCULATE([Inpatient Reimbursed], 
+			            'public dim_provider'[is_potentially_fraudulent] = FALSE()),
+			    "Non-Fraud Outpatient", 
+			        CALCULATE([Outpatient Reimbursed], 
+			            'public dim_provider'[is_potentially_fraudulent] = FALSE()),
+			    "Fraud Billing", [Fraud Dollar Amount],
+			    "Total",         [Total Reimbursed],
+			    BLANK()
+			)
+			```
+		lineageTag: 5e83037f-5751-48ef-a664-f05a5db22161
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Waterfall Data'
+		lineageTag: cafec434-b8b5-4273-8a59-cdd2eabb79e9
+
+	column Label
+		lineageTag: 59f922e9-b7b0-41a4-b677-2c413bf5295f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Label]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		formatString: 0
+		lineageTag: b4e12283-32cd-4d4a-8ab5-d2d848997967
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Waterfall Table' = calculated
+		mode: import
+		source =
+				
+				DATATABLE("Label", STRING, "Order", INTEGER, {
+				    {"Non-Fraud Inpatient", 1},
+				    {"Non-Fraud Outpatient", 2},
+				    {"Fraud Billing", 3},
+				    {"Outlier Excess", 4}
+				})
+
+	annotation PBI_Id = 47e1e89000564704acfa31768803b1c6
+

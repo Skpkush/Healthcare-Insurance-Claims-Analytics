@@ -1,0 +1,71 @@
+table 'public dim_provider'
+	lineageTag: f8a75c61-669e-4172-b121-130c9e096c24
+
+	column provider_id
+		dataType: string
+		lineageTag: 22365a96-1e08-4d9a-8fcd-5a6fac3eb85b
+		summarizeBy: none
+		sourceColumn: provider_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_potentially_fraudulent
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 36d1aa33-8c38-4d53-80dd-690c18fa0ca2
+		summarizeBy: none
+		sourceColumn: is_potentially_fraudulent
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Provider Tier' = ```
+			
+			VAR ProvBilling = 
+			    CALCULATE(
+			        SUM('public fact_inpatient_claims'[claim_amount_reimbursed]) +
+			        SUM('public fact_outpatient_claims'[claim_amount_reimbursed])
+			    )
+			VAR Q75 = PERCENTILEX.INC(
+			    ALL('public dim_provider'),
+			    CALCULATE(
+			        SUM('public fact_inpatient_claims'[claim_amount_reimbursed]) +
+			        SUM('public fact_outpatient_claims'[claim_amount_reimbursed])
+			    ),
+			    0.75
+			)
+			VAR Q25 = PERCENTILEX.INC(
+			    ALL('public dim_provider'),
+			    CALCULATE(
+			        SUM('public fact_inpatient_claims'[claim_amount_reimbursed]) +
+			        SUM('public fact_outpatient_claims'[claim_amount_reimbursed])
+			    ),
+			    0.25
+			)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ProvBilling >= Q75, "🔴 High ",
+			    ProvBilling >= Q25, "🟡 Mid ",
+			                        "🟢 Low "
+			)
+			```
+		lineageTag: bffa4b47-d089-44fe-8a20-8f64d07070ee
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public dim_provider' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "healthcare_claims_v2"),
+				    public_dim_provider = Source{[Schema="public",Item="dim_provider"]}[Data]
+				in
+				    public_dim_provider
+
+	annotation PBI_ResultType = Table
+

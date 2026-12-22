@@ -1,0 +1,437 @@
+table Executives_measures
+	lineageTag: 4e0f393a-1efc-4495-aaa0-1d20ced4be03
+
+	measure 'Avg Claim Amount' =
+			
+			DIVIDE([Total Reimbursed], [Total Claims], 0)
+		displayFolder: Core KPIs
+		lineageTag: ed20d0c2-ac1d-42af-96ee-4d5de782df6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fraud Dollar % of Total' =
+			
+			DIVIDE([Fraud Dollar Amount], [Total Reimbursed], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Core KPIs
+		lineageTag: f5ff0cdc-ac39-49c8-b597-b104efc0dc1d
+
+	measure 'Fraud Dollar Amount' =
+			
+			CALCULATE(
+			    [Total Reimbursed],
+			    'public dim_provider'[is_potentially_fraudulent] = TRUE()
+			)
+		displayFolder: Core KPIs
+		lineageTag: 5589b31b-a8ae-4603-943d-85bfd4a8a830
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Flagged providers with any claim, inpatient or outpatient, in the current filter context. Same scope as Fraud Dollar Amount.
+	measure 'Fraud Provider Count' =
+			
+			VAR InpatientProviders =
+			    CALCULATETABLE(
+			        VALUES('public fact_inpatient_claims'[provider_id]),
+			        'public dim_provider'[is_potentially_fraudulent] = TRUE()
+			    )
+			VAR OutpatientProviders =
+			    CALCULATETABLE(
+			        VALUES('public fact_outpatient_claims'[provider_id]),
+			        'public dim_provider'[is_potentially_fraudulent] = TRUE()
+			    )
+			RETURN
+			    COUNTROWS(DISTINCT(UNION(InpatientProviders, OutpatientProviders)))
+		formatString: 0
+		displayFolder: Core KPIs
+		lineageTag: 344ec24e-a977-47ed-a391-c2c9b0e7b161
+
+	measure 'Fraud Rate %' =
+			
+			VAR FraudProviders =
+			    [Fraud Provider Count]
+			
+			VAR TotalProviders =
+			    CALCULATE(
+			        DISTINCTCOUNT('public dim_provider'[provider_id]),
+			        ALL('public dim_provider')
+			    )
+			
+			RETURN
+			    DIVIDE(FraudProviders, TotalProviders)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Core KPIs
+		lineageTag: d4467ce4-c880-4127-8eb4-9556f724bb78
+
+	measure 'Total Claims' =
+			
+			VAR InpatientClaims =
+			    COUNTROWS('public fact_inpatient_claims')
+			
+			VAR OutpatientClaims =
+			    COUNTROWS('public fact_outpatient_claims')
+			
+			RETURN
+			    InpatientClaims + OutpatientClaims
+		formatString: 0
+		displayFolder: Core KPIs
+		lineageTag: 9ba70de0-2fbb-4cf4-b510-0b64c5b2d79d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Total Reimbursed' =
+			
+			VAR InpatientAmount =
+			    SUM('public fact_inpatient_claims'[claim_amount_reimbursed])
+			
+			VAR OutpatientAmount =
+			    SUM('public fact_outpatient_claims'[claim_amount_reimbursed])
+			
+			RETURN
+			    InpatientAmount + OutpatientAmount
+		displayFolder: Core KPIs
+		lineageTag: f97a3482-0104-46c3-82e9-28d777a3eebe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dynamic Page Title' =
+			
+			"Executive Overview" &
+			IF(
+			    ISFILTERED('public dim_date'[date_key]),
+			    " | " &
+			    FORMAT(MIN('public dim_date'[date_key]), "MMM YYYY") &
+			    " – " &
+			    FORMAT(MAX('public dim_date'[date_key]), "MMM YYYY"),
+			    " | Full Period 2008–2010"
+			) &
+			IF(
+			    ISFILTERED('public dim_beneficiary'[state_code]),
+			    " | Filtered by State",
+			    ""
+			)
+		displayFolder: Display Title
+		lineageTag: 39a51496-1ec9-4619-b023-32fcb2b435db
+
+	measure 'Avg Claim Status' =
+			
+			VAR AvgAmount = [Avg Claim Amount]
+			VAR Benchmark = 500
+			
+			RETURN
+			IF(
+			    AvgAmount > Benchmark * 1.2,
+			    "⚠ Above benchmark",
+			    "✓ Within range"
+			)
+		displayFolder: Dynamic Status
+		lineageTag: 63270efa-f70a-49b1-a9a2-5327bfd764aa
+
+	measure 'Fraud Rate RAG Status' =
+			
+			VAR Rate = [Fraud Rate %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Rate >= 0.15,  "🔴 CRITICAL — " & FORMAT(Rate, "0.00%"),
+			    Rate >= 0.10,  "🟡 WARNING — "  & FORMAT(Rate, "0.00%"),
+			    Rate >= 0.05,  "🟠 ELEVATED — " & FORMAT(Rate, "0.00%"),
+			                   "🟢 NORMAL — "   & FORMAT(Rate, "0.00%")
+			)
+		displayFolder: Dynamic Status
+		lineageTag: b11f52da-c5ea-4922-b9af-21e14ae00633
+
+	measure 'MoM Status Label' =
+			
+			VAR MoM = [Claims MoM %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(MoM),       "— No prior period",
+			    MoM >  0.05,        "↑ " & FORMAT(MoM, "+0.0%") & " vs last month",
+			    MoM < -0.05,        "↓ " & FORMAT(MoM, "+0.0%") & " vs last month",
+			                        "→ " & FORMAT(MoM, "+0.0%") & " stable"
+			)
+		displayFolder: Dynamic status
+		lineageTag: c4ee79b8-c71e-41d2-bbe9-eece7b436764
+
+	measure 'Fraud Rate Target' =
+			
+			0.08  -- 8% target (stretch goal below current 9.35%)
+		displayFolder: Target
+		lineageTag: a4969b4f-dc98-4417-b4ee-531db7b89d88
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Fraud Rate vs Target' =
+			
+			[Fraud Rate %] - [Fraud Rate Target]
+		displayFolder: Target
+		lineageTag: 518ff1a7-e752-47b6-b3ca-f0e49e798f10
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Claims MoM %' =
+			
+			VAR CurrentMonthClaims =
+			    [Total Claims]
+			
+			VAR PreviousMonthClaims =
+			    CALCULATE(
+			        [Total Claims],
+			        DATEADD('public dim_date'[date_key], -1, MONTH)
+			    )
+			
+			VAR MonthlyGrowth =
+			    DIVIDE(
+			        CurrentMonthClaims - PreviousMonthClaims,
+			        PreviousMonthClaims
+			    )
+			
+			RETURN
+			    MonthlyGrowth
+		displayFolder: Time Intelligence
+		lineageTag: bc067af5-b3a0-4408-adcb-dcfe1a893c31
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Claims MoM Change' =
+			
+			VAR CurrentMonthClaims =
+			    [Total Claims]
+			
+			VAR PreviousMonthClaims =
+			    CALCULATE(
+			        [Total Claims],
+			        DATEADD('public dim_date'[date_key], -1, MONTH)
+			    )
+			
+			VAR MonthlyDifference =
+			    CurrentMonthClaims - PreviousMonthClaims
+			
+			RETURN
+			    MonthlyDifference
+		formatString: 0%;-0%;0%
+		displayFolder: Time Intelligence
+		lineageTag: 6c0a2528-5ed2-48d3-8162-5d1846986ddc
+
+	measure 'Claims Rolling 3M Avg' =
+			
+			VAR RollingAverage =
+			    AVERAGEX(
+			        DATESINPERIOD(
+			            'public dim_date'[date_key],
+			            LASTDATE('public dim_date'[date_key]),
+			            -3,
+			            MONTH
+			        ),
+			        [Total Claims]
+			    )
+			
+			RETURN
+			    RollingAverage
+		displayFolder: Time Intelligence
+		lineageTag: b6adcc71-155f-47c1-b3da-f16b595c3078
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reimbursed Prior YTD' =
+			
+			VAR PreviousYearYTD =
+			    CALCULATE(
+			        [Total Reimbursed],
+			        DATESYTD(
+			            DATEADD(
+			                'public dim_date'[date_key],
+			                -1,
+			                YEAR
+			            )
+			        )
+			    )
+			
+			RETURN
+			    PreviousYearYTD
+		displayFolder: Time Intelligence
+		lineageTag: 98b05f6f-1020-4ab3-bde4-e04de5a9f196
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reimbursed YTD' =
+			
+			VAR YearToDateReimbursement =
+			    CALCULATE(
+			        [Total Reimbursed],
+			        DATESYTD('public dim_date'[date_key])
+			    )
+			
+			RETURN
+			    YearToDateReimbursement
+		displayFolder: Time Intelligence
+		lineageTag: a53f6841-6ef7-445f-9796-351bf69cfafb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Growth %' =
+			
+			IF(
+			    ISBLANK([Reimbursed Prior YTD]) || [Reimbursed Prior YTD] = 0,
+			    BLANK(),
+			    DIVIDE(
+			        [Reimbursed YTD] - [Reimbursed Prior YTD],
+			        [Reimbursed Prior YTD],
+			        BLANK()
+			    )
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Time Intelligence
+		lineageTag: 66495b28-d859-4e1b-94e6-6b5b5b6016e0
+
+	measure 'Claim StdDev' =
+			
+			STDEVX.P(
+			    UNION(
+			        SELECTCOLUMNS(
+			            'public fact_inpatient_claims',
+			            "Amount", 'public fact_inpatient_claims'[claim_amount_reimbursed]
+			        ),
+			        SELECTCOLUMNS(
+			            'public fact_outpatient_claims',
+			            "Amount", 'public fact_outpatient_claims'[claim_amount_reimbursed]
+			        )
+			    ),
+			    [Amount]
+			)
+		displayFolder: Statistical Analytics
+		lineageTag: c60fab68-9f47-475b-9db5-31832ee989db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Value Claim Rate %' =
+			
+			DIVIDE([High Value Claims Count], [Total Claims], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Statistical Analytics
+		lineageTag: c5e4c46d-3d59-4f4e-8873-af4b9a87a483
+
+	measure 'Outlier Threshold (2σ)' =
+			
+			[Avg Claim Amount] + (2 * [Claim StdDev])
+		displayFolder: Statistical Analytics
+		lineageTag: 6813885d-1a8c-43b2-afe6-73e789849897
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Value Claims Count' =
+			
+			VAR Threshold = [Outlier Threshold (2σ)]
+			VAR InpHigh = CALCULATE(
+			    COUNTROWS('public fact_inpatient_claims'),
+			    'public fact_inpatient_claims'[claim_amount_reimbursed] > Threshold
+			)
+			VAR OutHigh = CALCULATE(
+			    COUNTROWS('public fact_outpatient_claims'),
+			    'public fact_outpatient_claims'[claim_amount_reimbursed] > Threshold
+			)
+			RETURN InpHigh + OutHigh
+		formatString: 0
+		displayFolder: Statistical Analytics
+		lineageTag: b3438f66-60f1-4337-8627-86617be97a2d
+
+	measure 'Fraud Rate max Target' = 0.20
+		displayFolder: Target
+		lineageTag: 9ac21adf-c32a-4851-a4b3-386a5784b864
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Dynamic Chart Title' = ```
+			
+			"Claims Volume vs Fraud Trend | " &
+			IF(ISFILTERED('public dim_date'[date_key]),
+			   FORMAT(MIN('public dim_date'[date_key]),"MMM YYYY") & 
+			   " – " & FORMAT(MAX('public dim_date'[date_key]),"MMM YYYY"),
+			   "2009 Full Year")
+			```
+		displayFolder: Display Title
+		lineageTag: 277e3113-1048-4410-bfda-a76e1ab81e7c
+
+	measure 'Fraud Provider Label' =
+			
+			"of " & FORMAT(DISTINCTCOUNT('public dim_provider'[provider_id]), "#,##0") & " total providers"
+		displayFolder: Core KPIs
+		lineageTag: 04d6b253-b29f-4851-a1a0-c25000a30619
+
+	measure 'Reimbursed Share Label' =
+			
+			FORMAT(
+			    DIVIDE([Fraud Dollar Amount], [Total Reimbursed], 0),
+			    "0.0%"
+			) & " from fraud providers"
+		displayFolder: Core KPIs
+		lineageTag: ca7e19a3-6477-428e-a5b8-09c731165236
+
+	measure 'Page 2 Title' =
+			
+			"Operational Analysis" &
+			IF(ISFILTERED('public dim_beneficiary'[state_code]),
+			   " | State: " & SELECTEDVALUE('public dim_beneficiary'[state_code], "Multiple"),
+			   " | All States"
+			) &
+			IF(ISFILTERED('public dim_beneficiary'[Cohort]),
+			   " | " & SELECTEDVALUE('public dim_beneficiary'[Cohort], "Multiple Cohorts"),
+			   ""
+			)
+		displayFolder: Display Title
+		lineageTag: 94254077-35cf-41ad-b6e8-044849455754
+
+	measure 'Avg Claims per Provider' = ```
+			
+			DIVIDE([Total Claims], 
+			    DISTINCTCOUNT('public dim_provider'[provider_id]), 0)
+			```
+		displayFolder: Core KPIs
+		lineageTag: 7479bbb0-bc0a-45b2-a8e7-ab264c492dfd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Page 3 Title' =
+			
+			"Fraud Detection | " &
+			IF(
+			    ISFILTERED('public v_provider_features'[Billing Quartile]),
+			    "Quartile: " & SELECTEDVALUE('public v_provider_features'[Billing Quartile], "Multiple"),
+			    IF(
+			        ISFILTERED('public v_provider_features'[Risk Flag]),
+			        "Risk Flag: " & SELECTEDVALUE('public v_provider_features'[Risk Flag], "Multiple Selected"),
+			        "All Providers"
+			    )
+			)
+		displayFolder: Display Title
+		lineageTag: 89413686-c5be-46cf-9cd6-f620ff22e477
+
+	measure 'Page 4 Title' = ```
+			
+			"Provider Detail | " & 
+			SELECTEDVALUE(
+			    'public v_provider_features'[provider_id], 
+			    "Select a Provider"
+			)
+			```
+		displayFolder: Display Title
+		lineageTag: 26d297af-f984-4897-8498-2d3f7510a95b
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: c76ed26d-6791-4964-9bde-6597599f7bfb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Executives_measures = calculated
+		mode: import
+		source = {0}
+
+	annotation PBI_Id = cc78e9a77a94432296b7efa2ee1a0337
+
