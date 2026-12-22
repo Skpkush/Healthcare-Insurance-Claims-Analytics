@@ -65,7 +65,11 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 
 ## 📊 Dashboard — 4 Pages
 
-### [📥 Download Dashboard (.pbix)](dashboard/Healthcare_Claim_Analytics.pbix)
+### Files
+
+- `dashboard/Healthcare_Claim_Analytics.pbip`: the current report and semantic model, saved as text. It reads the `marts` schema. The measures are in [`_Measures.tmdl`](dashboard/Healthcare_Claim_Analytics.SemanticModel/definition/tables/_Measures.tmdl).
+- `dashboard/Healthcare_Claim_Analytics.pbix`: the version before the model rebuild, kept as a backup.
+- [Model audit](docs/upgrade/PBI_MODEL_AUDIT.md): what changed for every table, column and measure, and the report visuals still to be fixed by hand.
 
 | Page | Purpose | Key Visuals |
 |---|---|---|
@@ -248,7 +252,7 @@ Healthcare-Insurance-Claims-Analytics/
 │   └── scripts/                        # seed builder, analysis runner, lint hook
 ├── ml/                                 # models, feature script, reports
 ├── notebooks/                          # EDA and risk-score notebooks
-├── dashboard/                          # Power BI .pbix + screenshots
+├── dashboard/                          # Power BI project (.pbip, TMDL model), old .pbix, screenshots
 ├── azure/                              # ADF pipeline JSON + screenshots
 ├── docs/                               # design notes and audits
 └── .github/workflows/dbt_ci.yml        # CI: load raw, dbt build, sqlfluff lint
@@ -301,40 +305,32 @@ The notebook still queries the pre-dbt view `mv_provider_features`; it has not y
 
 ### 7. Open Dashboard
 ```
-Open dashboard/Healthcare_Claim_Analytics.pbix in Power BI Desktop
+Open dashboard/Healthcare_Claim_Analytics.pbip in Power BI Desktop, then click Refresh
 ```
+
+The project holds no data, so visuals are empty until the first refresh. Run step 4 first. The `Server` and `Database` parameters are under Transform data > Edit parameters.
+
+**Test row-level security:** Modeling > View as, tick `Northeast`, `Midwest`, `South` or `West`, then OK. Each role sees only patients who live in that Census region, and their claims. Provider attributes such as the risk flag are not filtered, because the data has no provider location. Patients with the "Other" state code belong to no role.
 
 ---
 
 ## 💡 DAX Highlights
 
 ```dax
--- 226× Fraud Concentration Finding
-Quartile Fraud Rate =
-DIVIDE(
-    CALCULATE(
-        DISTINCTCOUNT('public v_provider_features'[provider_id]),
-        'public v_provider_features'[label] = 1
-    ),
-    DISTINCTCOUNT('public v_provider_features'[provider_id]),
-    0
-)
+Flagged Provider Rate =
+DIVIDE([Flagged Providers], [Providers])
 
--- Composite 6-Level Risk Flag
-Risk Flag =
-VAR IsQ4      = 'public v_provider_features'[Billing Quartile] = "Q4 (Highest)"
-VAR IsVelocity = 'public v_provider_features'[peak_daily_claims] > 10
-VAR IsFraud   = 'public v_provider_features'[label] = 1
-RETURN
-SWITCH(TRUE(),
-    IsFraud && IsQ4 && IsVelocity, "CRITICAL",
-    IsFraud && IsQ4,               "HIGH RISK",
-    IsFraud && IsVelocity,         "FRAUD + VELOCITY",
-    IsFraud,                       "FRAUD FLAGGED",
-    IsQ4 && IsVelocity,            "MONITOR CLOSELY",
-    IsQ4,                          "ELEVATED",
-                                   "NORMAL")
+Flagged Reimbursed =
+CALCULATE([Total Reimbursed], KEEPFILTERS(Provider[Is Flagged] = TRUE()))
+
+Reimbursed by Diagnosis =
+CALCULATE(
+    [Total Reimbursed],
+    CROSSFILTER('Claim Diagnosis'[claim_id], Claims[claim_id], BOTH)
+)
 ```
+
+The provider risk flag is not DAX. It is computed in dbt (`mart_provider_features`) from the out-of-fold model score, billing quartile and peak daily claims, and does not read the provider's own label.
 
 ---
 
