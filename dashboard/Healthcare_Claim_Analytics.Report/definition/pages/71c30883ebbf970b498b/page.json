@@ -1,29 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "71c30883ebbf970b498b",
-  "displayName": "Operations ",
+  "displayName": "Operations",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "9ca1232150bcfd5cd960",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Reimbursement Split"
-              }
-            },
-            "Property": "Component Order"
-          }
-        },
-        "type": "Advanced",
-        "howCreated": "User"
-      }
-    ]
-  },
   "objects": {
     "background": [
       {
@@ -33,7 +14,31 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#F8FAFC'"
+                    "Value": "'#F4F5F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E9ECF1'"
                   }
                 }
               }

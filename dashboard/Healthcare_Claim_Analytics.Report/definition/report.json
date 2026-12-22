@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Healthcare_V2_Dark19306973513506132.json",
+      "name": "Claims_Integrity.json",
       "reportVersionAtImport": {
         "visual": "1.8.101",
         "report": "2.0.101",
@@ -40,7 +40,7 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "true"
+                "Value": "false"
               }
             }
           }
@@ -48,9 +48,6 @@
       }
     ]
   },
-  "publicCustomVisuals": [
-    "PBI_CV_7B952816_A48F_49B4_9E13_15E3BB2C0337"
-  ],
   "resourcePackages": [
     {
       "name": "SharedResources",
@@ -68,8 +65,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "Healthcare_V2_Dark19306973513506132.json",
-          "path": "Healthcare_V2_Dark19306973513506132.json",
+          "name": "Claims_Integrity.json",
+          "path": "Claims_Integrity.json",
           "type": "CustomTheme"
         }
       ]
