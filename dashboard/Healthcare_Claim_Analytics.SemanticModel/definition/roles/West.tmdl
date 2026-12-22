@@ -1,0 +1,9 @@
+/// Example role: sees only patients who live in the West Census region, and their claims.
+role West
+	modelPermission: read
+
+	tablePermission Beneficiary = Beneficiary[Region] = "West"
+
+	tablePermission KPIs = FALSE()
+
+	annotation PBI_Id = c8cb922ef43256098295c3357b437e65

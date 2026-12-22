@@ -26,5 +26,9 @@ ref table Metric
 ref table 'Provider Signal'
 ref table 'Reimbursement Split'
 
+ref role Northeast
+ref role Midwest
+ref role South
+ref role West
 
 ref cultureInfo en-US
