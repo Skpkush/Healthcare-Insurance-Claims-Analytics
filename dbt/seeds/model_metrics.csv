@@ -1,0 +1,19 @@
+model_name,metric_name,metric_value
+LR balanced,auc_roc,0.9573
+LR balanced,average_precision,0.7542
+LR balanced,threshold,0.5
+LR balanced,recall,0.901
+LR balanced,precision,0.4044
+LR balanced,f1_score,0.5583
+LR balanced,review_queue,225.0
+LR balanced,true_positives,91.0
+LR balanced,false_positives,134.0
+XGBoost,auc_roc,0.9404
+XGBoost,average_precision,0.712
+XGBoost,threshold,0.5
+XGBoost,recall,0.6535
+XGBoost,precision,0.569
+XGBoost,f1_score,0.6083
+XGBoost,review_queue,116.0
+XGBoost,true_positives,66.0
+XGBoost,false_positives,50.0
