@@ -9,3 +9,4 @@ expression Database = "healthcare_claims_v2" meta [IsParameterQuery=true, Type="
 	lineageTag: 53d427cb-f60d-5be5-8552-77b6db0a2ed1
 
 	annotation PBI_ResultType = Text
+

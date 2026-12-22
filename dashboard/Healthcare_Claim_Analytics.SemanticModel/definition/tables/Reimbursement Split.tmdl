@@ -30,3 +30,4 @@ table 'Reimbursement Split'
 				    {"Not flagged, outpatient", 2},
 				    {"Flagged providers", 3}
 				})
+

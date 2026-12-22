@@ -32,3 +32,4 @@ table 'Claim Diagnosis'
 				    Columns
 
 	annotation PBI_ResultType = Table
+

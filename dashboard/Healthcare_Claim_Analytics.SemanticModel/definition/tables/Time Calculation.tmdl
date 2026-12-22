@@ -8,8 +8,6 @@ table 'Time Calculation'
 		/// The selected measure without change.
 		calculationItem Current = SELECTEDMEASURE()
 
-			ordinal: 0
-
 		/// Change against the previous month. Blank unless exactly one month is in context.
 		calculationItem 'MoM %' =
 				VAR CurrentValue = SELECTEDMEASURE()
@@ -21,8 +19,6 @@ table 'Time Calculation'
 				        DIVIDE(CurrentValue - PriorValue, PriorValue)
 				    )
 
-			ordinal: 1
-
 			formatStringDefinition = "+0.0%;-0.0%;0.0%"
 
 		/// The measure over the three months ending with the last month in context.
@@ -32,10 +28,8 @@ table 'Time Calculation'
 				    DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH)
 				)
 
-			ordinal: 2
-
 	/// Time calculation to apply.
-	column 'Calculation'
+	column Calculation
 		dataType: string
 		lineageTag: e8bb36de-e55e-5c7e-92f9-c4516f3be380
 		summarizeBy: none
@@ -53,3 +47,4 @@ table 'Time Calculation'
 		sourceColumn: Ordinal
 
 		annotation SummarizationSetBy = User
+

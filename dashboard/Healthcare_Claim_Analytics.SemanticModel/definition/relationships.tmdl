@@ -21,3 +21,4 @@ relationship 6b6dfe83-5052-5763-80ce-d9e93de65b9e
 relationship 866dab2d-e462-5da4-adc3-488c8a343e17
 	fromColumn: 'Patient Risk'.beneficiary_id
 	toColumn: Beneficiary.beneficiary_id
+

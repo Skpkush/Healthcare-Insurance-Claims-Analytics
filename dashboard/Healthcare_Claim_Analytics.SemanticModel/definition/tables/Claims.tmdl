@@ -51,7 +51,7 @@ table Claims
 		annotation SummarizationSetBy = User
 
 	column reimbursed_usd
-		dataType: decimal
+		dataType: double
 		isHidden
 		formatString: \$#,##0
 		lineageTag: f77d0c2c-acc1-53fb-8a5c-49cdb901d685
@@ -82,3 +82,4 @@ table Claims
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

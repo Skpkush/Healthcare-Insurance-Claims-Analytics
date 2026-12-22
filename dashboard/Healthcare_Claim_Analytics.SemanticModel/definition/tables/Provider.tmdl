@@ -110,7 +110,7 @@ table Provider
 
 	/// Mean reimbursed per claim, over the whole period.
 	column 'Avg Claim Amount (feature)'
-		dataType: decimal
+		dataType: double
 		formatString: \$#,##0
 		lineageTag: bbbe2ba3-861f-5953-af5c-9d2ef0d644ec
 		summarizeBy: none
@@ -158,3 +158,4 @@ table Provider
 				    Renamed
 
 	annotation PBI_ResultType = Table
+

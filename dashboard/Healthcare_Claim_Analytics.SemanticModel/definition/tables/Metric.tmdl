@@ -51,3 +51,4 @@ table Metric
 				    ("Avg patient risk score", NAMEOF('_Measures'[Avg Patient Risk Score]), 3),
 				    ("Claims with 9+ diagnoses", NAMEOF('_Measures'[9+ Diagnoses Rate]), 4)
 				}
+

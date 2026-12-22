@@ -11,6 +11,8 @@ annotation PBI_QueryOrder = ["Server","Database","Claims","Claim Diagnosis","Dat
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table Claims
 ref table 'Claim Diagnosis'
 ref table Date
@@ -32,3 +34,4 @@ ref role South
 ref role West
 
 ref cultureInfo en-US
+

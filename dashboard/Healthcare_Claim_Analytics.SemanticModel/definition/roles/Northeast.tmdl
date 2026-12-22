@@ -7,3 +7,4 @@ role Northeast
 	tablePermission KPIs = FALSE()
 
 	annotation PBI_Id = fb194db18ae65e798eb981d4b98ffe8d
+

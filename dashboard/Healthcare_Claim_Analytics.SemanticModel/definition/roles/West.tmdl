@@ -7,3 +7,4 @@ role West
 	tablePermission KPIs = FALSE()
 
 	annotation PBI_Id = c8cb922ef43256098295c3357b437e65
+
