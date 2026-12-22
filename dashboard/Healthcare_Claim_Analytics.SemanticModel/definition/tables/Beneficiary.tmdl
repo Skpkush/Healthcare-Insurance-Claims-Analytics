@@ -1,0 +1,94 @@
+/// One row per patient in the train split.
+table Beneficiary
+	lineageTag: aa69bf2e-1b57-5186-8e27-319bbe626721
+
+	column beneficiary_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 845f2788-4d1a-5911-86a4-799267a5d5f9
+		summarizeBy: none
+		sourceColumn: beneficiary_id
+
+		annotation SummarizationSetBy = User
+
+	/// State of the patient's residence, decoded from the SSA state code.
+	column State
+		dataType: string
+		lineageTag: 0a26a9fa-7b56-524b-9f43-96fcfa287f53
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = User
+
+	/// US Census region of the state. Row-level security filters this column.
+	column Region
+		dataType: string
+		lineageTag: 2b22f08b-1826-5f08-a23f-c620f5767665
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	/// Band of the number of chronic conditions, out of 11.
+	column 'Chronic Cohort'
+		dataType: string
+		lineageTag: d4e837a3-0214-5dac-b5ca-ee0d3f1266bb
+		summarizeBy: none
+		sourceColumn: Chronic Cohort
+		sortByColumn: chronic_cohort_order
+
+		annotation SummarizationSetBy = User
+
+	column chronic_cohort_order
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 6268f401-487c-58a5-a7ac-4d8296f695f7
+		summarizeBy: none
+		sourceColumn: chronic_cohort_order
+
+		annotation SummarizationSetBy = User
+
+	/// Diabetes flag in the beneficiary file.
+	column 'Has Diabetes'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6b5301e3-791e-5db2-8a53-7307dced730c
+		summarizeBy: none
+		sourceColumn: Has Diabetes
+
+		annotation SummarizationSetBy = User
+
+	/// Ischemic heart disease flag in the beneficiary file.
+	column 'Has Ischemic Heart Disease'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5b4d277b-1d02-5346-ba17-ab8e1a5babcb
+		summarizeBy: none
+		sourceColumn: Has Ischemic Heart Disease
+
+		annotation SummarizationSetBy = User
+
+	/// End-stage renal disease indicator in the beneficiary file.
+	column 'Has Renal Disease'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f53b856c-b45f-5d96-ab3c-eb728db53948
+		summarizeBy: none
+		sourceColumn: Has Renal Disease
+
+		annotation SummarizationSetBy = User
+
+	partition Beneficiary = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "dim_beneficiary"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"beneficiary_id", "state_name", "region", "chronic_cohort", "chronic_cohort_order", "has_chronic_diabetes", "has_chronic_ischemic_heart", "has_renal_disease"}),
+				    Renamed = Table.RenameColumns(Columns, {{"state_name", "State"}, {"region", "Region"}, {"chronic_cohort", "Chronic Cohort"}, {"has_chronic_diabetes", "Has Diabetes"}, {"has_chronic_ischemic_heart", "Has Ischemic Heart Disease"}, {"has_renal_disease", "Has Renal Disease"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

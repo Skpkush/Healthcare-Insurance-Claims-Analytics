@@ -1,45 +1,29 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: en-IN
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["public dim_date","public dim_beneficiary","public bridge_claim_diagnosis","public bridge_claim_procedure","public fact_inpatient_claims","public fact_outpatient_claims","public v_patient_risk_score","public v_provider_features","public dim_provider"]
+annotation PBI_QueryOrder = ["Server","Database","Claims","Claim Diagnosis","Date","Provider","Beneficiary","Diagnosis","Patient Risk","KPIs","Model Metrics"]
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_RemovedChildren = [{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"46394e14-92b0-44ff-82d6-748ff4e880be","fromColumnLocalLineageTag":"88219fb8-d466-4232-b810-0119dc3c28f0","toTableLocalLineageTag":"9f14ebaa-8de4-4f31-8b67-f579d6dbc731","toColumnLocalLineageTag":"c33c5969-219e-4d32-8d46-f2c219681315"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"46394e14-92b0-44ff-82d6-748ff4e880be","fromColumnLocalLineageTag":"43f69df7-5272-4e22-a124-ffa8e44fb521","toTableLocalLineageTag":"9f14ebaa-8de4-4f31-8b67-f579d6dbc731","toColumnLocalLineageTag":"c33c5969-219e-4d32-8d46-f2c219681315"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"46394e14-92b0-44ff-82d6-748ff4e880be","fromColumnLocalLineageTag":"c766615a-129c-4634-b22f-229a088bdce0","toTableLocalLineageTag":"9f14ebaa-8de4-4f31-8b67-f579d6dbc731","toColumnLocalLineageTag":"c33c5969-219e-4d32-8d46-f2c219681315"}},"objectType":"Relationship"},{"remoteItemId":{"foreignKeyRelationship":{"fromTableLocalLineageTag":"3b87ede2-d0f3-4dee-bf47-6438ddc1f3db","fromColumnLocalLineageTag":"ef354490-380e-4722-b43e-d2a1bfeea18a","toTableLocalLineageTag":"9f14ebaa-8de4-4f31-8b67-f579d6dbc731","toColumnLocalLineageTag":"c33c5969-219e-4d32-8d46-f2c219681315"}},"objectType":"Relationship"}]
+ref table Claims
+ref table 'Claim Diagnosis'
+ref table Date
+ref table Provider
+ref table Beneficiary
+ref table Diagnosis
+ref table 'Patient Risk'
+ref table KPIs
+ref table 'Model Metrics'
+ref table _Measures
+ref table Metric
+ref table 'Provider Signal'
+ref table 'Reimbursement Split'
 
-annotation PBI_ProTooling = ["MCP-PBIModeling"]
-
-ref table 'public dim_date'
-ref table DateTableTemplate_7395f39c-2078-4ecf-8533-cd3b07a3ba35
-ref table 'public dim_beneficiary'
-ref table LocalDateTable_917f8994-3cf9-440d-a9ef-7988e7cc4280
-ref table LocalDateTable_d2cbeb76-6c4e-4761-809b-58f75d103e50
-ref table 'public bridge_claim_diagnosis'
-ref table 'public bridge_claim_procedure'
-ref table 'public fact_inpatient_claims'
-ref table 'public fact_outpatient_claims'
-ref table 'public v_patient_risk_score'
-ref table 'public v_provider_features'
-ref table 'public dim_provider'
-ref table LocalDateTable_cfd936eb-3b0c-45b5-966b-a7c05f3e0a0e
-ref table LocalDateTable_5495c229-d891-4113-bfb5-01da021dfd77
-ref table LocalDateTable_6b9ff08c-3823-469c-b2bd-0944310f46b7
-ref table LocalDateTable_00aa442d-0091-4878-bfe9-8141b7a2adfc
-ref table Executives_measures
-ref table _Measures_Operations
-ref table 'State Table'
-ref table 'Metric Selector'
-ref table 'Waterfall Table'
-ref table _measures_Fraud_detection
-ref table 'Fraud Status'
-ref table Measures_ProviderDetail
-ref table Risk_Flags_Table
-ref table Portfolio_Comparison_Table
 
 ref cultureInfo en-US
-

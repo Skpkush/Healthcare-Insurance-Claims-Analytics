@@ -1,0 +1,84 @@
+/// One row per claim, inpatient and outpatient, from marts.fct_claims (train split).
+table Claims
+	lineageTag: b0f989d7-9b4d-502c-9c90-9ec537386624
+
+	column claim_id
+		dataType: string
+		isHidden
+		lineageTag: b9f58390-267c-5c9a-8bdd-631a1bea8ab0
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		annotation SummarizationSetBy = User
+
+	column provider_id
+		dataType: string
+		isHidden
+		lineageTag: 43cca042-3816-55fc-b4f7-a11279ed7ed3
+		summarizeBy: none
+		sourceColumn: provider_id
+
+		annotation SummarizationSetBy = User
+
+	column beneficiary_id
+		dataType: string
+		isHidden
+		lineageTag: 5f3d78b0-b9a3-56d7-9b1e-7f137ab8b900
+		summarizeBy: none
+		sourceColumn: beneficiary_id
+
+		annotation SummarizationSetBy = User
+
+	column claim_start_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4e861cc9-8936-55c6-9960-ece4513175c6
+		summarizeBy: none
+		sourceColumn: claim_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	/// inpatient or outpatient.
+	column 'Claim Type'
+		dataType: string
+		lineageTag: a46979fe-38e1-582e-b53e-678c7c9417a0
+		summarizeBy: none
+		sourceColumn: Claim Type
+
+		annotation SummarizationSetBy = User
+
+	column reimbursed_usd
+		dataType: decimal
+		isHidden
+		formatString: \$#,##0
+		lineageTag: f77d0c2c-acc1-53fb-8a5c-49cdb901d685
+		summarizeBy: none
+		sourceColumn: reimbursed_usd
+
+		annotation SummarizationSetBy = User
+
+	column diagnosis_count
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: e23f6280-1bc6-5725-a610-236b88068140
+		summarizeBy: none
+		sourceColumn: diagnosis_count
+
+		annotation SummarizationSetBy = User
+
+	partition Claims = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "fct_claims"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"claim_id", "provider_id", "beneficiary_id", "claim_start_date", "claim_type", "reimbursed_usd", "diagnosis_count"}),
+				    Renamed = Table.RenameColumns(Columns, {{"claim_type", "Claim Type"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

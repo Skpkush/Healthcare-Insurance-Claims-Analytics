@@ -1,0 +1,37 @@
+/// One row per ICD-9 code used in the claims.
+table Diagnosis
+	lineageTag: a9042451-1c5c-5982-abcd-3bddf44ddbb3
+
+	/// ICD-9-CM code without the dot.
+	column 'Diagnosis Code'
+		dataType: string
+		isKey
+		lineageTag: 854e12de-e11a-5446-8225-61a4c3c70a05
+		summarizeBy: none
+		sourceColumn: Diagnosis Code
+
+		annotation SummarizationSetBy = User
+
+	/// Code and CMS long description; the code alone when CMS v32 has no description.
+	column Diagnosis
+		dataType: string
+		lineageTag: 195b2ad7-fb50-5cec-8689-a9a3ebac2631
+		summarizeBy: none
+		sourceColumn: Diagnosis
+
+		annotation SummarizationSetBy = User
+
+	partition Diagnosis = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "dim_diagnosis"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"diagnosis_code", "description"}),
+				    Label = Table.AddColumn(Columns, "Diagnosis", each if [description] = null then [diagnosis_code] else [diagnosis_code] & " - " & [description], type text),
+				    Dropped = Table.RemoveColumns(Label, {"description"}),
+				    Renamed = Table.RenameColumns(Dropped, {{"diagnosis_code", "Diagnosis Code"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

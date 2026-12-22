@@ -1,0 +1,53 @@
+/// Field parameter that lists the metrics in the provider comparison table.
+table Metric
+	lineageTag: afd25482-83c3-5e19-aecb-17f14e62b47a
+
+	/// Metric name.
+	column Metric
+		dataType: string
+		lineageTag: d77a260b-33dd-5d6b-84fb-35019041b65e
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Metric Fields'
+
+		annotation SummarizationSetBy = User
+
+	column 'Metric Fields'
+		dataType: string
+		isHidden
+		lineageTag: 5380c530-e805-585c-be82-304c46f7d0ac
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = User
+
+	column 'Metric Order'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: a6a2fd19-97bb-529c-9113-e425c3fcc280
+		summarizeBy: none
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = User
+
+	partition Metric = calculated
+		mode: import
+		source =
+				{
+				    ("Avg claim amount", NAMEOF('_Measures'[Avg Claim Amount]), 0),
+				    ("Claims", NAMEOF('_Measures'[Total Claims]), 1),
+				    ("Claims per patient", NAMEOF('_Measures'[Claims per Patient]), 2),
+				    ("Avg patient risk score", NAMEOF('_Measures'[Avg Patient Risk Score]), 3),
+				    ("Claims with 9+ diagnoses", NAMEOF('_Measures'[9+ Diagnoses Rate]), 4)
+				}

@@ -1,0 +1,11 @@
+/// PostgreSQL server that hosts the marts schema.
+expression Server = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3cf9b4f6-78e8-5362-886f-e551c7e9e731
+
+	annotation PBI_ResultType = Text
+
+/// PostgreSQL database name.
+expression Database = "healthcare_claims_v2" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 53d427cb-f60d-5be5-8552-77b6db0a2ed1
+
+	annotation PBI_ResultType = Text

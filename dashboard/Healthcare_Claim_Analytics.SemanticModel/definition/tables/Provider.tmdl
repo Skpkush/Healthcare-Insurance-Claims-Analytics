@@ -1,0 +1,160 @@
+/// One row per provider: dataset label, risk flag, billing bands and whole-period features.
+table Provider
+	lineageTag: 170b8b64-be81-584e-8d38-37c3a2085232
+
+	/// Provider ID.
+	column 'Provider ID'
+		dataType: string
+		isKey
+		lineageTag: 1cfaa582-7692-50f5-8b14-0ef8c7cca649
+		summarizeBy: none
+		sourceColumn: Provider ID
+
+		annotation SummarizationSetBy = User
+
+	/// True when the dataset labels the provider PotentialFraud = Yes.
+	column 'Is Flagged'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 61446005-5b11-59bb-b2b4-f4590063e16c
+		summarizeBy: none
+		sourceColumn: Is Flagged
+
+		annotation SummarizationSetBy = User
+
+	/// Dataset label as text: Flagged or Not flagged. Kept separate from Risk Flag.
+	column 'Known Outcome'
+		dataType: string
+		lineageTag: 4a5602a6-b208-5a54-96db-e87fd8e404ea
+		summarizeBy: none
+		sourceColumn: Known Outcome
+
+		annotation SummarizationSetBy = User
+
+	/// Triage flag from the out-of-fold model score, billing quartile and peak daily claims. Does not use the dataset label.
+	column 'Risk Flag'
+		dataType: string
+		lineageTag: f9f7a734-fc5f-5a5d-ae40-2cef9be196ae
+		summarizeBy: none
+		sourceColumn: Risk Flag
+		sortByColumn: risk_flag_order
+
+		annotation SummarizationSetBy = User
+
+	column risk_flag_order
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: bd60a64d-642c-5cd1-88e2-51bddfc2c285
+		summarizeBy: none
+		sourceColumn: risk_flag_order
+
+		annotation SummarizationSetBy = User
+
+	/// Quartile of total reimbursed over all providers.
+	column 'Billing Quartile'
+		dataType: string
+		lineageTag: 47d30f55-0c2e-5151-8836-39a861672308
+		summarizeBy: none
+		sourceColumn: Billing Quartile
+
+		annotation SummarizationSetBy = User
+
+	/// High is the top billing quartile, Low the bottom quartile, Mid the two between.
+	column 'Provider Tier'
+		dataType: string
+		lineageTag: 455e97c2-4561-56cd-af06-27af5c9b032e
+		summarizeBy: none
+		sourceColumn: Provider Tier
+		sortByColumn: provider_tier_order
+
+		annotation SummarizationSetBy = User
+
+	column provider_tier_order
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: ba89ade3-b10b-5269-96c6-bd813eaf991b
+		summarizeBy: none
+		sourceColumn: provider_tier_order
+
+		annotation SummarizationSetBy = User
+
+	/// Average patient risk score rounded down to the nearest 0.1.
+	column 'Risk Score Bin'
+		dataType: string
+		lineageTag: 18ad847a-80c5-5110-bc61-ac5d5568c86a
+		summarizeBy: none
+		sourceColumn: Risk Score Bin
+
+		annotation SummarizationSetBy = User
+
+	/// Average patient risk score: Low below 0.60, Medium below 0.75, otherwise High.
+	column 'Risk Band'
+		dataType: string
+		lineageTag: 8b984868-6796-5f02-a8c4-442502dc04ce
+		summarizeBy: none
+		sourceColumn: Risk Band
+
+		annotation SummarizationSetBy = User
+
+	/// Most claims started on one day, over the whole period.
+	column 'Peak Daily Claims (feature)'
+		dataType: int64
+		formatString: #,##0
+		lineageTag: 88b00e77-9a30-5058-aeae-994f27d3409f
+		summarizeBy: none
+		sourceColumn: Peak Daily Claims (feature)
+
+		annotation SummarizationSetBy = User
+
+	/// Mean reimbursed per claim, over the whole period.
+	column 'Avg Claim Amount (feature)'
+		dataType: decimal
+		formatString: \$#,##0
+		lineageTag: bbbe2ba3-861f-5953-af5c-9d2ef0d644ec
+		summarizeBy: none
+		sourceColumn: Avg Claim Amount (feature)
+
+		annotation SummarizationSetBy = User
+
+	/// Claim-weighted mean patient risk score, over the whole period.
+	column 'Avg Patient Risk Score (feature)'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 84e5692e-d3e5-5733-a2bf-ff122866161a
+		summarizeBy: none
+		sourceColumn: Avg Patient Risk Score (feature)
+
+		annotation SummarizationSetBy = User
+
+	/// Out-of-fold logistic-regression score; the model that scores a provider never saw that provider's label.
+	column 'Model Score (feature)'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 301c8300-174c-5fcf-9421-3b9b5fa4af3c
+		summarizeBy: none
+		sourceColumn: Model Score (feature)
+
+		annotation SummarizationSetBy = User
+
+	partition Provider = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Providers = Table.SelectColumns(Source{[Schema = "marts", Item = "dim_provider"]}[Data], {"provider_id", "is_flagged"}),
+				    Features = Table.SelectColumns(Source{[Schema = "marts", Item = "mart_provider_features"]}[Data], {"provider_id", "risk_flag", "billing_quartile", "avg_patient_risk_score", "peak_daily_claims", "avg_claim_amount", "lr_oof_score"}),
+				    Joined = Table.NestedJoin(Providers, {"provider_id"}, Features, {"provider_id"}, "f", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "f", {"risk_flag", "billing_quartile", "avg_patient_risk_score", "peak_daily_claims", "avg_claim_amount", "lr_oof_score"}),
+				    Outcome = Table.AddColumn(Expanded, "Known Outcome", each if [is_flagged] then "Flagged" else "Not flagged", type text),
+				    FlagOrder = Table.AddColumn(Outcome, "risk_flag_order", each List.PositionOf({"Critical", "High", "Review", "Watch", "Normal"}, [risk_flag]) + 1, Int64.Type),
+				    Tier = Table.AddColumn(FlagOrder, "Provider Tier", each if [billing_quartile] = "Q4 (Highest)" then "High" else if [billing_quartile] = "Q1 (Lowest)" then "Low" else "Mid", type text),
+				    TierOrder = Table.AddColumn(Tier, "provider_tier_order", each List.PositionOf({"High", "Mid", "Low"}, [Provider Tier]) + 1, Int64.Type),
+				    Bin = Table.AddColumn(TierOrder, "Risk Score Bin", each "Bin: " & Number.ToText(Number.RoundDown([avg_patient_risk_score] * 10) / 10, "0.00", "en-US"), type text),
+				    Band = Table.AddColumn(Bin, "Risk Band", each if [avg_patient_risk_score] < 0.60 then "Low" else if [avg_patient_risk_score] < 0.75 then "Medium" else "High", type text),
+				    Renamed = Table.RenameColumns(Band, {{"provider_id", "Provider ID"}, {"is_flagged", "Is Flagged"}, {"risk_flag", "Risk Flag"}, {"billing_quartile", "Billing Quartile"}, {"peak_daily_claims", "Peak Daily Claims (feature)"}, {"avg_claim_amount", "Avg Claim Amount (feature)"}, {"avg_patient_risk_score", "Avg Patient Risk Score (feature)"}, {"lr_oof_score", "Model Score (feature)"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

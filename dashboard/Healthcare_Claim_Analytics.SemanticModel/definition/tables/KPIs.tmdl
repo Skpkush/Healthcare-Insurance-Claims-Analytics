@@ -1,0 +1,44 @@
+/// Headline figures computed and tested in dbt. Used to check the measures.
+table KPIs
+	lineageTag: c6e3ddf5-09e0-5974-bbd0-6943fae1ab0f
+
+	/// KPI identifier.
+	column 'Metric Name'
+		dataType: string
+		lineageTag: 399db6bd-f60e-5a2f-93b4-7a452c409e57
+		summarizeBy: none
+		sourceColumn: Metric Name
+
+		annotation SummarizationSetBy = User
+
+	column metric_value
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: 677e36ab-4cb0-56f8-893e-f9318bc89e1d
+		summarizeBy: none
+		sourceColumn: metric_value
+
+		annotation SummarizationSetBy = User
+
+	/// Plain-language definition.
+	column Definition
+		dataType: string
+		lineageTag: 2bf17f0f-4173-58fd-a42c-317146b1a439
+		summarizeBy: none
+		sourceColumn: Definition
+
+		annotation SummarizationSetBy = User
+
+	partition KPIs = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "mart_portfolio_kpis"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"metric_name", "metric_value", "definition"}),
+				    Renamed = Table.RenameColumns(Columns, {{"metric_name", "Metric Name"}, {"definition", "Definition"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

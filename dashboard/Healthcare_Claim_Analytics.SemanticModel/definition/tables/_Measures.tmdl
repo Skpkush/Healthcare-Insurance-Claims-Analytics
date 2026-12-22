@@ -1,0 +1,737 @@
+/// All report measures, grouped in display folders.
+table _Measures
+	lineageTag: e1cd2b58-7b2f-546c-a39a-585d6f8ada0b
+
+	/// Claims in context, inpatient plus outpatient.
+	measure 'Total Claims' =
+				COUNTROWS(Claims)
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: 040373c3-82a6-5c56-8f61-c3e0f3844fb6
+
+	/// Inpatient claims in context.
+	measure 'Inpatient Claims' =
+				CALCULATE([Total Claims], Claims[Claim Type] = "inpatient")
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: d26a51b1-d840-5f67-a45c-0d3484275053
+
+	/// Outpatient claims in context.
+	measure 'Outpatient Claims' =
+				CALCULATE([Total Claims], Claims[Claim Type] = "outpatient")
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: 16147e4d-e2c2-5c2c-9e5d-f128fd4dbbf6
+
+	/// Distinct patients with a claim in context. Responds to provider, date and patient filters.
+	measure Patients =
+				DISTINCTCOUNT(Claims[beneficiary_id])
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: b90aec58-f817-582b-9d92-e751ab72400d
+
+	/// Distinct providers with a claim in context.
+	measure Providers =
+				DISTINCTCOUNT(Claims[provider_id])
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: 176eda4b-4c98-5b54-a321-3d9e5c9994ed
+
+	/// Total Claims divided by Patients.
+	measure 'Claims per Patient' =
+				DIVIDE([Total Claims], [Patients])
+
+		formatString: #,##0.00
+		displayFolder: Volume
+		lineageTag: 6ce6036f-92f6-56be-959b-019307524186
+
+	/// Total Claims divided by Providers.
+	measure 'Claims per Provider' =
+				DIVIDE([Total Claims], [Providers])
+
+		formatString: #,##0.0
+		displayFolder: Volume
+		lineageTag: cebffb07-425f-5299-9b81-cd0e730e8def
+
+	/// Diagnosis codes recorded on the claims in context. A claim can carry up to 10.
+	measure 'Diagnosis Rows' =
+				COUNTROWS('Claim Diagnosis')
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: bb58de76-f9a2-51bc-943c-9ad6fb8e1a5b
+
+	/// States with at least one claim in context, excluding unknown.
+	measure 'Active States' =
+				CALCULATE(
+				    DISTINCTCOUNT(Beneficiary[State]),
+				    KEEPFILTERS(Beneficiary[Region] <> "Other"),
+				    KEEPFILTERS(TREATAS(VALUES(Claims[beneficiary_id]), Beneficiary[beneficiary_id]))
+				)
+
+		formatString: #,##0
+		displayFolder: Volume
+		lineageTag: b44b53a3-d0f6-5826-ae30-e8b98752991c
+
+	/// Sum of the reimbursed amount on the claims in context.
+	measure 'Total Reimbursed' =
+				SUM(Claims[reimbursed_usd])
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: 12382567-90f5-545a-be3f-d43ca6bb35bf
+
+	/// Total Reimbursed divided by Total Claims.
+	measure 'Avg Claim Amount' =
+				DIVIDE([Total Reimbursed], [Total Claims])
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: 73c8883c-a4d1-537d-a69d-cfed5f2f79a4
+
+	/// Total Reimbursed divided by Patients.
+	measure 'Reimbursed per Patient' =
+				DIVIDE([Total Reimbursed], [Patients])
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: b1b8dcd4-34fd-5854-a518-387d1625b924
+
+	/// Reimbursed on claims that carry the selected diagnosis. A claim with several codes counts under each, so rows do not add up to the total.
+	measure 'Reimbursed by Diagnosis' =
+				CALCULATE(
+				    [Total Reimbursed],
+				    CROSSFILTER('Claim Diagnosis'[claim_id], Claims[claim_id], BOTH)
+				)
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: cb286771-8d7d-5e98-afaa-9d575670815d
+
+	/// Population standard deviation of the reimbursed amount per claim.
+	measure 'Claim Amount Std Dev' =
+				STDEV.P(Claims[reimbursed_usd])
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: f5bb0fb3-9975-5f47-8a4b-73021a3df85c
+
+	/// Average claim plus two standard deviations, for the claims in context.
+	measure 'High Value Threshold' =
+				[Avg Claim Amount] + 2 * [Claim Amount Std Dev]
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: 4b083708-825c-5dbd-b4c8-cc2613e1f33d
+
+	/// Claims reimbursed above High Value Threshold.
+	measure 'High Value Claims' =
+				VAR Threshold = [High Value Threshold]
+				RETURN
+				    CALCULATE([Total Claims], KEEPFILTERS(Claims[reimbursed_usd] > Threshold))
+
+		formatString: #,##0
+		displayFolder: Money
+		lineageTag: dc79ca14-69aa-5c0a-b5f6-4e13ea528db3
+
+	/// High Value Claims divided by Total Claims.
+	measure 'High Value Claim Rate' =
+				DIVIDE([High Value Claims], [Total Claims])
+
+		formatString: 0.00%
+		displayFolder: Money
+		lineageTag: 1f493b41-e94f-59ff-bbd0-e95bc2581676
+
+	/// Avg Claim Amount over all providers, ignoring provider filters.
+	measure 'Portfolio Avg Claim Amount' =
+				CALCULATE([Avg Claim Amount], REMOVEFILTERS(Provider))
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: efba966a-cc09-56d0-8100-fa26aef70cba
+
+	/// Avg Claim Amount minus Portfolio Avg Claim Amount.
+	measure 'Avg Claim vs Portfolio' =
+				[Avg Claim Amount] - [Portfolio Avg Claim Amount]
+
+		formatString: +\$#,##0;-\$#,##0;\$0
+		displayFolder: Money
+		lineageTag: 0e759649-276a-573d-a7f4-2103930fb6c9
+
+	/// Reimbursed per Patient divided by the same figure for patients with no chronic condition.
+	measure 'Cost Multiple vs Healthy' =
+				VAR HealthyCost =
+				    CALCULATE(
+				        [Reimbursed per Patient],
+				        REMOVEFILTERS(Beneficiary[Chronic Cohort], Beneficiary[chronic_cohort_order]),
+				        Beneficiary[Chronic Cohort] = "Healthy (0)"
+				    )
+				RETURN
+				    DIVIDE([Reimbursed per Patient], HealthyCost)
+
+		formatString: 0.0"x"
+		displayFolder: Money
+		lineageTag: 07a26326-0aab-56f4-a877-297815e28e17
+
+	/// Value of one Reimbursement Split category; Total Reimbursed when no single category is selected.
+	measure 'Reimbursement Split Value' =
+				SWITCH(
+				    SELECTEDVALUE('Reimbursement Split'[Component Order]),
+				    1, CALCULATE([Total Reimbursed], Claims[Claim Type] = "inpatient", KEEPFILTERS(Provider[Is Flagged] = FALSE())),
+				    2, CALCULATE([Total Reimbursed], Claims[Claim Type] = "outpatient", KEEPFILTERS(Provider[Is Flagged] = FALSE())),
+				    3, [Flagged Reimbursed],
+				    [Total Reimbursed]
+				)
+
+		formatString: \$#,##0
+		displayFolder: Money
+		lineageTag: 74a21053-4eee-5d2c-8ee4-9232a999d151
+
+	/// Distinct providers labelled PotentialFraud = Yes with any claim in context, inpatient or outpatient.
+	measure 'Flagged Providers' =
+				CALCULATE([Providers], KEEPFILTERS(Provider[Is Flagged] = TRUE()))
+
+		formatString: #,##0
+		displayFolder: Fraud
+		lineageTag: 49279c37-fe6a-58fb-a156-87cc5ec84a5f
+
+	/// Flagged Providers divided by Providers, both in the same filter context.
+	measure 'Flagged Provider Rate' =
+				DIVIDE([Flagged Providers], [Providers])
+
+		formatString: 0.00%
+		displayFolder: Fraud
+		lineageTag: deb2c2e2-1674-5ee3-9371-b73d127a417e
+
+	/// Reimbursed on all claims billed by flagged providers. This is exposure, not proven fraud.
+	measure 'Flagged Reimbursed' =
+				CALCULATE([Total Reimbursed], KEEPFILTERS(Provider[Is Flagged] = TRUE()))
+
+		formatString: \$#,##0
+		displayFolder: Fraud
+		lineageTag: ceebcefd-c5d2-5884-a2b4-73346eaefb58
+
+	/// Flagged Reimbursed divided by Total Reimbursed.
+	measure 'Flagged Reimbursed Share' =
+				DIVIDE([Flagged Reimbursed], [Total Reimbursed])
+
+		formatString: 0.0%
+		displayFolder: Fraud
+		lineageTag: 21945b56-de38-5194-86eb-4332625c19a1
+
+	/// Share of claims with 9 or 10 diagnosis codes filled.
+	measure '9+ Diagnoses Rate' =
+				DIVIDE(CALCULATE([Total Claims], Claims[diagnosis_count] >= 9), [Total Claims])
+
+		formatString: 0.00%
+		displayFolder: Fraud
+		lineageTag: 242e0136-880c-5ba7-8f44-4b6e0e103037
+
+	/// Providers whose Peak Daily Claims is above 10.
+	measure 'Velocity Outliers' =
+				CALCULATE([Providers], KEEPFILTERS(FILTER(VALUES(Provider[Provider ID]), [Is Velocity Signal])))
+
+		formatString: #,##0
+		displayFolder: Fraud
+		lineageTag: f9d8cd0d-9089-5348-a4b5-9b0e5d5654cc
+
+	/// Velocity Outliers that the dataset also flags.
+	measure 'Flagged Velocity Outliers' =
+				CALCULATE([Velocity Outliers], KEEPFILTERS(Provider[Is Flagged] = TRUE()))
+
+		formatString: #,##0
+		displayFolder: Fraud
+		lineageTag: a9af9249-7a98-596f-8e17-07b7b44e4ab6
+
+	/// Flagged Velocity Outliers divided by Velocity Outliers.
+	measure 'Flagged Share of Velocity Outliers' =
+				DIVIDE([Flagged Velocity Outliers], [Velocity Outliers])
+
+		formatString: 0.0%
+		displayFolder: Fraud
+		lineageTag: 12095e20-4931-537b-81f2-ed397bfa4334
+
+	/// Patients in the High risk tier with a claim in context.
+	measure 'High Risk Patients' =
+				CALCULATE(
+				    COUNTROWS('Patient Risk'),
+				    KEEPFILTERS('Patient Risk'[Risk Tier] = "High"),
+				    KEEPFILTERS(TREATAS(VALUES(Claims[beneficiary_id]), 'Patient Risk'[beneficiary_id]))
+				)
+
+		formatString: #,##0
+		displayFolder: Risk
+		lineageTag: 4be2f799-21f5-5c05-8068-ecd9633b96b3
+
+	/// High Risk Patients divided by Patients.
+	measure 'High Risk Patient Share' =
+				DIVIDE([High Risk Patients], [Patients])
+
+		formatString: 0.0%
+		displayFolder: Risk
+		lineageTag: c77e175f-3c43-5b2c-935e-5efc7def1f99
+
+	/// Providers whose Risk Flag is Critical or High. The flag does not use the dataset label.
+	measure 'High Risk Providers' =
+				CALCULATE([Providers], KEEPFILTERS(Provider[Risk Flag] IN {"Critical", "High"}))
+
+		formatString: #,##0
+		displayFolder: Risk
+		lineageTag: 158aa3b3-00c3-5e47-802d-1d6830c1e3ee
+
+	/// Average over providers of their claim-weighted patient risk score. Whole-period feature: it does not respond to date or patient filters.
+	measure 'Avg Patient Risk Score' =
+				AVERAGE(Provider[Avg Patient Risk Score (feature)])
+
+		formatString: 0.0000
+		displayFolder: Risk
+		lineageTag: 9af15314-2f2b-5570-bc13-67c5df21432c
+
+	/// Area under the ROC curve. Held-out test split, logistic regression at threshold 0.5, from mart_model_metrics.
+	measure 'Model AUC' =
+				CALCULATE(
+				    SELECTEDVALUE('Model Metrics'[metric_value]),
+				    'Model Metrics'[Model] = "LR balanced",
+				    'Model Metrics'[Metric Name] = "auc_roc"
+				)
+
+		formatString: 0.000
+		displayFolder: Model
+		lineageTag: 593011a2-6b35-5bf9-869d-566717ac6ea0
+
+	/// Share of flagged providers the model catches. Held-out test split, logistic regression at threshold 0.5, from mart_model_metrics.
+	measure 'Model Recall' =
+				CALCULATE(
+				    SELECTEDVALUE('Model Metrics'[metric_value]),
+				    'Model Metrics'[Model] = "LR balanced",
+				    'Model Metrics'[Metric Name] = "recall"
+				)
+
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: 64b2966a-0a2b-59be-8ff7-d45fcb08be2b
+
+	/// Share of the review queue that is flagged. Held-out test split, logistic regression at threshold 0.5, from mart_model_metrics.
+	measure 'Model Precision' =
+				CALCULATE(
+				    SELECTEDVALUE('Model Metrics'[metric_value]),
+				    'Model Metrics'[Model] = "LR balanced",
+				    'Model Metrics'[Metric Name] = "precision"
+				)
+
+		formatString: 0.0%
+		displayFolder: Model
+		lineageTag: 22bacf0d-c066-5125-9c0a-494b6ce939cb
+
+	/// Harmonic mean of precision and recall. Held-out test split, logistic regression at threshold 0.5, from mart_model_metrics.
+	measure 'Model F1' =
+				CALCULATE(
+				    SELECTEDVALUE('Model Metrics'[metric_value]),
+				    'Model Metrics'[Model] = "LR balanced",
+				    'Model Metrics'[Metric Name] = "f1_score"
+				)
+
+		formatString: 0.000
+		displayFolder: Model
+		lineageTag: 68045d09-1e11-56af-947d-6133aaf92ae1
+
+	/// Providers the model sends to review in the test split only, not the whole portfolio. Held-out test split, logistic regression at threshold 0.5, from mart_model_metrics.
+	measure 'Model Review Queue' =
+				CALCULATE(
+				    SELECTEDVALUE('Model Metrics'[metric_value]),
+				    'Model Metrics'[Model] = "LR balanced",
+				    'Model Metrics'[Metric Name] = "review_queue"
+				)
+
+		formatString: #,##0
+		displayFolder: Model
+		lineageTag: 8d5457c0-a753-5bda-a6bf-3bb72c4972fd
+
+	/// Average out-of-fold logistic-regression score of the providers in context.
+	measure 'Model Score' =
+				AVERAGE(Provider[Model Score (feature)])
+
+		formatString: 0.0000
+		displayFolder: Model
+		lineageTag: 40e79646-f1be-535b-9854-a4ac29764533
+
+	/// Most claims a provider started on one day; the highest across providers when several are in context. The velocity signal uses this measure.
+	measure 'Peak Daily Claims' =
+				MAX(Provider[Peak Daily Claims (feature)])
+
+		formatString: #,##0
+		displayFolder: Provider Detail
+		lineageTag: fa67b2e7-d3dd-5e8c-85ec-974a2076efb6
+
+	/// True when Peak Daily Claims is above 10.
+	measure 'Is Velocity Signal' =
+				[Peak Daily Claims] > 10
+
+		formatString: 0
+		isHidden
+		displayFolder: Provider Detail
+		lineageTag: f550d87a-dc79-536b-b36f-ce7f91f0d654
+
+	/// Dense rank of the provider by Total Reimbursed among all providers.
+	measure 'Provider Billing Rank' =
+				IF(
+				    HASONEVALUE(Provider[Provider ID]),
+				    RANKX(ALL(Provider), [Total Reimbursed], , DESC, DENSE)
+				)
+
+		formatString: #,##0
+		displayFolder: Provider Detail
+		lineageTag: 41c7e879-75f9-5c99-a1fb-10e0fe21f1a7
+
+	/// Value of the Metric row for the selected provider. Blank unless one provider is in context.
+	measure 'Provider Value' =
+				IF(
+				    HASONEVALUE(Provider[Provider ID]),
+				    SWITCH(
+				        SELECTEDVALUE('Metric'[Metric Order]),
+				        0, [Avg Claim Amount],
+				        1, [Total Claims],
+				        2, [Claims per Patient],
+				        3, [Avg Patient Risk Score],
+				        4, [9+ Diagnoses Rate]
+				    )
+				)
+
+		displayFolder: Provider Detail
+		lineageTag: 0b273592-13cc-5ca7-bf53-63ad97544610
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE('Metric'[Metric Order]),
+				    0, "\$#,##0",
+				    1, "#,##0",
+				    2, "#,##0.00",
+				    3, "0.000",
+				    4, "0.0%",
+				    "General"
+				)
+
+	/// Value of the Metric row over all providers. The claims row is the average per provider.
+	measure 'Portfolio Value' =
+				CALCULATE(
+				    SWITCH(
+				        SELECTEDVALUE('Metric'[Metric Order]),
+				        0, [Avg Claim Amount],
+				        1, [Claims per Provider],
+				        2, [Claims per Patient],
+				        3, [Avg Patient Risk Score],
+				        4, [9+ Diagnoses Rate]
+				    ),
+				    REMOVEFILTERS(Provider)
+				)
+
+		displayFolder: Provider Detail
+		lineageTag: 96bf72b2-4b82-51c3-a9e4-0ee288e086c0
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE('Metric'[Metric Order]),
+				    0, "\$#,##0",
+				    1, "#,##0",
+				    2, "#,##0.00",
+				    3, "0.000",
+				    4, "0.0%",
+				    "General"
+				)
+
+	/// Claims per Provider over all providers.
+	measure 'Portfolio Claims per Provider' =
+				CALCULATE([Claims per Provider], REMOVEFILTERS(Provider))
+
+		formatString: #,##0.0
+		displayFolder: Provider Detail
+		lineageTag: bf16e171-2ea5-5f32-84cf-768c8305e545
+
+	/// Avg Patient Risk Score over all providers.
+	measure 'Portfolio Avg Patient Risk Score' =
+				CALCULATE([Avg Patient Risk Score], REMOVEFILTERS(Provider))
+
+		formatString: 0.0000
+		displayFolder: Provider Detail
+		lineageTag: d2cd1642-2161-5877-bac0-ad924704026f
+
+	/// 9+ Diagnoses Rate over all providers.
+	measure 'Portfolio 9+ Diagnoses Rate' =
+				CALCULATE([9+ Diagnoses Rate], REMOVEFILTERS(Provider))
+
+		formatString: 0.00%
+		displayFolder: Provider Detail
+		lineageTag: 7a6b42eb-0b08-5dd3-a9e8-f0026f772680
+
+	/// ID of the provider in context, or a prompt to choose one.
+	measure 'Selected Provider' =
+				SELECTEDVALUE(Provider[Provider ID], "Select a provider")
+
+		formatString: General
+		displayFolder: Provider Detail
+		lineageTag: f53c47f2-9ea1-5794-a2cd-dcdef18bf492
+
+	/// Risk Flag of the provider in context.
+	measure 'Provider Risk Flag' =
+				SELECTEDVALUE(Provider[Risk Flag])
+
+		formatString: General
+		displayFolder: Provider Detail
+		lineageTag: 3da15584-90ed-53eb-ad1e-bd2fd0d8b0a1
+
+	/// Billing Quartile of the provider in context.
+	measure 'Provider Billing Quartile' =
+				SELECTEDVALUE(Provider[Billing Quartile])
+
+		formatString: General
+		displayFolder: Provider Detail
+		lineageTag: d5cab739-41ba-584b-9cb1-e5ed4b6d4382
+
+	/// Dataset label of the provider in context.
+	measure 'Provider Known Outcome' =
+				SELECTEDVALUE(Provider[Known Outcome])
+
+		formatString: General
+		displayFolder: Provider Detail
+		lineageTag: 44ed1961-d518-5cca-934b-fdafe750a6e2
+
+	/// Next step for each Risk Flag value.
+	measure 'Recommended Action' =
+				SWITCH(
+				    [Provider Risk Flag],
+				    "Critical", "Audit first",
+				    "High", "Schedule audit",
+				    "Review", "Desk review",
+				    "Watch", "Monitor",
+				    "Normal", "No action"
+				)
+
+		formatString: General
+		displayFolder: Provider Detail
+		lineageTag: a0044a59-65e7-5398-827d-8101122eb5a2
+
+	/// Value of the Provider Signal row for the selected provider.
+	measure 'Signal Status' =
+				IF(
+				    HASONEVALUE(Provider[Provider ID]),
+				    SWITCH(
+				        SELECTEDVALUE('Provider Signal'[Signal Order]),
+				        1, [Provider Risk Flag],
+				        2, FORMAT([Model Score], "0.00"),
+				        3, [Provider Billing Quartile],
+				        4, [Peak Daily Claims] & " per day" & IF([Is Velocity Signal], " (above 10)", ""),
+				        5, FORMAT([9+ Diagnoses Rate], "0.0%") & " of claims",
+				        6, [Provider Known Outcome]
+				    )
+				)
+
+		formatString: General
+		displayFolder: Provider Detail
+		lineageTag: 84d5d21f-8624-5967-928b-f887c53bbfe0
+
+	/// Executive page title with the claim period in context.
+	measure 'Executive Title' =
+				VAR PeriodStart = MIN(Claims[claim_start_date])
+				VAR PeriodEnd = MAX(Claims[claim_start_date])
+				VAR Period = FORMAT(PeriodStart, "mmm yyyy") & " to " & FORMAT(PeriodEnd, "mmm yyyy")
+				RETURN
+				    "Executive Overview | " & Period
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: bc8efc9d-2262-5c78-ac4e-bb1f12d1befe
+
+	/// Trend chart title with the claim period in context.
+	measure 'Claims Trend Title' =
+				VAR PeriodStart = MIN(Claims[claim_start_date])
+				VAR PeriodEnd = MAX(Claims[claim_start_date])
+				VAR Period = FORMAT(PeriodStart, "mmm yyyy") & " to " & FORMAT(PeriodEnd, "mmm yyyy")
+				RETURN
+				    "Claims and flagged providers by month | " & Period
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 359d2d68-e92f-5482-a062-cc9f8c12d9f9
+
+	/// Operations page title with the selected state and cohort.
+	measure 'Operations Title' =
+				"Operational Analysis | "
+				    & IF(ISFILTERED(Beneficiary[State]), SELECTEDVALUE(Beneficiary[State], "Several states"), "All states")
+				    & IF(ISFILTERED(Beneficiary[Chronic Cohort]), " | " & SELECTEDVALUE(Beneficiary[Chronic Cohort], "Several cohorts"), "")
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 6fd5d4ab-60c2-5e0d-82c8-b5f7027ff6a8
+
+	/// Fraud page title with the selected billing quartile or risk flag.
+	measure 'Fraud Title' =
+				"Fraud Detection | "
+				    & SWITCH(
+				        TRUE(),
+				        ISFILTERED(Provider[Billing Quartile]), SELECTEDVALUE(Provider[Billing Quartile], "Several quartiles"),
+				        ISFILTERED(Provider[Risk Flag]), "Risk flag " & SELECTEDVALUE(Provider[Risk Flag], "several"),
+				        "All providers"
+				    )
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: b624bf15-9523-5009-b1ae-8d3a0f327edc
+
+	/// Provider Detail page title.
+	measure 'Provider Title' =
+				"Provider Detail | " & [Selected Provider]
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 2022687c-42e5-5f20-9090-649ba922d3f8
+
+	/// Average claim split by claim type: IP is inpatient, OP is outpatient.
+	measure 'Avg Claim by Type Label' =
+				"IP " & FORMAT(CALCULATE([Avg Claim Amount], Claims[Claim Type] = "inpatient"), "\$#,##0")
+				    & " | OP " & FORMAT(CALCULATE([Avg Claim Amount], Claims[Claim Type] = "outpatient"), "\$#,##0")
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 7963ffaf-db6f-5d1b-abdb-fe02343b9a63
+
+	/// Provider count to show beside Flagged Providers.
+	measure 'Provider Count Label' =
+				"of " & FORMAT([Providers], "#,##0") & " providers"
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 3e42d5ba-e096-588c-a027-3915c344932e
+
+	/// Flagged provider count as text.
+	measure 'Flagged Provider Label' =
+				FORMAT([Flagged Providers], "#,##0") & " of " & FORMAT([Providers], "#,##0")
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: fd518762-cb6e-5aaa-abc5-c697743164a4
+
+	/// Flagged Reimbursed Share as text.
+	measure 'Flagged Share Label' =
+				FORMAT([Flagged Reimbursed Share], "0.0%") & " of reimbursed"
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 58ae6836-e1f8-5eda-b093-526b5069c7a0
+
+	/// Cost Multiple vs Healthy as text.
+	measure 'Cost Multiple Label' =
+				IF(NOT ISBLANK([Cost Multiple vs Healthy]), FORMAT([Cost Multiple vs Healthy], "0.0") & "x")
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: e1e7defe-28cf-5802-9ae5-14ad9e76b704
+
+	/// Difference from the portfolio average claim as text.
+	measure 'Avg Claim vs Portfolio Label' =
+				VAR Difference = [Avg Claim vs Portfolio]
+				VAR Share = DIVIDE(Difference, [Portfolio Avg Claim Amount])
+				RETURN
+				    IF(
+				        NOT ISBLANK([Avg Claim Amount]),
+				        FORMAT(Difference, "+\$#,##0;-\$#,##0;\$0") & " (" & FORMAT(Share, "+0.0%;-0.0%;0.0%") & ")"
+				    )
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: e6d79742-365f-5464-bc93-5ccd8d156b84
+
+	/// State with the most claims in context.
+	measure 'Top State by Claims' =
+				CONCATENATEX(
+				    TOPN(1, VALUES(Beneficiary[State]), [Total Claims], DESC, Beneficiary[State], ASC),
+				    Beneficiary[State]
+				)
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 757feb59-6b23-56f4-8226-50179e2d19be
+
+	/// Change in claims between the last month in context and the month before it.
+	measure 'Claims Latest Month Label' =
+				VAR PeriodEnd = MAX(Claims[claim_start_date])
+				VAR LastMonth = EOMONTH(PeriodEnd, 0)
+				VAR PriorMonth = EOMONTH(PeriodEnd, -1)
+				VAR LastValue =
+				    CALCULATE([Total Claims], DATESBETWEEN('Date'[Date], PriorMonth + 1, LastMonth))
+				VAR PriorValue =
+				    CALCULATE([Total Claims], DATESBETWEEN('Date'[Date], EOMONTH(PeriodEnd, -2) + 1, PriorMonth))
+				RETURN
+				    IF(
+				        NOT ISBLANK(PriorValue),
+				        FORMAT(LastMonth, "mmm yyyy") & ": " & FORMAT(DIVIDE(LastValue - PriorValue, PriorValue), "+0.0%;-0.0%;0.0%")
+				    )
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 2b9be684-a532-52fe-b450-210f26886366
+
+	/// Change in reimbursed between the last month in context and the month before it.
+	measure 'Reimbursed Latest Month Label' =
+				VAR PeriodEnd = MAX(Claims[claim_start_date])
+				VAR LastMonth = EOMONTH(PeriodEnd, 0)
+				VAR PriorMonth = EOMONTH(PeriodEnd, -1)
+				VAR LastValue =
+				    CALCULATE([Total Reimbursed], DATESBETWEEN('Date'[Date], PriorMonth + 1, LastMonth))
+				VAR PriorValue =
+				    CALCULATE([Total Reimbursed], DATESBETWEEN('Date'[Date], EOMONTH(PeriodEnd, -2) + 1, PriorMonth))
+				RETURN
+				    IF(
+				        NOT ISBLANK(PriorValue),
+				        FORMAT(LastMonth, "mmm yyyy") & ": " & FORMAT(DIVIDE(LastValue - PriorValue, PriorValue), "+0.0%;-0.0%;0.0%")
+				    )
+
+		formatString: General
+		displayFolder: Titles and Labels
+		lineageTag: 7e80040b-32e2-5b03-9ebf-f3abcd933fcf
+
+	/// Number of dbt KPIs that differ from the matching measure with all filters removed. Expected value: 0.
+	measure 'KPI Mismatches' =
+				CALCULATE(
+				    SUMX(
+				        KPIs,
+				        VAR Live =
+				            SWITCH(
+				                KPIs[Metric Name],
+				                "total_claims", [Total Claims],
+				                "inpatient_claims", [Inpatient Claims],
+				                "outpatient_claims", [Outpatient Claims],
+				                "total_reimbursed_usd", [Total Reimbursed],
+				                "train_providers", [Providers],
+				                "flagged_providers", [Flagged Providers],
+				                "flagged_provider_rate", ROUND([Flagged Provider Rate], 4),
+				                "flagged_reimbursed_usd", [Flagged Reimbursed],
+				                "flagged_reimbursed_share", ROUND([Flagged Reimbursed Share], 4)
+				            )
+				        RETURN
+				            IF(ABS(Live - KPIs[metric_value]) < 0.00005, 0, 1)
+				    ),
+				    REMOVEFILTERS()
+				)
+
+		formatString: #,##0
+		displayFolder: Checks
+		lineageTag: a30f3b7c-b0ea-5195-90ad-2a75b4bb928a
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5ace818f-d59c-5fce-be2e-992a9e1b4f0a
+		summarizeBy: none
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = calculated
+		mode: import
+		source = DATATABLE("Placeholder", INTEGER, {{0}})

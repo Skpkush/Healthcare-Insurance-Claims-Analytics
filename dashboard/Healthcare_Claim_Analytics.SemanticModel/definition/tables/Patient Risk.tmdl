@@ -1,0 +1,44 @@
+/// One row per patient with the composite risk score.
+table 'Patient Risk'
+	lineageTag: 5bcb31aa-a83d-50cb-a115-745f46368c6d
+
+	column beneficiary_id
+		dataType: string
+		isHidden
+		lineageTag: da420800-3398-5e93-bd0f-3aba58b40205
+		summarizeBy: none
+		sourceColumn: beneficiary_id
+
+		annotation SummarizationSetBy = User
+
+	/// Composite patient risk score, 0 to 1.
+	column 'Risk Score'
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 459f4a7b-01e1-5e8a-8b33-de526ac0c82e
+		summarizeBy: none
+		sourceColumn: Risk Score
+
+		annotation SummarizationSetBy = User
+
+	/// Low up to 0.33, Medium up to 0.66, otherwise High.
+	column 'Risk Tier'
+		dataType: string
+		lineageTag: 3ecbdcb8-c30c-513e-8851-3958e92be081
+		summarizeBy: none
+		sourceColumn: Risk Tier
+
+		annotation SummarizationSetBy = User
+
+	partition 'Patient Risk' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "mart_patient_risk"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"beneficiary_id", "risk_score", "risk_tier"}),
+				    Renamed = Table.RenameColumns(Columns, {{"risk_score", "Risk Score"}, {"risk_tier", "Risk Tier"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

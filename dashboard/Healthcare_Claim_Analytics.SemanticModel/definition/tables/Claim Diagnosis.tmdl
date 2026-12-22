@@ -1,0 +1,34 @@
+/// Bridge between claims and diagnosis codes, one row per code on a claim.
+table 'Claim Diagnosis'
+	isHidden
+	lineageTag: 323a6cc7-b2ad-5fa7-89d2-ce71521bab84
+
+	column claim_id
+		dataType: string
+		isHidden
+		lineageTag: d2ed9294-34b0-5661-90e3-6265eb5a4506
+		summarizeBy: none
+		sourceColumn: claim_id
+
+		annotation SummarizationSetBy = User
+
+	column diagnosis_code
+		dataType: string
+		isHidden
+		lineageTag: 955ae529-c2f7-5569-9097-fa2151cb0eb9
+		summarizeBy: none
+		sourceColumn: diagnosis_code
+
+		annotation SummarizationSetBy = User
+
+	partition 'Claim Diagnosis' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "bridge_claim_diagnosis"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"claim_id", "diagnosis_code"})
+				in
+				    Columns
+
+	annotation PBI_ResultType = Table

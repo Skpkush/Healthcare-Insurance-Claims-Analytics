@@ -1,0 +1,82 @@
+/// Calendar, one row per day, 2008-01-01 to 2010-12-31. Marked as the date table.
+table Date
+	lineageTag: 20cc4aa1-8d47-5176-898f-8abba777e8b8
+	dataCategory: Time
+
+	/// Calendar date.
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 3181e24e-5398-581f-b833-fd5ac7f5d309
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	/// First day of the month, shown as yyyy-mm.
+	column 'Year Month'
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 2571d656-5e2f-59be-80a9-7011a83d9736
+		summarizeBy: none
+		sourceColumn: Year Month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar year.
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2aecc400-285b-59db-acc8-ce51ab77d8ed
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = User
+
+	/// Calendar quarter, 1 to 4.
+	column Quarter
+		dataType: int64
+		formatString: #,##0
+		lineageTag: b30e3ca8-d8d0-5694-baac-3156afe1d92d
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = User
+
+	/// Month name.
+	column Month
+		dataType: string
+		lineageTag: 411b10ce-2886-5f0d-8941-9ef1cd6246f6
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	column month_number
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: ed69eb9f-183a-5399-8984-064b2bb8d8f4
+		summarizeBy: none
+		sourceColumn: month_number
+
+		annotation SummarizationSetBy = User
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "dim_date"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"calendar_date", "month_start_date", "calendar_year", "calendar_quarter", "month_name", "month_number"}),
+				    Renamed = Table.RenameColumns(Columns, {{"calendar_date", "Date"}, {"month_start_date", "Year Month"}, {"calendar_year", "Year"}, {"calendar_quarter", "Quarter"}, {"month_name", "Month"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

@@ -1,86 +1,23 @@
-relationship c6315641-17a0-4839-aa4a-5e9851b8264a
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'public dim_beneficiary'.date_of_birth
-	toColumn: LocalDateTable_917f8994-3cf9-440d-a9ef-7988e7cc4280.Date
+relationship c379d2a5-5a38-52f7-9112-53cfb486b419
+	fromColumn: Claims.provider_id
+	toColumn: Provider.'Provider ID'
 
-relationship b8b55e73-5382-4bd6-9d61-a9f5a70fb09e
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'public dim_beneficiary'.date_of_death
-	toColumn: LocalDateTable_d2cbeb76-6c4e-4761-809b-58f75d103e50.Date
+relationship ca057d81-30c3-5619-9a7f-3db412d33825
+	fromColumn: Claims.beneficiary_id
+	toColumn: Beneficiary.beneficiary_id
 
-relationship 43f46fb7-a2dc-447d-bfa5-05df022ebc1d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'public fact_inpatient_claims'.admission_date_key
-	toColumn: LocalDateTable_cfd936eb-3b0c-45b5-966b-a7c05f3e0a0e.Date
+relationship 447d3a91-a831-5494-a361-38cb14111cb8
+	fromColumn: Claims.claim_start_date
+	toColumn: Date.Date
 
-relationship 0d4e0bc6-16bf-414c-8ca6-39bd67ddc665
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'public fact_inpatient_claims'.claim_end_date_key
-	toColumn: LocalDateTable_5495c229-d891-4113-bfb5-01da021dfd77.Date
+relationship 772d3104-7d57-5cc7-8ff1-db9554feb8b7
+	fromColumn: 'Claim Diagnosis'.claim_id
+	toColumn: Claims.claim_id
 
-relationship fe708d2d-9221-4a02-9e90-7e174e7ead14
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'public fact_inpatient_claims'.discharge_date_key
-	toColumn: LocalDateTable_6b9ff08c-3823-469c-b2bd-0944310f46b7.Date
+relationship 6b6dfe83-5052-5763-80ce-d9e93de65b9e
+	fromColumn: 'Claim Diagnosis'.diagnosis_code
+	toColumn: Diagnosis.'Diagnosis Code'
 
-relationship 3110e623-dff3-4db3-bb9c-6b64ab7e39ae
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'public fact_outpatient_claims'.claim_end_date_key
-	toColumn: LocalDateTable_00aa442d-0091-4878-bfe9-8141b7a2adfc.Date
-
-relationship d8e374d4-b63a-c1c3-7961-e37b19bfb6ff
-	fromColumn: 'public fact_inpatient_claims'.claim_start_date_key
-	toColumn: 'public dim_date'.date_key
-
-	annotation PBI_IsFromSource = FS
-
-relationship dfabdcc9-45da-aefe-5d94-0e75e26e1558
-	fromColumn: 'public fact_outpatient_claims'.claim_start_date_key
-	toColumn: 'public dim_date'.date_key
-
-	annotation PBI_IsFromSource = FS
-
-relationship bc4a6d21-aa64-44a7-ac0e-f181c667cc00
-	fromColumn: 'public fact_inpatient_claims'.provider_id
-	toColumn: 'public dim_provider'.provider_id
-
-relationship 01920daa-4d6f-9f6d-c528-592ee77cea5d
-	fromColumn: 'public fact_inpatient_claims'.beneficiary_id
-	toColumn: 'public dim_beneficiary'.beneficiary_id
-
-	annotation PBI_IsFromSource = FS
-
-relationship 444ef294-ed44-78e8-2f3b-ae1e947915d3
-	fromColumn: 'public bridge_claim_procedure'.claim_id
-	toColumn: 'public fact_outpatient_claims'.claim_id
-
-relationship ce7b6b13-fdbc-81a3-ab8f-9f2071b73e84
-	fromColumn: 'public bridge_claim_diagnosis'.claim_id
-	toColumn: 'public fact_inpatient_claims'.claim_id
-
-relationship 34bb3512-ba2e-4d81-6f03-a7c02c39be9c
-	fromColumn: 'public fact_outpatient_claims'.beneficiary_id
-	toColumn: 'public dim_beneficiary'.beneficiary_id
-
-	annotation PBI_IsFromSource = FS
-
-relationship d38c2de6-0aa1-1421-f579-5056141d0093
-	fromColumn: 'public fact_outpatient_claims'.provider_id
-	toColumn: 'public dim_provider'.provider_id
-
-relationship c0bbc3ec-9af5-2bdd-6eb5-96a96e07804d
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: 'public v_patient_risk_score'.beneficiary_id
-	toColumn: 'public dim_beneficiary'.beneficiary_id
-
-relationship 642b054c-db50-8923-e8a5-330c486f71f5
-	crossFilteringBehavior: bothDirections
-	fromCardinality: one
-	fromColumn: 'public v_provider_features'.provider_id
-	toColumn: 'public dim_provider'.provider_id
-
-relationship 2e9913bb-6a1e-f2f0-3ea7-71bbe9cdab2a
-	fromColumn: 'public dim_beneficiary'.state_code
-	toColumn: 'State Table'.FIPS
-
+relationship 866dab2d-e462-5da4-adc3-488c8a343e17
+	fromColumn: 'Patient Risk'.beneficiary_id
+	toColumn: Beneficiary.beneficiary_id

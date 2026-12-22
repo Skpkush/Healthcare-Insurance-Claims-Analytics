@@ -1,0 +1,44 @@
+/// Held-out test metrics of the saved fraud models.
+table 'Model Metrics'
+	lineageTag: 1ef9c886-35e9-5799-b4cb-4d5a993ffa0c
+
+	/// LR balanced or XGBoost.
+	column Model
+		dataType: string
+		lineageTag: 90a6deb8-2ae1-599d-b555-81c08c87b2ee
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = User
+
+	/// Metric identifier.
+	column 'Metric Name'
+		dataType: string
+		lineageTag: 0e0c62e2-7163-5c3d-b8f4-c996088118d3
+		summarizeBy: none
+		sourceColumn: Metric Name
+
+		annotation SummarizationSetBy = User
+
+	column metric_value
+		dataType: double
+		isHidden
+		formatString: 0.0000
+		lineageTag: dcfb94ba-d3eb-5dec-991a-4fccc18962b7
+		summarizeBy: none
+		sourceColumn: metric_value
+
+		annotation SummarizationSetBy = User
+
+	partition 'Model Metrics' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(Server, Database),
+				    Data = Source{[Schema = "marts", Item = "mart_model_metrics"]}[Data],
+				    Columns = Table.SelectColumns(Data, {"model_name", "metric_name", "metric_value"}),
+				    Renamed = Table.RenameColumns(Columns, {{"model_name", "Model"}, {"metric_name", "Metric Name"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table
