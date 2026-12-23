@@ -1,0 +1,10 @@
+# What the analysis/ scripts need. CI installs this file next to requirements-dbt.txt.
+pandas>=3.0.2
+numpy>=2.4.4
+scipy>=1.15
+networkx>=3.4
+scikit-learn>=1.9.1
+joblib>=1.4
+matplotlib>=3.10.9
+psycopg[binary]>=3.2
+python-dotenv>=1.2.2
