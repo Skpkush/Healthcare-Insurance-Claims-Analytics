@@ -7,9 +7,8 @@ lower-cased. Typing, renaming and cleaning happen later in dbt (staging layer).
 The load uses Postgres COPY through psycopg, which streams the file to the
 server in one command instead of issuing INSERT statements row by row.
 
-Idempotent: each table is dropped, recreated and loaded inside its own
-transaction, so a re-run replaces the table and a failed load leaves the
-previous version in place.
+Idempotent: each table is emptied and loaded inside its own transaction, so a
+re-run replaces the rows and a failed load leaves the previous ones in place.
 
 Usage:
     python etl/load_raw.py                 # uses data/raw/
@@ -83,15 +82,17 @@ def read_header(path: Path) -> list[str]:
 
 
 def load_table(conn: psycopg.Connection, path: Path, table: str) -> int:
-    """Drop, recreate and COPY one table in a single transaction. Returns the loaded row count."""
+    """Empty and COPY one table in a single transaction. Returns the loaded row count."""
     columns = read_header(path)
     target = sql.Identifier(SCHEMA, table)
     col_defs = sql.SQL(", ").join(sql.SQL("{} text").format(sql.Identifier(c)) for c in columns)
     col_list = sql.SQL(", ").join(sql.Identifier(c) for c in columns)
 
     with conn.transaction(), conn.cursor() as cur:
-        cur.execute(sql.SQL("DROP TABLE IF EXISTS {}").format(target))
-        cur.execute(sql.SQL("CREATE TABLE {} ({})").format(target, col_defs))
+        # Not DROP: the dbt staging views depend on these tables. If the CSV columns ever
+        # change, COPY fails and the old rows stay.
+        cur.execute(sql.SQL("CREATE TABLE IF NOT EXISTS {} ({})").format(target, col_defs))
+        cur.execute(sql.SQL("TRUNCATE {}").format(target))
 
         copy_stmt = sql.SQL("COPY {} ({}) FROM STDIN WITH (FORMAT csv, HEADER true)").format(target, col_list)
         # utf-8-sig strips a byte-order mark if the file has one.
@@ -101,9 +102,8 @@ def load_table(conn: psycopg.Connection, path: Path, table: str) -> int:
 
         cur.execute(sql.SQL("SELECT count(*) FROM {}").format(target))
         n_rows = cur.fetchone()[0]
-
-    if n_rows == 0:
-        raise RuntimeError(f"{SCHEMA}.{table} loaded 0 rows from {path.name}")
+        if n_rows == 0:
+            raise RuntimeError(f"{SCHEMA}.{table} loaded 0 rows from {path.name}")
     return n_rows
 
 
