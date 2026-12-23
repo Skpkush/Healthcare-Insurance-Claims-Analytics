@@ -1,0 +1,437 @@
+{
+  "01_headline": {
+    "totals": {
+      "providers": 5410,
+      "flagged_providers": 506,
+      "claims": 558211,
+      "reimbursed_usd": 556543140,
+      "flagged_reimbursed_usd": 295681120,
+      "flagged_reimbursed_share": 0.5313
+    },
+    "flagged_rate_by_quartile": {
+      "Q1 (Lowest)": {
+        "count": 2,
+        "n": 1354,
+        "share": 0.0015,
+        "ci_low": 0.0004,
+        "ci_high": 0.0054
+      },
+      "Q2": {
+        "count": 6,
+        "n": 1351,
+        "share": 0.0044,
+        "ci_low": 0.002,
+        "ci_high": 0.0097
+      },
+      "Q3": {
+        "count": 38,
+        "n": 1352,
+        "share": 0.0281,
+        "ci_low": 0.0205,
+        "ci_high": 0.0383
+      },
+      "Q4 (Highest)": {
+        "count": 460,
+        "n": 1353,
+        "share": 0.34,
+        "ci_low": 0.3152,
+        "ci_high": 0.3656
+      }
+    },
+    "chi_square": {
+      "statistic": 1299,
+      "dof": 3,
+      "p_below": 0.0001
+    },
+    "old_ratio_by_q1_flagged_count": {
+      "1": 460.34,
+      "2": 230.17,
+      "3": 153.4467
+    },
+    "old_ratio_range": [
+      58.7043,
+      902.457
+    ],
+    "flagged_in_top_quartile": {
+      "count": 460,
+      "n": 506,
+      "share": 0.9091,
+      "ci_low": 0.8809,
+      "ci_high": 0.9312
+    },
+    "nine_plus_diagnoses": {
+      "flagged_share": 0.0992,
+      "not_flagged_share": 0.0599,
+      "gap": 0.0393,
+      "gap_ci": [
+        0.0274,
+        0.0533
+      ],
+      "ratio": 1.6561,
+      "ratio_ci": [
+        1.4495,
+        1.8976
+      ]
+    }
+  },
+  "02_physician_network": {
+    "attending_physicians": 82063,
+    "physicians_at_two_or_more_providers": 5219,
+    "raw_comparison": {
+      "flagged": {
+        "any_link": {
+          "count": 165,
+          "n": 506,
+          "share": 0.3261,
+          "ci_low": 0.2867,
+          "ci_high": 0.3681
+        },
+        "mean_linked_physicians": 0.8379,
+        "mean_linked_physicians_ci": [
+          0.6442,
+          1.0751
+        ],
+        "mean_linked_claim_share": 0.0197,
+        "mean_linked_claim_share_ci": [
+          0.0148,
+          0.0257
+        ],
+        "mean_physicians": 41.1146
+      },
+      "not_flagged": {
+        "any_link": {
+          "count": 842,
+          "n": 4904,
+          "share": 0.1717,
+          "ci_low": 0.1614,
+          "ci_high": 0.1825
+        },
+        "mean_linked_physicians": 0.3401,
+        "mean_linked_physicians_ci": [
+          0.3059,
+          0.376
+        ],
+        "mean_linked_claim_share": 0.031,
+        "mean_linked_claim_share_ci": [
+          0.0274,
+          0.0347
+        ],
+        "mean_physicians": 13.6829
+      }
+    },
+    "linked_pairs": 4690,
+    "flagged_to_flagged_links": 118,
+    "chance_tests": {
+      "matched_on_physicians": {
+        "expected_links": 116.935,
+        "range_low": 96.0,
+        "range_high": 140.0,
+        "p_value_one_sided": 0.4723
+      },
+      "matched_on_claims": {
+        "expected_links": 88.2805,
+        "range_low": 69.0,
+        "range_high": 111.0,
+        "p_value_one_sided": 0.006
+      }
+    },
+    "explained_by_size": true,
+    "flagged_clusters": {
+      "clusters": 53,
+      "providers_in_clusters": 165,
+      "largest_providers": 12
+    },
+    "pairs_sharing_5_or_more": {
+      "pairs": 111,
+      "largest_shared": 41,
+      "both_flagged": 7,
+      "one_flagged": 47,
+      "none_flagged": 57
+    },
+    "same_state_pair_share": 0.7733
+  },
+  "03_data_quality": {
+    "claims_after_death": {
+      "flagged": {
+        "claims": 212796,
+        "claims_for_patients_who_died": 1544,
+        "patients_who_died": 792,
+        "start_after_death": 0,
+        "end_after_death": 0,
+        "start_on_death_date": 9
+      },
+      "not_flagged": {
+        "claims": 345415,
+        "claims_for_patients_who_died": 2587,
+        "patients_who_died": 1094,
+        "start_after_death": 0,
+        "end_after_death": 0,
+        "start_on_death_date": 10
+      }
+    },
+    "claims_after_death_total": 0,
+    "death_dates": {
+      "deaths": 1421,
+      "on_first_of_month": 1421
+    },
+    "other_checks": {
+      "flagged": {
+        "claims": 212796,
+        "no_attending_physician": 564,
+        "no_diagnosis": 3835,
+        "zero_reimbursed": 7701,
+        "started_before_2009": 1119,
+        "repeated_claims": 0
+      },
+      "not_flagged": {
+        "claims": 345415,
+        "no_attending_physician": 944,
+        "no_diagnosis": 6618,
+        "zero_reimbursed": 12952,
+        "started_before_2009": 1586,
+        "repeated_claims": 4
+      }
+    }
+  },
+  "04_time_ordered_validation": {
+    "providers_in_both_halves": 5005,
+    "flagged_in_both_halves": 505,
+    "results": {
+      "full_year_new_providers": {
+        "auc": 0.9345,
+        "auc_ci": [
+          0.9235,
+          0.944
+        ],
+        "average_precision": 0.6884,
+        "recall": 0.8475,
+        "precision": 0.4151,
+        "review_queue": 1031
+      },
+      "same_period_new_providers": {
+        "auc": 0.9276,
+        "auc_ci": [
+          0.9158,
+          0.9384
+        ],
+        "average_precision": 0.6726,
+        "recall": 0.8376,
+        "precision": 0.406,
+        "review_queue": 1042
+      },
+      "later_period_same_providers": {
+        "auc": 0.9227,
+        "auc_ci": [
+          0.9104,
+          0.9335
+        ],
+        "average_precision": 0.6544,
+        "recall": 0.7921,
+        "precision": 0.4215,
+        "review_queue": 949
+      },
+      "later_period_new_providers": {
+        "auc": 0.9217,
+        "auc_ci": [
+          0.9096,
+          0.9322
+        ],
+        "average_precision": 0.6495,
+        "recall": 0.7842,
+        "precision": 0.4226,
+        "review_queue": 937
+      }
+    },
+    "change": {
+      "auc_drop_vs_full_year": 0.0128,
+      "auc_drop_ci": [
+        0.0073,
+        0.0194
+      ],
+      "recall_drop_vs_full_year": 0.0634
+    }
+  },
+  "05_unseen_provider_queue": {
+    "unlabelled_providers": 1353,
+    "unlabelled_reimbursed_usd": 132861240,
+    "score_at_or_above_half": 257,
+    "expected_flagged_providers": 114.2527,
+    "queue_size": 50,
+    "queue_share_of_providers": 0.037,
+    "queue_reimbursed_usd": 57895500,
+    "queue_share_of_reimbursed": 0.4358,
+    "queue_expected_flagged_providers": 39.9891,
+    "queue_expected_flagged_usd": 51758517,
+    "queue_overlap_with_top50_by_billing": 48,
+    "busiest_day_above_10": 10,
+    "saved_model_auc_reproduced": 0.9573,
+    "largest_feature_shift_sd": 0.8149,
+    "queue_overlap_after_removing_shift": 49,
+    "backtest_on_labelled_providers": {
+      "25": {
+        "flagged": 25,
+        "precision": 1.0,
+        "flagged_usd": 64695970,
+        "expected_flagged_usd": 64538162,
+        "share_of_flagged_usd": 0.2188
+      },
+      "50": {
+        "flagged": 50,
+        "precision": 1.0,
+        "flagged_usd": 104310630,
+        "expected_flagged_usd": 103621454,
+        "share_of_flagged_usd": 0.3528
+      },
+      "100": {
+        "flagged": 93,
+        "precision": 0.93,
+        "flagged_usd": 154214640,
+        "expected_flagged_usd": 157982056,
+        "share_of_flagged_usd": 0.5216
+      },
+      "200": {
+        "flagged": 172,
+        "precision": 0.86,
+        "flagged_usd": 212519760,
+        "expected_flagged_usd": 217594799,
+        "share_of_flagged_usd": 0.7187
+      }
+    }
+  },
+  "06_audit_roi": {
+    "assumptions": {
+      "cost_per_audit_usd": 5000,
+      "recovery_rates": [
+        0.05,
+        0.1,
+        0.2
+      ],
+      "status": "placeholders, not from the dataset or a cited source"
+    },
+    "net_usd_at_default_cost": {
+      "25": {
+        "5%": 2003764,
+        "10%": 4132528,
+        "20%": 8390056
+      },
+      "50": {
+        "5%": 2337926,
+        "10%": 4925852,
+        "20%": 10101703
+      },
+      "100": {
+        "5%": 2467515,
+        "10%": 5435031,
+        "20%": 11370062
+      },
+      "200": {
+        "5%": 2210122,
+        "10%": 5420244,
+        "20%": 11840488
+      }
+    },
+    "break_even_recovery_rate": {
+      "25": {
+        "2500": 0.0015,
+        "5000": 0.0029,
+        "10000": 0.0059,
+        "25000": 0.0147
+      },
+      "50": {
+        "2500": 0.0024,
+        "5000": 0.0048,
+        "10000": 0.0097,
+        "25000": 0.0242
+      },
+      "100": {
+        "2500": 0.0042,
+        "5000": 0.0084,
+        "10000": 0.0168,
+        "25000": 0.0421
+      },
+      "200": {
+        "2500": 0.0078,
+        "5000": 0.0156,
+        "10000": 0.0312,
+        "25000": 0.0779
+      }
+    },
+    "marginal_at_5_percent_recovery": {
+      "1-25": {
+        "expected_flagged_usd_per_audit": 1703011,
+        "net_usd": 2003764,
+        "break_even_recovery_rate": 0.0029
+      },
+      "26-50": {
+        "expected_flagged_usd_per_audit": 367330,
+        "net_usd": 334162,
+        "break_even_recovery_rate": 0.0136
+      },
+      "51-100": {
+        "expected_flagged_usd_per_audit": 151836,
+        "net_usd": 129590,
+        "break_even_recovery_rate": 0.0329
+      },
+      "101-200": {
+        "expected_flagged_usd_per_audit": 48521,
+        "net_usd": -257393,
+        "break_even_recovery_rate": 0.103
+      }
+    }
+  },
+  "07_risk_score_sensitivity": {
+    "patients": 138556,
+    "high_tier_patients": 20178,
+    "high_tier_range": [
+      19833,
+      20537
+    ],
+    "scenarios": {
+      "age -10%": {
+        "patients_changed": 4512,
+        "share_changed": 0.0326
+      },
+      "age +10%": {
+        "patients_changed": 4342,
+        "share_changed": 0.0313
+      },
+      "chronic -10%": {
+        "patients_changed": 2359,
+        "share_changed": 0.017
+      },
+      "chronic +10%": {
+        "patients_changed": 2400,
+        "share_changed": 0.0173
+      },
+      "frequency -10%": {
+        "patients_changed": 2185,
+        "share_changed": 0.0158
+      },
+      "frequency +10%": {
+        "patients_changed": 2066,
+        "share_changed": 0.0149
+      },
+      "amount -10%": {
+        "patients_changed": 1402,
+        "share_changed": 0.0101
+      },
+      "amount +10%": {
+        "patients_changed": 1412,
+        "share_changed": 0.0102
+      },
+      "renal -10%": {
+        "patients_changed": 972,
+        "share_changed": 0.007
+      },
+      "renal +10%": {
+        "patients_changed": 950,
+        "share_changed": 0.0069
+      }
+    },
+    "largest_change": {
+      "scenario": "age -10%",
+      "patients_changed": 4512,
+      "share_changed": 0.0326
+    }
+  }
+}
