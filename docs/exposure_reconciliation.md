@@ -33,11 +33,9 @@ The dollar figure was always correct. The provider count was wrong. A check is i
 
 $295.68M is **all money reimbursed to providers carrying the `PotentialFraud` label**. It is gross exposure, not proven fraud loss. The dataset does not say which claims at those providers were fraudulent, so it should be quoted as "dollars at flagged providers".
 
-## Still open in the dashboard
+## Dashboard items fixed in the redesign
 
-These sit in the report layer, so they need a manual edit in Power BI Desktop:
-
-- The dashboard screenshots were retaken after the model rebuild and show 506 flagged providers.
-- The Fraud Detection card titled **High Risk Providers** shows 20K, which is a count of high-risk *patients*. There are only 5,410 providers.
-- The velocity note says 49 total. The correct reading is 49 flagged out of 51 outliers, which is the 96.08%.
+- The screenshots were retaken after the model rebuild and show 506 flagged providers.
+- The card titled High Risk Providers counted high-risk patients. It was replaced by Critical and High providers, which counts providers.
+- The velocity note now comes from a measure and reads 49 of the 51 providers that peaked above 10 claims in a day.
 - The **Fraud Rate vs Target** gauge now reads 9.35% against the 8.00% target.
