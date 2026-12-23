@@ -12,7 +12,7 @@
 ### **End-to-end fraud detection analytics pipeline on real Medicare claims data**
 ### 558,211 Claims · 5,410 Providers · 226× Fraud Concentration · Top 50 Audit List Covers 35.3% of Flagged $
 
-[📥 Download Dashboard](dashboard/Healthcare_Claim_Analytics.pbix) · [🗄️ SQL Schema](#️-database-schema) · [🤖 ML Model](#-ml-model) · [☁️ Azure Pipeline](#️-azure-adf-pipeline)
+[📊 Power BI Project](dashboard/Healthcare_Claim_Analytics.pbip) · [🗄️ SQL Schema](#️-database-schema) · [🤖 ML Model](#-ml-model) · [☁️ Azure Pipeline](#️-azure-adf-pipeline)
 
 </div>
 
@@ -80,7 +80,7 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 
 ### 📸 Dashboard Screenshots
 
-> These screenshots show the old report, before the model rebuild and the redesign, and some of their figures are wrong. Open the `.pbip` for the current pages. See the [reconciliation](docs/exposure_reconciliation.md).
+> Taken from the `.pbip` with no filters selected. How the totals are checked: [reconciliation](docs/exposure_reconciliation.md).
 
 #### Page 1 — Executive Overview
 ![Executive Overview](dashboard/executive_command_center.png)
@@ -88,7 +88,7 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 #### Page 2 — Operations Analysis
 ![Operations](dashboard/operations.png)
 
-#### Page 3 — Fraud Detection (226× Hero Finding)
+#### Page 3 — Fraud Detection
 ![Fraud Detection](dashboard/fraud_detection.png)
 
 #### Page 4 — Provider Detail (Drill-through)
@@ -142,7 +142,7 @@ marts          dim_date, dim_provider, dim_beneficiary, dim_diagnosis, dim_proce
 
 The marts hold the labelled train split. Headline figures are defined once in
 `mart_portfolio_kpis` and pinned by the reconciliation tests in `dbt/tests/reconciliation/`.
-Row counts and column documentation are in the dbt docs site (`dbt docs generate`).
+Row counts and column documentation are in the dbt docs site (`dbt docs generate`). It also has the [lineage graph](docs/dbt_lineage.png); open it in the docs site to read the model names.
 
 **Key Engineered Features (`mart_provider_features`):**
 

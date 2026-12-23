@@ -457,3 +457,9 @@ Limits to keep in mind:
 - Reimbursed by diagnosis counts a claim under each of its diagnosis codes, so those bars do not add up
   to the total.
 - AUC, precision and recall come from the held-out test split and do not respond to filters.
+
+### Performance
+
+[Performance Analyzer on the Fraud Detection page](../pbi_performance.png), recorded in Power BI Desktop
+on a local machine. Among the visuals visible in the capture, the Audit queue takes longest. It is the
+widest table on the page, with ten columns per provider.

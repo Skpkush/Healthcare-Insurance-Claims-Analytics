@@ -37,7 +37,7 @@ $295.68M is **all money reimbursed to providers carrying the `PotentialFraud` la
 
 These sit in the report layer, so they need a manual edit in Power BI Desktop:
 
-- The saved screenshots still show 440 and 8.13% until they are retaken.
+- The dashboard screenshots were retaken after the model rebuild and show 506 flagged providers.
 - The Fraud Detection card titled **High Risk Providers** shows 20K, which is a count of high-risk *patients*. There are only 5,410 providers.
 - The velocity note says 49 total. The correct reading is 49 flagged out of 51 outliers, which is the 96.08%.
 - The **Fraud Rate vs Target** gauge now reads 9.35% against the 8.00% target.
