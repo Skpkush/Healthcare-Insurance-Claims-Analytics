@@ -3,8 +3,8 @@
 **Author**: Sumit Kumar Prajapat
 **Date**: 2026-05-09
 **Branch**: v2-real-data
-**Context**: Rebuilding the healthcare claims project on real Medicare data
-(Kaggle Healthcare Provider Fraud Detection dataset, ~558K claims across
+**Context**: Rebuilding the healthcare claims project on the Medicare-style
+Kaggle data (Healthcare Provider Fraud Detection dataset, ~558K claims across
 40K inpatient + 518K outpatient records). V1 used synthetic data with
 clean 1:1 relationships; the real data has multi-valued attributes
 (10 diagnosis codes, 6 procedure codes, 3 physician roles per claim)

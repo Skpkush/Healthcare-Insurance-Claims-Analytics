@@ -16,6 +16,8 @@ dotenv -f ..\.env run -- dbt docs generate --profiles-dir .
 dotenv -f ..\.env run -- dbt docs serve --profiles-dir .
 ```
 
+`setup.ps1` in the repo root does all of this except the docs. CI publishes the docs from the default branch.
+
 `profiles.yml` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` through
 `env_var()`. `dotenv run` loads them from the repo's `.env` (copy `.env.example`), so no
 credentials live in this folder.

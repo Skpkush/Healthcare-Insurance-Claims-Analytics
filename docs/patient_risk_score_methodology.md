@@ -26,5 +26,5 @@ using observable features available at point-of-care.
 
 ## V1 → V2 Differences
 - V1 used synthetic data with arbitrary chronic condition flags
-- V2 uses real Kaggle Medicare data with 11 clinically meaningful chronic conditions
+- V2 uses the Kaggle Medicare-style data with 11 clinically meaningful chronic conditions
 - V2 will be VALIDATED against actual claim costs (V1 was not)
