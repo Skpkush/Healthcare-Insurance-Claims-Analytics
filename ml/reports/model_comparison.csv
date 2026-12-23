@@ -1,0 +1,6 @@
+Model,AUC-ROC,Avg Precision,Recall (fraud),Precision (fraud),F1 (fraud)
+LR (balanced),0.9573,0.7542,0.901,0.4044,0.5583
+LR (SMOTE),0.957,0.7576,0.901,0.4027,0.5566
+Random Forest,0.9539,0.7476,0.8218,0.4798,0.6058
+XGBoost,0.9404,0.7122,0.6535,0.569,0.6083
+"XGBoost, no patient risk features",0.9431,,,,

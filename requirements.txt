@@ -10,10 +10,6 @@
 # analysis/ scripts (also used by CI)
 -r requirements-analysis.txt
 
-# The older notebooks read Postgres through SQLAlchemy with the psycopg2 driver
-sqlalchemy>=2.0.49
-psycopg2-binary>=2.9.12
-
 # Visualization
 seaborn>=0.13.2
 
