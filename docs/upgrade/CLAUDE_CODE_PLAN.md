@@ -275,6 +275,47 @@ Read CLAUDE.md. We are doing Phase 4 (final polish) of docs/upgrade/CLAUDE_CODE_
    (keep CLAUDE.md and this plan).
 ```
 
-## Optional Phase 5 (later, for your Azure/Fabric profile)
+## Phase 5 — Microsoft Fabric (after Phases 0–4 are merged)
 
-Port the dbt project to Microsoft Fabric Warehouse with dbt-fabric, and point the Power BI model at it with Direct Lake. Do this only after Phases 0–4 are merged and you can explain them.
+Run the same dbt project on a Fabric Warehouse, as a second target. PostgreSQL stays the main version,
+so anyone can still run the project for free. Databricks and Snowflake are out of scope.
+
+### Before the session (only the user can do this)
+
+- Start this only when ready to use it: the Fabric trial lasts 60 days.
+- Get a Fabric sign-in. With a work or school account, use that. With a personal email, follow
+  https://learn.microsoft.com/en-us/fabric/fundamentals/free-trial-account-personal-email
+  (Azure free account, then a user in Entra ID, then the Fabric trial). Azure may ask for a phone number
+  and a payment method to verify identity. Some community posts report that new accounts are refused a
+  trial, so confirm the trial starts before any code is written.
+- Create a workspace on the trial capacity and an empty Warehouse in it.
+- Put the connection settings in `.env`. Never commit them.
+
+### Work
+
+1. **Check first.** Connect with `dbt-fabric`, build one staging model, and stop if it fails.
+   Confirm which functions and data types the Warehouse supports before rewriting anything.
+2. **Load.** Load the raw CSVs into a `raw` schema in the Warehouse. `etl/load_raw.py` uses Postgres COPY,
+   so Fabric needs its own loader. The Postgres loader does not change.
+3. **Port.** Add a `fabric` target to `profiles.yml` with `env_var()` only. Move the PostgreSQL-only SQL into
+   macros with one version per database, so there is one set of models. Known places:
+   - `count(*) filter (where ...)`: provider features, portfolio KPIs, scoring sample test
+   - `distinct on`: beneficiary staging
+   - `lateral`: diagnosis and procedure unpivots, portfolio KPIs
+   - `generate_series` and date functions: `dim_date`
+   - `age()`: patient risk inputs
+   - `percentile_cont`: provider features
+   - booleans: `true` / `false`, `boolean` casts and contract types
+4. **Prove it matches.** All dbt tests pass on Fabric, including the reconciliation figures, and a script
+   compares each mart between PostgreSQL and Fabric. If a figure differs, stop and report it.
+5. **Power BI.** Add a separate copy of the semantic model that reads the Warehouse through Direct Lake.
+   The PostgreSQL model stays as it is. Check first how Direct Lake handles the calculated tables
+   (`Metric`, `Provider Signal`, `Reimbursement Split`, `_Measures`).
+6. **Keep the evidence.** Save the dbt results, the comparison output and screenshots (workspace, Warehouse,
+   lineage, report) before the trial ends. The README says it ran on a trial and gives the date.
+
+### Done when
+
+- `dbt build` passes on both targets from the same models.
+- The comparison shows no differences, or each one is explained.
+- CI still runs on PostgreSQL only, because the trial ends.
