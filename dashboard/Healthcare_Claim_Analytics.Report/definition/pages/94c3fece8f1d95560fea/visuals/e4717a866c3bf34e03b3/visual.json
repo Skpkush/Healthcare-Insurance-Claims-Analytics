@@ -173,13 +173,6 @@
                   "Value": "true"
                 }
               }
-            },
-            "outline": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomOnly'"
-                }
-              }
             }
           }
         }

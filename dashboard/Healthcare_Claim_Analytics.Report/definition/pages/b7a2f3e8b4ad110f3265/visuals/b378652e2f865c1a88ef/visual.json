@@ -64,7 +64,8 @@
                 }
               },
               "queryRef": "_Measures.Peak Daily Claims",
-              "nativeQueryRef": "Peak Daily Claims"
+              "nativeQueryRef": "Peak Daily Claims",
+              "active": true
             }
           ]
         },
@@ -327,15 +328,7 @@
       ],
       "fillPoint": [
         {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "xAxisReferenceLine": [
