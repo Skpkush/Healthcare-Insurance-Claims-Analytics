@@ -31,6 +31,8 @@ credentials live in this folder.
   If one fails, the data or the logic changed; do not edit the expected value.
 - Data quality (`tests/data_quality/`): claim end before start, unknown providers, and a
   warn-only report of claims after the patient's date of death.
+- Scoring samples: `mart_provider_scoring_features` holds all 1,353 unlabelled Test providers, and its
+  2009 halves add back to `fct_claims`.
 - Unit test: `mart_patient_risk` scoring on a hand-worked 5-row fixture.
 
 ## Other files

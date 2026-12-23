@@ -46,3 +46,19 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [provider_id, claim_start_date]
+
+  - name: int_scoring_claims
+    description: >
+      Claims for each sample scored outside the training matrix: the two halves of 2009 for train
+      providers, and the unlabelled Test split.
+    columns:
+      - name: claim_id
+        description: Claim ID. Unique, because no claim is in more than one sample.
+        data_tests: [unique, not_null]
+
+  - name: int_scoring_patient_risk
+    description: Patient risk score ranked inside each scoring sample, with the mart_patient_risk weights.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [sample_name, beneficiary_id]
