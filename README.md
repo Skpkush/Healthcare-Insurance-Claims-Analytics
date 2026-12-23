@@ -29,17 +29,17 @@ Which healthcare providers should an insurer audit first? This project answers t
 
 ```mermaid
 flowchart LR
-    csv[Kaggle CSVs] -->|load_raw.py, COPY| raw[(raw)]
-    subgraph PostgreSQL, built and tested by dbt
-        raw --> stg[staging<br/>rename and cast]
-        stg --> int[intermediate<br/>unions, unpivots, aggregates]
-        int --> marts[marts<br/>facts, dimensions, bridges]
+    csv["Kaggle CSVs"] -->|"load_raw.py (COPY)"| raw
+    subgraph pg["PostgreSQL, built and tested by dbt"]
+        raw[("raw")] --> stg["staging<br/>rename and cast"]
+        stg --> inter["intermediate<br/>unions, unpivots, aggregates"]
+        inter --> marts["marts<br/>facts, dimensions, bridges"]
     end
-    marts --> pbi[Power BI report]
-    marts --> nb[Python analyses]
-    nb --> rep[reports/<br/>metrics, memo, queue]
-    csv --> ml[ML scoring script]
-    ml -->|seeds: scores and test metrics| marts
+    marts --> pbi["Power BI report"]
+    marts --> nb["Python analyses"]
+    nb --> rep["reports folder<br/>metrics, memo figures, queue"]
+    csv --> ml["ML scoring script"]
+    ml -->|"seeds: scores and test metrics"| marts
 ```
 
 - **Tests:** the headline totals are pinned by [reconciliation tests](dbt/tests/reconciliation/). If one moves, the build fails.
