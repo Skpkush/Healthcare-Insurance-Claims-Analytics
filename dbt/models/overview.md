@@ -17,8 +17,8 @@ schema that Power BI and the analysis notebooks read.
 ## Scope of the marts
 
 The marts hold the **train split only**: the 5,410 providers that carry the dataset's
-PotentialFraud label, with their claims and beneficiaries. The unlabelled test split is
-staged but not modelled further. "Flagged" always means the dataset label, not a model
+PotentialFraud label, with their claims and beneficiaries. The exception is
+`mart_provider_scoring_features`, which also holds the unlabelled Test providers. "Flagged" always means the dataset label, not a model
 prediction.
 
 ## Where the headline numbers come from

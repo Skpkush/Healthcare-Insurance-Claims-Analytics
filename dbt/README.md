@@ -16,6 +16,8 @@ dotenv -f ..\.env run -- dbt docs generate --profiles-dir .
 dotenv -f ..\.env run -- dbt docs serve --profiles-dir .
 ```
 
+`setup.ps1` in the repo root does all of this except the docs. CI publishes the docs from the default branch.
+
 `profiles.yml` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` through
 `env_var()`. `dotenv run` loads them from the repo's `.env` (copy `.env.example`), so no
 credentials live in this folder.
@@ -31,6 +33,8 @@ credentials live in this folder.
   If one fails, the data or the logic changed; do not edit the expected value.
 - Data quality (`tests/data_quality/`): claim end before start, unknown providers, and a
   warn-only report of claims after the patient's date of death.
+- Scoring samples: `mart_provider_scoring_features` holds all 1,353 unlabelled Test providers, and its
+  2009 halves add back to `fct_claims`.
 - Unit test: `mart_patient_risk` scoring on a hand-worked 5-row fixture.
 
 ## Other files

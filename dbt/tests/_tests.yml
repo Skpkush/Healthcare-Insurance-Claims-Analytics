@@ -17,3 +17,5 @@ data_tests:
     description: Every claim's provider exists in dim_provider.
   - name: warn_claims_after_death
     description: Warn-only report of claims starting after the patient's date of death.
+  - name: assert_scoring_samples_complete
+    description: The Test sample has 1,353 unlabelled providers, and the 2009 halves add back to fct_claims.

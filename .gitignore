@@ -5,6 +5,8 @@ data/processed/*
 *.xlsx
 !.gitkeep
 !ml/reports/*.csv
+!reports/*.csv
+reports/*.lock
 
 # === Power BI temp ===
 *.tmp

@@ -35,3 +35,19 @@ exposures:
       - ref('mart_provider_features')
     owner:
       name: Repository owner
+
+  - name: analysis_notebooks
+    label: Phase 3 analyses (analysis/)
+    type: notebook
+    maturity: medium
+    description: >
+      Numbered analyses that write reports/metrics.json and the tables in reports/. They read
+      only the marts listed here.
+    depends_on:
+      - ref('fct_claims')
+      - ref('dim_beneficiary')
+      - ref('mart_provider_features')
+      - ref('mart_provider_scoring_features')
+      - ref('mart_patient_risk')
+    owner:
+      name: Repository owner
