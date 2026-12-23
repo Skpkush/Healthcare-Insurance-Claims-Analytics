@@ -10,7 +10,7 @@
 ![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
 
 ### **End-to-end fraud detection analytics pipeline on real Medicare claims data**
-### 558,211 Claims · 5,410 Providers · 226× Fraud Concentration · Top 50 Audit List Covers 35.3% of Flagged $
+### 558,211 Claims · 5,410 Providers · 90.9% of Flagged Providers in the Top Billing Quartile · Top 50 Audit List Covers 35.3% of Flagged $
 
 [📊 Power BI Project](dashboard/Healthcare_Claim_Analytics.pbip) · [🗄️ SQL Schema](#️-database-schema) · [🤖 ML Model](#-ml-model) · [☁️ Azure Pipeline](#️-azure-adf-pipeline)
 
@@ -20,9 +20,9 @@
 
 ## 📌 Project Summary
 
-This project builds a **production-grade fraud detection pipeline** on the [Kaggle Healthcare Provider Fraud Detection dataset](https://www.kaggle.com/datasets/rohitrox/healthcare-provider-fraud-detection-analysis), covering **558,211 Medicare claims** across **5,410 providers**, with claims dated Nov 2008 to Dec 2009.
+This project builds a fraud analytics pipeline on the [Kaggle Healthcare Provider Fraud Detection dataset](https://www.kaggle.com/datasets/rohitrox/healthcare-provider-fraud-detection-analysis), covering **558,211 Medicare claims** across **5,410 providers**, with claims dated Nov 2008 to Dec 2009.
 
-> **Core Finding: Q4 billing providers (top 25% by total billing) are 226× more likely to be fraudulent than Q1 providers — 34.02% fraud rate vs 0.15%.**
+> **Core finding: 460 of 506 flagged providers (90.9%) are in the top 25% by billing (95% interval 88.1% to 93.1%).** Recommendation: [one-page memo](reports/EXECUTIVE_MEMO.md) (draft).
 
 The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF orchestration → Python ML modeling → Power BI 4-page interactive dashboard with drill-through.
 
@@ -32,7 +32,9 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 
 | Finding | Metric | Insight |
 |---|---|---|
-| **226× Billing Concentration** | Q1: 0.15% → Q4: 34.02% | Top billing quartile drives nearly all fraud |
+| **Billing concentration** | 90.9% | 460 of 506 flagged providers (90.9%) are in the top billing quartile |
+| **Next providers to review** | $57.9M | 50 of the 1,353 unlabelled providers received 43.6% of that group's payments. [Queue](reports/investigation_queue_test_providers.csv) |
+| **Performance on later claims** | 78.4% recall | Trained on January to June 2009, tested on new providers in July to December. Full-year data gives 84.8% |
 | **Velocity Signal** | 96.08% precision | 96% of high-velocity providers (>10 claims/day) are fraud-flagged |
 | **Diagnosis Stuffing** | 1.66× ratio | Fraud providers file 9.92% vs 5.99% claims with 9+ diagnosis codes |
 | **Audit Target List** | 35.3% of flagged $ | Top 50 providers (0.9%) cover $104.31M, and all 50 are flagged |
@@ -137,10 +139,11 @@ intermediate   int_claims_unioned, int_claim_diagnoses_unpivoted,
                int_provider_daily_volume                                     (views)
 marts          dim_date, dim_provider, dim_beneficiary, dim_diagnosis, dim_procedure,
                fct_claims, bridge_claim_diagnosis, bridge_claim_procedure,
-               mart_patient_risk, mart_provider_features, mart_portfolio_kpis (tables)
+               mart_patient_risk, mart_provider_features, mart_portfolio_kpis,
+               mart_provider_scoring_features (tables)
 ```
 
-The marts hold the labelled train split. Headline figures are defined once in
+The marts hold the labelled train split, except `mart_provider_scoring_features`, which also covers the unlabelled Test providers. Headline figures are defined once in
 `mart_portfolio_kpis` and pinned by the reconciliation tests in `dbt/tests/reconciliation/`.
 Row counts and column documentation are in the dbt docs site (`dbt docs generate`). It also has the [lineage graph](docs/dbt_lineage.png); open it in the docs site to read the model names.
 
@@ -221,6 +224,24 @@ For a list this short, a SQL sort is enough. The models earn their place further
 
 ---
 
+## 🔎 Analyses
+
+Seven short analyses in [`analysis/`](analysis/), each as a notebook and a matching script. They read only the dbt marts and write every figure to [`reports/metrics.json`](reports/metrics.json).
+
+| Analysis | Answer |
+|---|---|
+| [1. Headline and uncertainty](analysis/01_headline_and_uncertainty.ipynb) | 460 of 506 flagged providers (90.9%) are in the top billing quartile. This replaces an older ratio between the top and bottom quartiles, which rested on 2 flagged providers and would range from 153x to 460x if that count changed by one. |
+| [2. Physician network](analysis/02_physician_network.ipynb) | Sharing physicians is not a signal on its own. Flagged providers have 118 links with each other, and chance gives 96 to 140 among providers of the same size. |
+| [3. Claims after death and data quality](analysis/03_post_death_and_data_quality.ipynb) | 0 claims start after the recorded date of death, so this dataset cannot show that kind of fraud. |
+| [4. Time-ordered validation](analysis/04_time_ordered_validation.ipynb) | On new providers in the later half-year, AUC is 0.922 and recall 78.4%, against 0.934 and 84.8% with full-year data. |
+| [5. Queue of unlabelled providers](analysis/05_unseen_provider_queue.ipynb) | The first 50 to review. About 40 would be expected to carry a flag. 48 of them also lead on dollars alone. |
+| [6. Audit return](analysis/06_audit_roi.ipynb) | With placeholder costs and recovery rates, 50 audits break even at 0.48% recovery. Past 100 audits the extra files stop paying at 5% recovery. |
+| [7. Risk score sensitivity](analysis/07_risk_score_sensitivity.ipynb) | Moving one weight by 10% changes the tier of at most 3.3% of patients. The weights are judgement calls. |
+
+![Flagged rate by billing quartile](reports/figures/flagged_rate_by_quartile.png)
+
+---
+
 ## 🛠️ Tech Stack
 
 | Layer | Technology |
@@ -251,11 +272,13 @@ Healthcare-Insurance-Claims-Analytics/
 │   ├── seeds/                          # ICD-9-CM v32 diagnosis descriptions (CMS)
 │   └── scripts/                        # seed builder, analysis runner, lint hook
 ├── ml/                                 # models, feature script, reports
+├── analysis/                           # numbered analyses (.py + .ipynb), run_all.py, memo check
+├── reports/                            # metrics.json, executive memo, review queue, figures
 ├── notebooks/                          # EDA and risk-score notebooks
 ├── dashboard/                          # Power BI project (.pbip, TMDL model), old .pbix, screenshots
 ├── azure/                              # ADF pipeline JSON + screenshots
 ├── docs/                               # design notes and audits
-└── .github/workflows/dbt_ci.yml        # CI: load raw, dbt build, sqlfluff lint
+└── .github/workflows/dbt_ci.yml        # CI: load raw, dbt build, lint, rerun analyses
 ```
 
 ---
@@ -296,14 +319,20 @@ cd ..
 python ml/scripts/audit_targeting.py
 ```
 
-### 6. Run the ML notebook
+### 6. Rerun the analyses (needs step 4)
+```powershell
+python analysis/run_all.py       # runs every notebook in a fresh kernel, rebuilds reports/
+python analysis/check_memo.py    # every number in the memo must be in reports/metrics.json
+```
+
+### 7. Run the ML notebook
 ```powershell
 jupyter notebook ml/notebooks/01_fraud_detection_models.ipynb
 ```
 The notebook still queries the pre-dbt view `mv_provider_features`; it has not yet been moved to
 `marts.mart_provider_features`, which has the same columns.
 
-### 7. Open Dashboard
+### 8. Open Dashboard
 ```
 Open dashboard/Healthcare_Claim_Analytics.pbip in Power BI Desktop, then click Refresh
 ```
@@ -348,6 +377,6 @@ The provider risk flag is not DAX. It is computed in dbt (`mart_provider_feature
 
 **⭐ Star this repo if you found it useful!**
 
-*Real Medicare data · End-to-end pipeline · Production-grade dashboard · 226× fraud finding*
+*Real Medicare data · End-to-end pipeline · Power BI dashboard*
 
 </div>
