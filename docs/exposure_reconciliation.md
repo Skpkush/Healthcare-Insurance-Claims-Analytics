@@ -38,4 +38,4 @@ $295.68M is **all money reimbursed to providers carrying the `PotentialFraud` la
 - The screenshots were retaken after the model rebuild and show 506 flagged providers.
 - The card titled High Risk Providers counted high-risk patients. It was replaced by Critical and High providers, which counts providers.
 - The velocity note now comes from a measure and reads 49 of the 51 providers that peaked above 10 claims in a day.
-- The **Fraud Rate vs Target** gauge now reads 9.35% against the 8.00% target.
+- The **Fraud Rate vs Target** gauge was removed, because its 8.00% target had no source.
