@@ -19,7 +19,7 @@ Work happens on branch `v3-portfolio` (cut from `v2-real-data`). One pull reques
 3. **Accuracy beats impressiveness.** No "production-grade", "enterprise", "state-of-the-art". Describe what exists.
 4. **No scripted-interview text.** No headings like "Interview defense" or "interview-grade summary" in any file.
 5. **No secrets in git.** Credentials come from `.env` (gitignored) or GitHub Actions secrets. `profiles.yml` uses `env_var()` only.
-6. **Don't touch the Power BI report visuals** (`*.Report/` folder). Semantic-model edits in `*.SemanticModel/definition/*.tmdl` are allowed. The user does all visual work in Power BI Desktop.
+6. **Don't touch the Power BI report visuals** (`*.Report/` folder). Semantic-model edits in `*.SemanticModel/definition/*.tmdl` are allowed. The user does all visual work in Power BI Desktop. Exception (Phase 2, approved): field names in the report may be updated when the model renames a table, column or measure.
 7. **Small commits.** One logical change per commit, conventional prefixes (`feat:`, `fix:`, `docs:`, `test:`, `chore:`, `ci:`).
 8. **Stop and ask** before deleting anything outside the scope of the current phase, or if a reconciliation number changes.
 

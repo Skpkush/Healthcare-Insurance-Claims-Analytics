@@ -1,0 +1,76 @@
+{
+  "name": "Claims Integrity",
+  "dataColors": [
+    "#2F6F9F",
+    "#D9603B",
+    "#C9A227",
+    "#7D8FA6",
+    "#4E8C7A",
+    "#6B5B95",
+    "#A9B8C9",
+    "#141E30"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2433",
+  "backgroundLight": "#F4F5F8",
+  "foregroundNeutralSecondary": "#5F6B7C",
+  "tableAccent": "#2F6F9F",
+  "good": "#4E8C7A",
+  "neutral": "#C9A227",
+  "bad": "#D9603B",
+  "maximum": "#2F6F9F",
+  "center": "#C9DCEA",
+  "minimum": "#EAF1F7",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#1B2433",
+      "fontSize": 9
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2433",
+      "fontSize": 11
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2433",
+      "fontSize": 11
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2433",
+      "fontSize": 22
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5F6B7C"
+              }
+            },
+            "gridlineShow": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#5F6B7C"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#E3E7ED"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

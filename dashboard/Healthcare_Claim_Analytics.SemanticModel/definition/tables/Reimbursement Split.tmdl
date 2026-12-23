@@ -1,0 +1,33 @@
+/// Categories for the reimbursement waterfall. The three parts add up to Total Reimbursed.
+table 'Reimbursement Split'
+	lineageTag: d92d292b-6790-561d-baa4-81f9faf0e358
+
+	/// Waterfall category.
+	column Component
+		dataType: string
+		lineageTag: 5ba36bc3-3c63-57d3-88c3-63b4e45c86c0
+		summarizeBy: none
+		sourceColumn: [Component]
+		sortByColumn: 'Component Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Component Order'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: 0e154f9a-44be-5f32-afe8-794da4c15166
+		summarizeBy: none
+		sourceColumn: [Component Order]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Reimbursement Split' = calculated
+		mode: import
+		source =
+				DATATABLE("Component", STRING, "Component Order", INTEGER, {
+				    {"Not flagged, inpatient", 1},
+				    {"Not flagged, outpatient", 2},
+				    {"Flagged providers", 3}
+				})
+

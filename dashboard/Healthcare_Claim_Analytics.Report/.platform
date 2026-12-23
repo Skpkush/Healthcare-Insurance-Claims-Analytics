@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Healthcare_Claim_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ddb8aa55-8d19-4dc0-9293-c96f757959e1"
+  }
+}

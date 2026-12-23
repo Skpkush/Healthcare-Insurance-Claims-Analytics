@@ -1,0 +1,204 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1420.8903374508593,
+            "y": 290.79020033953151
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "e1cd2b58-7b2f-546c-a39a-585d6f8ada0b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20014544816581,
+            "y": 465.79880254093428
+          },
+          "nodeIndex": "Beneficiary",
+          "nodeLineageTag": "aa69bf2e-1b57-5186-8e27-319bbe626721",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 902.68720680112017,
+            "y": 526.68911338764156
+          },
+          "nodeIndex": "Claim Diagnosis",
+          "nodeLineageTag": "323a6cc7-b2ad-5fa7-89d2-ce71521bab84",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.43553369723827,
+            "y": 300.19005251634735
+          },
+          "nodeIndex": "Claims",
+          "nodeLineageTag": "b0f989d7-9b4d-502c-9c90-9ec537386624",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 450.60093761943796,
+            "y": 25.9838056169707
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "20cc4aa1-8d47-5176-898f-8abba777e8b8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1186.8903374508593,
+            "y": 669.63332139934028
+          },
+          "nodeIndex": "Diagnosis",
+          "nodeLineageTag": "a9042451-1c5c-5982-abcd-3bddf44ddbb3",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1704.8903374508593,
+            "y": 364.79020033953151
+          },
+          "nodeIndex": "KPIs",
+          "nodeLineageTag": "c6e3ddf5-09e0-5974-bbd0-6943fae1ab0f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1988.8903374508593,
+            "y": 364.79020033953151
+          },
+          "nodeIndex": "Metric",
+          "nodeLineageTag": "afd25482-83c3-5e19-aecb-17f14e62b47a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2272.8903374508591,
+            "y": 364.79020033953151
+          },
+          "nodeIndex": "Model Metrics",
+          "nodeLineageTag": "1ef9c886-35e9-5799-b4cb-4d5a993ffa0c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 679.580400679063
+          },
+          "nodeIndex": "Patient Risk",
+          "nodeLineageTag": "5bcb31aa-a83d-50cb-a115-745f46368c6d",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 854.27697081587235,
+            "y": -50
+          },
+          "nodeIndex": "Provider",
+          "nodeLineageTag": "170b8b64-be81-584e-8d38-37c3a2085232",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2556.8903374508591,
+            "y": 376.79020033953151
+          },
+          "nodeIndex": "Provider Signal",
+          "nodeLineageTag": "34fe9330-c66f-5607-bf6c-a82cbc85d9fc",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2840.8903374508591,
+            "y": 376.79020033953151
+          },
+          "nodeIndex": "Reimbursement Split",
+          "nodeLineageTag": "d92d292b-6790-561d-baa4-81f9faf0e358",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3124.8903374508591,
+            "y": 376.79020033953151
+          },
+          "nodeIndex": "Time Calculation",
+          "nodeLineageTag": "e54a532f-c4d0-598b-b693-9ac592e12fca",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 31.886165109831467,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

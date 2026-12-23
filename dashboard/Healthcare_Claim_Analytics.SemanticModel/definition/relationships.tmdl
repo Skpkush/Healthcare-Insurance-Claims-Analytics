@@ -1,0 +1,24 @@
+relationship c379d2a5-5a38-52f7-9112-53cfb486b419
+	fromColumn: Claims.provider_id
+	toColumn: Provider.'Provider ID'
+
+relationship ca057d81-30c3-5619-9a7f-3db412d33825
+	fromColumn: Claims.beneficiary_id
+	toColumn: Beneficiary.beneficiary_id
+
+relationship 447d3a91-a831-5494-a361-38cb14111cb8
+	fromColumn: Claims.claim_start_date
+	toColumn: Date.Date
+
+relationship 772d3104-7d57-5cc7-8ff1-db9554feb8b7
+	fromColumn: 'Claim Diagnosis'.claim_id
+	toColumn: Claims.claim_id
+
+relationship 6b6dfe83-5052-5763-80ce-d9e93de65b9e
+	fromColumn: 'Claim Diagnosis'.diagnosis_code
+	toColumn: Diagnosis.'Diagnosis Code'
+
+relationship 866dab2d-e462-5da4-adc3-488c8a343e17
+	fromColumn: 'Patient Risk'.beneficiary_id
+	toColumn: Beneficiary.beneficiary_id
+

@@ -12,7 +12,7 @@
 ### **End-to-end fraud detection analytics pipeline on real Medicare claims data**
 ### 558,211 Claims · 5,410 Providers · 226× Fraud Concentration · Top 50 Audit List Covers 35.3% of Flagged $
 
-[📥 Download Dashboard](dashboard/Healthcare_Claim_Analytics.pbix) · [🗄️ SQL Schema](#️-database-schema) · [🤖 ML Model](#-ml-model) · [☁️ Azure Pipeline](#️-azure-adf-pipeline)
+[📊 Power BI Project](dashboard/Healthcare_Claim_Analytics.pbip) · [🗄️ SQL Schema](#️-database-schema) · [🤖 ML Model](#-ml-model) · [☁️ Azure Pipeline](#️-azure-adf-pipeline)
 
 </div>
 
@@ -65,18 +65,22 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 
 ## 📊 Dashboard — 4 Pages
 
-### [📥 Download Dashboard (.pbix)](dashboard/Healthcare_Claim_Analytics.pbix)
+### Files
+
+- `dashboard/Healthcare_Claim_Analytics.pbip`: the current report and semantic model, saved as text. It reads the `marts` schema. The measures are in [`_Measures.tmdl`](dashboard/Healthcare_Claim_Analytics.SemanticModel/definition/tables/_Measures.tmdl).
+- `dashboard/Healthcare_Claim_Analytics.pbix`: the version before the model rebuild, kept as a backup.
+- [Model audit](docs/upgrade/PBI_MODEL_AUDIT.md): what changed for every table, column and measure, and how the report was redesigned.
 
 | Page | Purpose | Key Visuals |
 |---|---|---|
-| **Page 1 — Executive** | C-suite portfolio overview | 6 KPI cards, combo trend chart, decomposition tree, key influencers, gauge |
-| **Page 2 — Operations** | State/cohort operational view | US fraud map, provider scatter, cohort heatmap, waterfall, top 10 diagnosis |
-| **Page 3 — Fraud Detection** | 226× hero analysis + ML results | Quartile bar chart, ML cards, velocity scatter, diagnosis stuffing, investigation queue |
-| **Page 4 — Provider Detail** | Single-provider drill-through | Billing trend, risk flags, vs portfolio comparison, investigation verdict |
+| **Page 1 — Executive** | How much money is at flagged providers | KPI cards, written insights, monthly trend, top states, billing quartile, audit priority table |
+| **Page 2 — Operations** | Patients, places and conditions behind the cost | Cost by chronic cohort, state summary, top diagnoses, breakdown tree, largest providers |
+| **Page 3 — Fraud Detection** | Who to audit first, and model quality | Flagged rate by risk flag and quartile, busiest-day scatter, model test metrics, audit queue |
+| **Page 4 — Provider Detail** | Why one provider has its rating (drill-through) | Risk signals, provider against portfolio, monthly trend, diagnoses |
 
 ### 📸 Dashboard Screenshots
 
-> Screenshots predate the measure fix and show 440 providers and 8.13%. The `.pbix` now returns **506 and 9.35%**. See the [reconciliation](docs/exposure_reconciliation.md).
+> Taken from the `.pbip` with no filters selected. How the totals are checked: [reconciliation](docs/exposure_reconciliation.md).
 
 #### Page 1 — Executive Overview
 ![Executive Overview](dashboard/executive_command_center.png)
@@ -84,7 +88,7 @@ The pipeline spans raw data ingestion → PostgreSQL star schema → Azure ADF o
 #### Page 2 — Operations Analysis
 ![Operations](dashboard/operations.png)
 
-#### Page 3 — Fraud Detection (226× Hero Finding)
+#### Page 3 — Fraud Detection
 ![Fraud Detection](dashboard/fraud_detection.png)
 
 #### Page 4 — Provider Detail (Drill-through)
@@ -138,7 +142,7 @@ marts          dim_date, dim_provider, dim_beneficiary, dim_diagnosis, dim_proce
 
 The marts hold the labelled train split. Headline figures are defined once in
 `mart_portfolio_kpis` and pinned by the reconciliation tests in `dbt/tests/reconciliation/`.
-Row counts and column documentation are in the dbt docs site (`dbt docs generate`).
+Row counts and column documentation are in the dbt docs site (`dbt docs generate`). It also has the [lineage graph](docs/dbt_lineage.png); open it in the docs site to read the model names.
 
 **Key Engineered Features (`mart_provider_features`):**
 
@@ -248,7 +252,7 @@ Healthcare-Insurance-Claims-Analytics/
 │   └── scripts/                        # seed builder, analysis runner, lint hook
 ├── ml/                                 # models, feature script, reports
 ├── notebooks/                          # EDA and risk-score notebooks
-├── dashboard/                          # Power BI .pbix + screenshots
+├── dashboard/                          # Power BI project (.pbip, TMDL model), old .pbix, screenshots
 ├── azure/                              # ADF pipeline JSON + screenshots
 ├── docs/                               # design notes and audits
 └── .github/workflows/dbt_ci.yml        # CI: load raw, dbt build, sqlfluff lint
@@ -301,40 +305,32 @@ The notebook still queries the pre-dbt view `mv_provider_features`; it has not y
 
 ### 7. Open Dashboard
 ```
-Open dashboard/Healthcare_Claim_Analytics.pbix in Power BI Desktop
+Open dashboard/Healthcare_Claim_Analytics.pbip in Power BI Desktop, then click Refresh
 ```
+
+The project holds no data, so visuals are empty until the first refresh. Run step 4 first. The `Server` and `Database` parameters are under Transform data > Edit parameters.
+
+**Test row-level security:** Modeling > View as, tick `Northeast`, `Midwest`, `South` or `West`, then OK. Each role sees only patients who live in that Census region, and their claims. Provider attributes such as the risk flag are not filtered, because the data has no provider location. Patients with the "Other" state code belong to no role.
 
 ---
 
 ## 💡 DAX Highlights
 
 ```dax
--- 226× Fraud Concentration Finding
-Quartile Fraud Rate =
-DIVIDE(
-    CALCULATE(
-        DISTINCTCOUNT('public v_provider_features'[provider_id]),
-        'public v_provider_features'[label] = 1
-    ),
-    DISTINCTCOUNT('public v_provider_features'[provider_id]),
-    0
-)
+Flagged Provider Rate =
+DIVIDE([Flagged Providers], [Providers])
 
--- Composite 6-Level Risk Flag
-Risk Flag =
-VAR IsQ4      = 'public v_provider_features'[Billing Quartile] = "Q4 (Highest)"
-VAR IsVelocity = 'public v_provider_features'[peak_daily_claims] > 10
-VAR IsFraud   = 'public v_provider_features'[label] = 1
-RETURN
-SWITCH(TRUE(),
-    IsFraud && IsQ4 && IsVelocity, "CRITICAL",
-    IsFraud && IsQ4,               "HIGH RISK",
-    IsFraud && IsVelocity,         "FRAUD + VELOCITY",
-    IsFraud,                       "FRAUD FLAGGED",
-    IsQ4 && IsVelocity,            "MONITOR CLOSELY",
-    IsQ4,                          "ELEVATED",
-                                   "NORMAL")
+Flagged Reimbursed =
+CALCULATE([Total Reimbursed], KEEPFILTERS(Provider[Is Flagged] = TRUE()))
+
+Reimbursed by Diagnosis =
+CALCULATE(
+    [Total Reimbursed],
+    CROSSFILTER('Claim Diagnosis'[claim_id], Claims[claim_id], BOTH)
+)
 ```
+
+The provider risk flag is not DAX. It is computed in dbt (`mart_provider_features`) from the out-of-fold model score, billing quartile and peak daily claims, and does not read the provider's own label.
 
 ---
 

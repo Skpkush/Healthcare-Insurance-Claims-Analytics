@@ -1,0 +1,50 @@
+/// Calculation group for time intelligence. Apply it with a month on the axis or a single month selected.
+table 'Time Calculation'
+	lineageTag: e54a532f-c4d0-598b-b693-9ac592e12fca
+
+	calculationGroup
+		precedence: 10
+
+		/// The selected measure without change.
+		calculationItem Current = SELECTEDMEASURE()
+
+		/// Change against the previous month. Blank unless exactly one month is in context.
+		calculationItem 'MoM %' =
+				VAR CurrentValue = SELECTEDMEASURE()
+				VAR PriorValue =
+				    CALCULATE(SELECTEDMEASURE(), DATEADD('Date'[Date], -1, MONTH))
+				RETURN
+				    IF(
+				        HASONEVALUE('Date'[Year Month]) && ISNUMERIC(CurrentValue) && ISNUMERIC(PriorValue),
+				        DIVIDE(CurrentValue - PriorValue, PriorValue)
+				    )
+
+			formatStringDefinition = "+0.0%;-0.0%;0.0%"
+
+		/// The measure over the three months ending with the last month in context.
+		calculationItem 'Rolling 3M' =
+				CALCULATE(
+				    SELECTEDMEASURE(),
+				    DATESINPERIOD('Date'[Date], MAX('Date'[Date]), -3, MONTH)
+				)
+
+	/// Time calculation to apply.
+	column Calculation
+		dataType: string
+		lineageTag: e8bb36de-e55e-5c7e-92f9-c4516f3be380
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = User
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0738699b-d51d-5b64-8560-a03a2befc13b
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = User
+

@@ -48,3 +48,7 @@ dbt/package-lock.yml
 logs/
 !dbt/seeds/*.csv
 dbt/.user.yml
+
+# Power BI project: machine-local settings and data cache
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

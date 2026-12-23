@@ -6,6 +6,10 @@ Outputs (ml/reports/):
   threshold_analysis.csv      recall/precision/queue at each operating point
   metrics.json                every figure quoted in the README
 
+Outputs (dbt/seeds/), read by the marts and then by Power BI:
+  provider_lr_oof_scores.csv  out-of-fold logistic-regression score per provider
+  model_metrics.csv           held-out test metrics for the saved models at threshold 0.5
+
 Run: python ml/scripts/audit_targeting.py
 """
 import json
@@ -27,6 +31,7 @@ from provider_features import AMT, ROOT, build_features, load_claims
 warnings.filterwarnings("ignore")
 OUT = ROOT / "ml" / "reports"
 MODELS = ROOT / "ml" / "models"
+SEEDS = ROOT / "dbt" / "seeds"
 SEED = 42
 TARGET_RECALL = 0.90
 
@@ -174,7 +179,24 @@ def audit_list(df, X, y):
         "claims_per_patient", "inpatient_ratio", "peak_daily_claims", "velocity_flag",
         "claims_with_9plus_diagnoses",
     ]].round({"score_lr": 4, "score_xgb": 4})
-    return top50, curve, strategies, operating_point("LR 0.5, all providers", t.score_lr, y, 0.5)
+    return top50, curve, strategies, operating_point("LR 0.5, all providers", t.score_lr, y, 0.5), t.score_lr
+
+
+def model_metrics(thresholds, diagnosis):
+    """Test-split metrics at the default 0.5 threshold, one row per model and metric."""
+    rows = []
+    for model, prefix in (("LR balanced", "lr"), ("XGBoost", "xgb")):
+        point = thresholds[(thresholds.model == model) & (thresholds.operating_point == "default 0.5")].iloc[0]
+        # From counts, because point.recall and point.precision are already rounded.
+        positives = round(point.true_positives / point.recall)
+        f1 = 2 * point.true_positives / (point.queue + positives)
+        rows += [
+            (model, "auc_roc", diagnosis[f"{prefix}_auc_test"]), (model, "average_precision", diagnosis[f"{prefix}_ap_test"]),
+            (model, "threshold", point.threshold), (model, "recall", point.recall), (model, "precision", point.precision),
+            (model, "f1_score", round(f1, 4)), (model, "review_queue", point.queue),
+            (model, "true_positives", point.true_positives), (model, "false_positives", point.false_positives),
+        ]
+    return pd.DataFrame(rows, columns=["model_name", "metric_name", "metric_value"])
 
 
 def main():
@@ -184,11 +206,15 @@ def main():
     X, y = df[cols], df["label"]
 
     thresholds, diagnosis = threshold_analysis(X, y, cols)
-    top50, curve, strategies, full_queue = audit_list(df, X, y)
+    top50, curve, strategies, full_queue, lr_scores = audit_list(df, X, y)
 
     thresholds.to_csv(OUT / "threshold_analysis.csv", index=False)
     top50.to_csv(OUT / "audit_top50_providers.csv", index=False)
     pd.DataFrame(curve).to_csv(OUT / "audit_coverage_curve.csv", index=False)
+    # Six decimals keep every score on the same side of the 0.5 threshold.
+    lr_scores.round(6).rename("lr_oof_score").rename_axis("provider_id").sort_index().to_csv(
+        SEEDS / "provider_lr_oof_scores.csv", lineterminator="\n")
+    model_metrics(thresholds, diagnosis).to_csv(SEEDS / "model_metrics.csv", index=False, lineterminator="\n")
     metrics = {
         "reconciliation": reconcile(claims), "threshold_diagnosis": diagnosis,
         "top50_strategies": strategies, "coverage_curve": curve, "full_portfolio_queue": full_queue,

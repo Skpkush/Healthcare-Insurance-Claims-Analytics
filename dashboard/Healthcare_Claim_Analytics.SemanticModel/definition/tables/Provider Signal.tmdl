@@ -1,0 +1,36 @@
+/// Rows of the provider signals table; the value comes from the Signal Status measure.
+table 'Provider Signal'
+	lineageTag: 34fe9330-c66f-5607-bf6c-a82cbc85d9fc
+
+	/// Signal name.
+	column Signal
+		dataType: string
+		lineageTag: 35380dde-f962-5a88-9ed9-b033d79dde01
+		summarizeBy: none
+		sourceColumn: [Signal]
+		sortByColumn: 'Signal Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Signal Order'
+		dataType: int64
+		isHidden
+		formatString: #,##0
+		lineageTag: a19e96af-fddb-51f1-9d24-8f7498a7e9e0
+		summarizeBy: none
+		sourceColumn: [Signal Order]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Provider Signal' = calculated
+		mode: import
+		source =
+				DATATABLE("Signal", STRING, "Signal Order", INTEGER, {
+				    {"Risk flag", 1},
+				    {"Model score", 2},
+				    {"Billing quartile", 3},
+				    {"Peak daily claims", 4},
+				    {"Claims with 9+ diagnoses", 5},
+				    {"Known outcome", 6}
+				})
+
