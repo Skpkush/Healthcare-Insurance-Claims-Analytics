@@ -72,6 +72,50 @@
         1.4495,
         1.8976
       ]
+    },
+    "busiest_day_above_10": {
+      "count": 49,
+      "n": 51,
+      "share": 0.9608,
+      "ci_low": 0.8678,
+      "ci_high": 0.9892
+    },
+    "risk_flags": {
+      "Critical": {
+        "count": 47,
+        "n": 49,
+        "share": 0.9592,
+        "ci_low": 0.8629,
+        "ci_high": 0.9887
+      },
+      "High": {
+        "count": 381,
+        "n": 938,
+        "share": 0.4062,
+        "ci_low": 0.3752,
+        "ci_high": 0.4379
+      },
+      "Review": {
+        "count": 6,
+        "n": 73,
+        "share": 0.0822,
+        "ci_low": 0.0382,
+        "ci_high": 0.1679
+      },
+      "Watch": {
+        "count": 32,
+        "n": 366,
+        "share": 0.0874,
+        "ci_low": 0.0626,
+        "ci_high": 0.1208
+      },
+      "Normal": {
+        "count": 40,
+        "n": 3984,
+        "share": 0.01,
+        "ci_low": 0.0074,
+        "ci_high": 0.0136
+      }
     }
   },
   "02_physician_network": {

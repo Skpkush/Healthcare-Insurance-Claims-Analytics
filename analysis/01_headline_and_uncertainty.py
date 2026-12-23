@@ -17,7 +17,8 @@ from _common import (FLAGGED, QUARTILES, SEED, percentile_interval, query, save_
                      save_metrics, share)
 
 providers = query("""
-    select provider_id, label, billing_quartile, total_claims, claims_with_9plus_diagnoses, total_reimbursed
+    select provider_id, label, billing_quartile, risk_flag, peak_daily_claims, total_claims,
+           claims_with_9plus_diagnoses, total_reimbursed
     from marts.mart_provider_features order by provider_id
 """)
 flagged = providers[providers.label == 1]
@@ -118,12 +119,26 @@ print(f"Gap {diagnosis['gap'] * 100:.2f} points, 95% interval "
       f"{diagnosis['gap_ci'][0] * 100:.2f} to {diagnosis['gap_ci'][1] * 100:.2f}")
 print(f"Ratio {diagnosis['ratio']:.2f}x, 95% interval {diagnosis['ratio_ci'][0]:.2f}x to {diagnosis['ratio_ci'][1]:.2f}x")
 
+# %% [markdown]
+# ## Busiest day and the Risk Flag
+#
+# Two groups the Power BI report uses. The Risk Flag is a dbt rule that does not read the
+# provider's own label, so the label can be compared with it.
+
+# %%
+busiest_day = share(providers.label[providers.peak_daily_claims > 10].sum(), (providers.peak_daily_claims > 10).sum())
+by_flag = providers.groupby("risk_flag").label.agg(["sum", "size"]).loc[["Critical", "High", "Review", "Watch", "Normal"]]
+risk_flags = {flag: share(r["sum"], r["size"]) for flag, r in by_flag.iterrows()}
+print(f"{busiest_day['count']} of {busiest_day['n']} providers with more than 10 claims in one day are flagged")
+print(pd.DataFrame(risk_flags).T.round(4).to_string())
+
 # %%
 save_metrics("01_headline", {
     "totals": totals, "flagged_rate_by_quartile": rates.to_dict("index"),
     "chi_square": {"statistic": chi2.statistic, "dof": chi2.dof, "p_below": 0.0001 if chi2.pvalue < 0.0001 else chi2.pvalue},
     "old_ratio_by_q1_flagged_count": ratios, "old_ratio_range": [low, high],
     "flagged_in_top_quartile": headline, "nine_plus_diagnoses": diagnosis,
+    "busiest_day_above_10": busiest_day, "risk_flags": risk_flags,
 })
 
 # %% [markdown]
